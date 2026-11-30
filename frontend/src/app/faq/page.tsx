@@ -1,12 +1,16 @@
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import { getSiteStats, fmt } from "@/lib/stats";
+
+export const revalidate = 86400;
 
 export const metadata = {
   title: "FAQ | BioLens",
   description: "Frequently asked questions about BioLens material intelligence.",
 };
 
-export default function FAQPage() {
+export default async function FAQPage() {
+  const stats = await getSiteStats();
   return (
     <div className="min-h-screen bg-[#070b12] text-slate-100" style={{ fontFamily: "var(--font-manrope)" }}>
       <Nav />
@@ -24,7 +28,7 @@ export default function FAQPage() {
               <span className="text-cyan-400 text-lg transition-transform group-open:rotate-45">+</span>
             </summary>
             <div className="px-6 pb-5 text-sm text-slate-300 leading-relaxed border-t border-[#1e3a5f] pt-4">
-              BioLens is a free material intelligence tool that reveals what everyday products are really made of and what that means for your health and economy. We analyze product materials, score their petroleum dependency, and assess health concerns across 14 categories so you can make informed decisions about the products you use.
+              BioLens is a free material intelligence tool that reveals what everyday products are really made of and what that means for your health and economy. We analyze product materials, score their petroleum dependency, and assess health concerns across {stats.concernCategories} categories so you can make informed decisions about the products you use.
             </div>
           </details>
 
@@ -46,7 +50,7 @@ export default function FAQPage() {
               <span className="text-cyan-400 text-lg transition-transform group-open:rotate-45">+</span>
             </summary>
             <div className="px-6 pb-5 text-sm text-slate-300 leading-relaxed border-t border-[#1e3a5f] pt-4">
-              We assess materials across 14 health concern categories including endocrine disruption, carcinogenicity, microplastic shedding, and chemical exposure pathways. Ratings are derived from published research and regulatory databases, not marketing claims. Each concern category has a severity level and confidence score so you can see how strong the evidence is for each potential risk.
+              We assess materials across {stats.concernCategories} health concern categories including endocrine disruption, carcinogenicity, microplastic shedding, and chemical exposure pathways. Ratings are derived from published research and regulatory databases, not marketing claims. Each concern category has a severity level and confidence score so you can see how strong the evidence is for each potential risk.
             </div>
           </details>
 
@@ -68,7 +72,7 @@ export default function FAQPage() {
               <span className="text-cyan-400 text-lg transition-transform group-open:rotate-45">+</span>
             </summary>
             <div className="px-6 pb-5 text-sm text-slate-300 leading-relaxed border-t border-[#1e3a5f] pt-4">
-              Our material intelligence is built on published research, regulatory databases (EPA, ECHA, IARC), Open Food Facts, Open Beauty Facts, and proprietary material analysis. We index over 998 materials with 9,604 concern assessments. Our data is continuously updated as new research is published and new products are indexed.
+              Our material intelligence is built on published research, regulatory databases (EPA, ECHA, IARC), Open Food Facts, Open Beauty Facts, and proprietary material analysis. We index {fmt(stats.materials)} materials, {fmt(stats.concernAssessments)} health concern assessments, and {fmt(stats.sourcedProducts)} real products. Our data is continuously updated as new research is published and new products are indexed.
             </div>
           </details>
 
