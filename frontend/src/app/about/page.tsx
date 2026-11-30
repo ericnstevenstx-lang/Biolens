@@ -37,6 +37,7 @@ const dimensions = [
 const dataSources = [
   "Published research and regulatory databases (EPA, ECHA, IARC)",
   "Open Food Facts, Open Beauty Facts, and web-sourced product data",
+  "Neo4j material relationship graph for alternative discovery",
 ];
 
 const ecosystem = [
