@@ -55,10 +55,18 @@ const SOURCE_QUERIES: Record<Source, string[]> = {
 const QUERIES_PER_RUN = 15
 
 function authorized(req: Request): boolean {
-  const secret = process.env.CRON_SECRET
+  // Trimmed so a stray space or newline pasted into the Vercel env var doesn't break auth.
+  const secret = (process.env.CRON_SECRET ?? '').trim()
   // No secret configured: stay open (previous behavior). Set CRON_SECRET to lock it down.
   if (!secret) return true
-  return req.headers.get('authorization') === `Bearer ${secret}`
+  return (req.headers.get('authorization') ?? '').trim() === `Bearer ${secret}`
+}
+
+// Logs which auth check passed or failed. Never logs the secret itself.
+function logAuth(req: Request, method: string) {
+  console.log(
+    `[ingester] ${method} secret_set=${!!(process.env.CRON_SECRET ?? '').trim()} header_present=${!!req.headers.get('authorization')} authorized=${authorized(req)} user_agent=${req.headers.get('user-agent') ?? ''}`
+  )
 }
 
 interface OFFProduct {
@@ -108,6 +116,7 @@ async function searchOFF(query: string, page = 1, pageSize = 50, country?: strin
 }
 
 export async function POST(req: Request) {
+  logAuth(req, 'POST')
   if (!authorized(req)) {
     return NextResponse.json({ success: false, error: 'Unauthorized' }, { status: 401 })
   }
@@ -283,6 +292,9 @@ export async function POST(req: Request) {
       })
       .eq('id', runRowId)
 
+    console.log(
+      `[ingester] run ${runRowId} source=${apiSource} fetched=${totalFetched} inserted=${totalInserted} promoted=${totalPromoted} failed=${totalFailed}`
+    )
     return NextResponse.json({
       success: true,
       run_id: runRowId,
@@ -333,6 +345,7 @@ function todaysPlan(now = new Date()) {
 }
 
 export async function GET(req: Request) {
+  logAuth(req, 'GET')
   // A plain GET only reports status. It used to start a full run for anyone who
   // opened the URL. Runs now need the Authorization header the cron sends.
   if (!req.headers.get('authorization') || !authorized(req)) {
