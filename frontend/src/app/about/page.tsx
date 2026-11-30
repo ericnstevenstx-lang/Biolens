@@ -92,7 +92,7 @@ export default async function AboutPage() {
         <section className="mb-14">
           <h2 className="text-xl font-bold text-cyan-400 mb-4">What We Do</h2>
           <p className="text-slate-400 text-sm leading-relaxed mb-6">
-            BioLens is a material intelligence engine. We analyze products across 6 dimensions:
+            BioLens is a material intelligence engine. We analyze products across six intelligence layers:
           </p>
           <div className="space-y-3">
             {dimensions.map((dim, i) => (

@@ -1,12 +1,14 @@
 import type { Metadata, Viewport } from "next";
 import { Manrope, Inter, Playfair_Display } from "next/font/google";
 import "./globals.css";
+import { SITE_URL } from "@/lib/site";
 
 const manrope = Manrope({ subsets: ["latin"], variable: "--font-manrope", weight: ["400","500","600","700","800"], display: "swap" });
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter", weight: ["400","500","600"], display: "swap" });
 const playfair = Playfair_Display({ subsets: ["latin"], variable: "--font-playfair", weight: ["400","500","600","700"], style: ["normal","italic"], display: "swap" });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: { default: "BioLens - Material Intelligence", template: "%s | BioLens" },
   description: "Reveal the hidden petrochemical, origin, and lifecycle systems behind everyday products.",
   openGraph: {
