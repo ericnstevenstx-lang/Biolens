@@ -1,6 +1,10 @@
 import Link from "next/link";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import { getSiteStats, fmt } from "@/lib/stats";
+
+// Re-read live database counts at most once a day.
+export const revalidate = 86400;
 
 const dimensions = [
   {
@@ -30,13 +34,8 @@ const dimensions = [
   },
 ];
 
-const dataPoints = [
-  { value: "998", label: "materials with full classification and toxicity profiles" },
-  { value: "9,604", label: "concern assessments across 14 health dimensions" },
-  { value: "1,292", label: "tariff comparisons for economic impact analysis" },
-];
-
 const dataSources = [
+  "Published research and regulatory databases (EPA, ECHA, IARC)",
   "Open Food Facts, Open Beauty Facts, and web-sourced product data",
   "Neo4j material relationship graph for alternative discovery",
 ];
@@ -59,7 +58,14 @@ const ecosystem = [
   },
 ];
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const stats = await getSiteStats();
+  const dataPoints = [
+    { value: fmt(stats.materials), label: "materials classified by petroleum dependency" },
+    { value: fmt(stats.concernAssessments), label: `health concern assessments across ${stats.concernCategories} categories` },
+    { value: fmt(stats.sourcedProducts), label: "real products indexed from open databases and retailers" },
+    { value: fmt(stats.tariffComparisons), label: "tariff comparisons for economic impact analysis" },
+  ];
   return (
     <div className="min-h-screen bg-[#070b12] text-slate-100">
       <Nav />
@@ -87,7 +93,7 @@ export default function AboutPage() {
         <section className="mb-14">
           <h2 className="text-xl font-bold text-cyan-400 mb-4">What We Do</h2>
           <p className="text-slate-400 text-sm leading-relaxed mb-6">
-            BioLens is a material intelligence engine. We analyze products across 6 dimensions:
+            BioLens is a material intelligence engine. We analyze products across six intelligence layers:
           </p>
           <div className="space-y-3">
             {dimensions.map((dim, i) => (
@@ -115,7 +121,7 @@ export default function AboutPage() {
           </p>
 
           {/* Stats grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-6">
             {dataPoints.map((dp) => (
               <div
                 key={dp.value}
@@ -126,6 +132,9 @@ export default function AboutPage() {
               </div>
             ))}
           </div>
+          {stats.asOf && (
+            <p className="text-xs text-slate-600 text-center -mt-2 mb-6">Live counts, updated {stats.asOf}</p>
+          )}
 
           <ul className="space-y-2 text-sm text-slate-400">
             {dataSources.map((src) => (

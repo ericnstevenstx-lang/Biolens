@@ -16,6 +16,11 @@ export default function HomePage() {
   const [activeIndex, setActiveIndex] = useState(-1);
   const debounceRef = useRef<ReturnType<typeof setTimeout>>(null);
   const dropdownRef = useRef<HTMLDivElement>(null);
+  const [stats, setStats] = useState<{ materials: number; concernAssessments: number; sourcedProducts: number; tariffComparisons: number } | null>(null);
+
+  useEffect(() => {
+    fetch("/api/stats").then(r => r.json()).then(setStats).catch(() => setStats(null));
+  }, []);
 
   useEffect(() => {
     if (inputType !== "search" || query.trim().length < 2) {
@@ -79,7 +84,7 @@ export default function HomePage() {
               <span className="text-cyan-400">really made of?</span>
             </h1>
             <p className="text-slate-400 text-lg">
-              BioLens analyzes any product across five intelligence layers: materials, health, origin, lifecycle, and alternatives.
+              BioLens analyzes any product across six intelligence layers: petroload, health, capital flow, lifecycle, origin, and alternatives.
             </p>
           </div>
 
@@ -169,12 +174,13 @@ export default function HomePage() {
           </div>
 
           {/* INTELLIGENCE LAYERS */}
-          <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 pt-4 border-t border-[#1e3a5f]">
+          <div className="grid grid-cols-3 sm:grid-cols-6 gap-2 pt-4 border-t border-[#1e3a5f]">
             {[
-              { label: "Materials", icon: "⬡" },
+              { label: "Petroload", icon: "⬡" },
               { label: "Health", icon: "⚕" },
-              { label: "Origin", icon: "◎" },
+              { label: "Capital Flow", icon: "$" },
               { label: "Lifecycle", icon: "↺" },
+              { label: "Origin", icon: "◎" },
               { label: "Alternatives", icon: "→" },
             ].map(l => (
               <div key={l.label} className="p-3 bg-[#0c1829] border border-[#1e3a5f] rounded-xl text-center">
@@ -183,6 +189,18 @@ export default function HomePage() {
               </div>
             ))}
           </div>
+
+          {/* LIVE DATA STRIP */}
+          {stats && (
+            <p className="text-xs text-slate-500">
+              {[
+                `${stats.materials.toLocaleString("en-US")} materials`,
+                `${stats.sourcedProducts.toLocaleString("en-US")} products`,
+                `${stats.concernAssessments.toLocaleString("en-US")} health assessments`,
+                `${stats.tariffComparisons.toLocaleString("en-US")} tariff comparisons`,
+              ].join("  ·  ")}
+            </p>
+          )}
         </div>
       </div>
       <Footer />

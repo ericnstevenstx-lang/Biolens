@@ -123,6 +123,13 @@ function BoolBadge({ value, trueLabel="Yes", falseLabel="No" }: { value?: boolea
   return <span className={`text-xs font-semibold px-2 py-0.5 rounded-full ${value?"text-red-400 bg-red-400/10":"text-emerald-400 bg-emerald-400/10"}`}>{value ? trueLabel : falseLabel}</span>;
 }
 
+// Health data counts as assessed only when there is real detail behind it.
+function healthHasDetail(h?: HealthEffects): boolean {
+  if (!h) return false;
+  const anyBool = [h.endocrineDisruption, h.carcinogenicity, h.leachateRisk].some(v => v !== null && v !== undefined);
+  return anyBool || !!(h.exposurePathways && h.exposurePathways.length) || !!(h.chemicalFlags && h.chemicalFlags.length);
+}
+
 // ─── Verdict generator ────────────────────────────────────────────────────────
 function buildVerdict(product: ProductData): string {
   const score = product.petroloadIndex;
@@ -135,7 +142,7 @@ function buildVerdict(product: ProductData): string {
       const flagNames = h.chemicalFlags?.slice(0, 2).join(" and ") || "health concerns";
       msg += ` Materials flagged for ${flagNames}.`;
     }
-    if (cf) {
+    if (cf && cf.originCountry) {
       msg += ` ${cf.tariffRatePct}% tariff exposure on imported materials.`;
     }
     return msg;
@@ -146,15 +153,17 @@ function buildVerdict(product: ProductData): string {
     if (h?.hazardSignal === "moderate") {
       msg += " Some chemical exposure pathways flagged for review.";
     }
-    if (cf && cf.tariffRatePct > 0) {
+    if (cf && cf.originCountry && cf.tariffRatePct > 0) {
       msg += ` ${cf.tariffRatePct}% tariff rate applies to imported material inputs.`;
     }
     return msg;
   }
 
   let msg = `This product scores ${score}% on the petroload index, indicating predominantly bio-based or low-synthetic composition.`;
-  if (h?.hazardSignal === "low") {
+  if (h?.hazardSignal === "low" && healthHasDetail(h)) {
     msg += " No significant chemical hazard signals detected.";
+  } else if (!healthHasDetail(h)) {
+    msg += " Health screening for this product is not yet complete.";
   }
   return msg;
 }
@@ -349,7 +358,8 @@ function ResultsContent({ id }: { id: string }) {
               <Panel title="Health Effects" ready={r("health")} skLines={6}>
                 {(() => {
                   const h = product!.healthEffects!;
-                  const signal = safeStr(h.hazardSignal) || "unknown";
+                  const assessed = healthHasDetail(h);
+                  const signal = assessed ? (safeStr(h.hazardSignal) || "unknown") : "unknown";
                   const hColors: Record<string,string> = {low:"#10b981",moderate:"#f59e0b",high:"#ef4444",unknown:"#475569"};
                   const hc = hColors[signal.toLowerCase()] || "#475569";
                   const isHigh = signal.toLowerCase() === "high";
@@ -358,13 +368,13 @@ function ResultsContent({ id }: { id: string }) {
                       <div className="p-3 rounded-xl border" style={{borderColor:hc+"30",background:isHigh ? "rgba(239,68,68,0.1)" : hc+"08"}}>
                         <div className="flex items-center gap-3">
                           <div className="w-10 h-10 rounded-xl flex items-center justify-center text-xl flex-shrink-0" style={{background:hc+"15"}}>
-                            {signal==="high"?"⚠️":signal==="moderate"?"⚡":"✓"}
+                            {signal==="high"?"⚠️":signal==="moderate"?"⚡":signal==="low"?"✓":"?"}
                           </div>
                           <div className="flex-1">
-                            <p className="font-bold text-sm capitalize" style={{color:hc,fontFamily:"var(--font-manrope)"}}>{signal} Hazard Signal</p>
+                            <p className="font-bold text-sm capitalize" style={{color:hc,fontFamily:"var(--font-manrope)"}}>{signal==="unknown" ? "Not Yet Assessed" : `${signal} Hazard Signal`}</p>
                             {h.notes && <p className="text-xs text-slate-400 mt-0.5">{safeStr(h.notes)}</p>}
                           </div>
-                          <div className="flex-shrink-0"><Confidence level={safeStr(h.confidence)}/></div>
+                          {assessed && <div className="flex-shrink-0"><Confidence level={safeStr(h.confidence)}/></div>}
                         </div>
                       </div>
 
@@ -547,6 +557,18 @@ function ResultsContent({ id }: { id: string }) {
               <Panel title="Capital Flow + Tariff Impact" ready={r("capitalFlow")} skLines={5}>
                 {(() => {
                   const cf = product!.capitalFlow!;
+                  if (!cf.originCountry) {
+                    return (
+                      <div className="space-y-3">
+                        <div className="p-3 bg-[#0a1520] border border-[#1a2d48] rounded-xl">
+                          <p className="text-sm font-semibold text-slate-300">Origin not disclosed</p>
+                          <p className="text-xs text-slate-400 mt-1 leading-relaxed">
+                            The seller does not say where this product was made, so BioLens cannot estimate tariff exposure or how much of your money stays in the U.S. We show these numbers only when origin is known.
+                          </p>
+                        </div>
+                      </div>
+                    );
+                  }
                   return (
                     <div className="space-y-4">
                       <div>
@@ -648,21 +670,34 @@ function ResultsContent({ id }: { id: string }) {
         </Panel>
 
         {/* ── SECTION 6: BETTER ALTERNATIVES / WHERE TO BUY ────────────── */}
-        {product?.alternatives && product.alternatives.length > 0 && (
+        {product && (
           <div className="space-y-4">
             <Panel title="Better Alternatives" ready={r("alternatives")} skLines={3}>
               <div className="space-y-3">
-                {/* FiberFoundry CTA */}
-                <div className="p-4 rounded-xl bg-emerald-400/5 border border-emerald-400/20 flex items-center justify-between gap-4">
-                  <div>
-                    <p className="text-sm font-bold text-emerald-400" style={{fontFamily:"var(--font-manrope)"}}>Shop bio-based alternatives on FiberFoundry</p>
-                    <p className="text-xs text-slate-400 mt-0.5">Verified suppliers. Petroload-scored. Ready to ship.</p>
-                  </div>
-                  <a href="https://fiberfoundry.co" target="_blank" rel="noopener" className="px-4 py-2 bg-emerald-400 text-[#070b12] rounded-xl text-sm font-bold hover:bg-emerald-300 transition-colors flex-shrink-0 whitespace-nowrap" style={{fontFamily:"var(--font-manrope)"}}>Visit FiberFoundry</a>
-                </div>
+                {/* Sane Goods CTA */}
+                {(() => {
+                  const hasAlts = !!(product.alternatives && product.alternatives.length > 0);
+                  const lowPetro = product.petroloadIndex <= 30;
+                  const term = safeStr(product.category) || safeStr(product.name);
+                  const href = `https://sanegoods.com/search?type=product&q=${encodeURIComponent(term)}&utm_source=biolens&utm_medium=referral&utm_campaign=alternatives`;
+                  const headline = hasAlts
+                    ? "Shop verified alternatives at Sane Goods"
+                    : lowPetro
+                      ? "Already a low-petroleum choice. Find more like it at Sane Goods"
+                      : "Find a lower-petroleum version at Sane Goods";
+                  return (
+                    <div className="p-4 rounded-xl bg-emerald-400/5 border border-emerald-400/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                      <div>
+                        <p className="text-sm font-bold text-emerald-400" style={{fontFamily:"var(--font-manrope)"}}>{headline}</p>
+                        <p className="text-xs text-slate-400 mt-0.5">Every Sane Goods product carries a BioLens record: material, petroload, and origin.</p>
+                      </div>
+                      <a href={href} target="_blank" rel="noopener" className="px-4 py-2 bg-emerald-400 text-[#070b12] rounded-xl text-sm font-bold hover:bg-emerald-300 transition-colors flex-shrink-0 whitespace-nowrap text-center" style={{fontFamily:"var(--font-manrope)"}}>Shop Sane Goods</a>
+                    </div>
+                  );
+                })()}
 
                 {/* Alternative cards */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                {product.alternatives && product.alternatives.length > 0 && <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                   {product.alternatives.map((alt, i) => (
                     <div key={alt.id || i} className="p-3 bg-[#0a1520] border border-[#1a2d48] rounded-xl hover:border-emerald-400/30 transition-colors">
                       <div className="flex items-start justify-between gap-2 mb-2">
@@ -685,7 +720,7 @@ function ResultsContent({ id }: { id: string }) {
                       </div>
                     </div>
                   ))}
-                </div>
+                </div>}
               </div>
             </Panel>
 

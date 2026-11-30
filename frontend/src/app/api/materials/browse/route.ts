@@ -44,6 +44,7 @@ export async function GET() {
                                                                                                                                                   plant_based_flag`
                   )
           .eq("review_status", "published")
+          .not("consumer_facing_summary", "is", null)
           .order("material_name", { ascending: true });
 
       if (error) throw error;
