@@ -611,13 +611,13 @@ function ResultsContent({ id }: { id: string }) {
           <div className="space-y-4">
             <Panel title="Better Alternatives" ready={r("alternatives")} skLines={3}>
               <div className="space-y-3">
-                {/* FiberFoundry CTA */}
+                {/* Sane Goods CTA */}
                 <div className="p-4 rounded-xl bg-emerald-400/5 border border-emerald-400/20 flex items-center justify-between gap-4">
                   <div>
-                    <p className="text-sm font-bold text-emerald-400" style={{fontFamily:"var(--font-manrope)"}}>Shop bio-based alternatives on FiberFoundry</p>
-                    <p className="text-xs text-slate-400 mt-0.5">Verified suppliers. Petroload-scored. Ready to ship.</p>
+                    <p className="text-sm font-bold text-emerald-400" style={{fontFamily:"var(--font-manrope)"}}>Find a lower-petroleum version at Sane Goods</p>
+                    <p className="text-xs text-slate-400 mt-0.5">Everyday goods made from plants, scored with BioLens. Orders open January 2027.</p>
                   </div>
-                  <a href="https://fiberfoundry.co" target="_blank" rel="noopener" className="px-4 py-2 bg-emerald-400 text-[#070b12] rounded-xl text-sm font-bold hover:bg-emerald-300 transition-colors flex-shrink-0 whitespace-nowrap" style={{fontFamily:"var(--font-manrope)"}}>Visit FiberFoundry</a>
+                  <a href="https://sanegoods.com" target="_blank" rel="noopener" className="px-4 py-2 bg-emerald-400 text-[#070b12] rounded-xl text-sm font-bold hover:bg-emerald-300 transition-colors flex-shrink-0 whitespace-nowrap" style={{fontFamily:"var(--font-manrope)"}}>Shop Sane Goods</a>
                 </div>
 
                 {/* Alternative cards */}
@@ -741,11 +741,11 @@ function ResultsContent({ id }: { id: string }) {
         <div className="border-t border-[#1a2d48] mt-8 pt-6 pb-8 text-center space-y-2">
           <p className="text-xs text-slate-500">Powered by <span className="text-cyan-400 font-semibold">BioLens</span> Material Intelligence</p>
           <div className="flex justify-center gap-6 text-xs text-slate-600">
-            <a href="https://nowweevolve.com" target="_blank" rel="noopener" className="hover:text-slate-400 transition-colors">Now We Evolve</a>
+            <a href="https://www.nowweevolve.com" target="_blank" rel="noopener" className="hover:text-slate-400 transition-colors">Now We Evolve</a>
             <span className="text-slate-700">·</span>
-            <a href="https://bioeconomyfoundation.org" target="_blank" rel="noopener" className="hover:text-slate-400 transition-colors">BioeconomyFoundation.org</a>
+            <a href="https://www.thebioeconomyfoundation.org" target="_blank" rel="noopener" className="hover:text-slate-400 transition-colors">Bioeconomy Foundation</a>
             <span className="text-slate-700">·</span>
-            <a href="https://fiberfoundry.co" target="_blank" rel="noopener" className="hover:text-slate-400 transition-colors">FiberFoundry</a>
+            <a href="https://sanegoods.com" target="_blank" rel="noopener" className="hover:text-slate-400 transition-colors">Sane Goods</a>
           </div>
         </div>
 
