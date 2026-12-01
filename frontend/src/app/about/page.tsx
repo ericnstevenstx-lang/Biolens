@@ -44,17 +44,27 @@ const ecosystem = [
   {
     name: "Now We Evolve",
     tagline: "The movement",
-    href: "https://nowweevolve.com",
+    href: "https://www.nowweevolve.com",
   },
   {
-    name: "BioeconomyFoundation.org",
+    name: "Bioeconomy Foundation",
     tagline: "The research",
-    href: "https://bioeconomyfoundation.org",
+    href: "https://www.thebioeconomyfoundation.org",
   },
   {
-    name: "FiberFoundry",
-    tagline: "The marketplace",
-    href: "https://fiberfoundry.co",
+    name: "American Fiber Group",
+    tagline: "The industry",
+    href: "https://www.americanfibergroup.com",
+  },
+  {
+    name: "Sane Goods",
+    tagline: "The store",
+    href: "https://sanegoods.com",
+  },
+  {
+    name: "Evolution Mine",
+    tagline: "The book",
+    href: "https://www.amazon.com/dp/B0G4RNJ5Y7",
   },
 ];
 

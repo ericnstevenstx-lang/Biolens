@@ -816,12 +816,16 @@ function ResultsContent({ id }: { id: string }) {
         {/* ── SECTION 8: ECOSYSTEM FOOTER ──────────────────────────────── */}
         <div className="border-t border-[#1a2d48] mt-8 pt-6 pb-8 text-center space-y-2">
           <p className="text-xs text-slate-500">Powered by <span className="text-cyan-400 font-semibold">BioLens</span> Material Intelligence</p>
-          <div className="flex justify-center gap-6 text-xs text-slate-600">
-            <a href="https://nowweevolve.com" target="_blank" rel="noopener" className="hover:text-slate-400 transition-colors">Now We Evolve</a>
+          <div className="flex flex-wrap justify-center gap-x-4 gap-y-1.5 text-xs text-slate-600">
+            <a href="https://www.nowweevolve.com" target="_blank" rel="noopener" className="hover:text-slate-400 transition-colors whitespace-nowrap">Now We Evolve</a>
             <span className="text-slate-700">·</span>
-            <a href="https://bioeconomyfoundation.org" target="_blank" rel="noopener" className="hover:text-slate-400 transition-colors">BioeconomyFoundation.org</a>
+            <a href="https://www.thebioeconomyfoundation.org" target="_blank" rel="noopener" className="hover:text-slate-400 transition-colors whitespace-nowrap">Bioeconomy Foundation</a>
             <span className="text-slate-700">·</span>
-            <a href="https://fiberfoundry.co" target="_blank" rel="noopener" className="hover:text-slate-400 transition-colors">FiberFoundry</a>
+            <a href="https://www.americanfibergroup.com" target="_blank" rel="noopener" className="hover:text-slate-400 transition-colors whitespace-nowrap">American Fiber Group</a>
+            <span className="text-slate-700">·</span>
+            <a href="https://sanegoods.com" target="_blank" rel="noopener" className="hover:text-slate-400 transition-colors whitespace-nowrap">Sane Goods</a>
+            <span className="text-slate-700">·</span>
+            <a href="https://www.amazon.com/dp/B0G4RNJ5Y7" target="_blank" rel="noopener" className="hover:text-slate-400 transition-colors whitespace-nowrap">Evolution Mine</a>
           </div>
         </div>
 
