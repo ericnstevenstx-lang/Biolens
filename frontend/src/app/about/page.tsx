@@ -160,7 +160,7 @@ export default async function AboutPage() {
         <section className="mb-14">
           <h2 className="text-xl font-bold text-cyan-400 mb-4">Independence</h2>
           <p className="text-slate-400 text-sm leading-relaxed">
-            BioLens is not sponsored by any brand, retailer, or manufacturer. We have no financial relationship with any product we analyze. Our assessments are derived from published research, regulatory data, and material science, not marketing claims.
+            BioLens is not sponsored by any brand, retailer, or manufacturer. Alternatives may link to Sane Goods, a store in the same ecosystem, but no brand or store can pay to change a score. Our assessments are derived from published research, regulatory data, and material science, not marketing claims.
           </p>
         </section>
 
