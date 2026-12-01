@@ -44,17 +44,27 @@ const ecosystem = [
   {
     name: "Now We Evolve",
     tagline: "The movement",
-    href: "https://nowweevolve.com",
+    href: "https://www.nowweevolve.com",
   },
   {
-    name: "BioeconomyFoundation.org",
+    name: "Bioeconomy Foundation",
     tagline: "The research",
-    href: "https://bioeconomyfoundation.org",
+    href: "https://www.thebioeconomyfoundation.org",
   },
   {
-    name: "FiberFoundry",
-    tagline: "The marketplace",
-    href: "https://fiberfoundry.co",
+    name: "American Fiber Group",
+    tagline: "The industry",
+    href: "https://www.americanfibergroup.com",
+  },
+  {
+    name: "Sane Goods",
+    tagline: "The store",
+    href: "https://sanegoods.com",
+  },
+  {
+    name: "Evolution Mine",
+    tagline: "The book",
+    href: "https://www.amazon.com/dp/B0G4RNJ5Y7",
   },
 ];
 
@@ -150,7 +160,7 @@ export default async function AboutPage() {
         <section className="mb-14">
           <h2 className="text-xl font-bold text-cyan-400 mb-4">Independence</h2>
           <p className="text-slate-400 text-sm leading-relaxed">
-            BioLens is not sponsored by any brand, retailer, or manufacturer. We have no financial relationship with any product we analyze. Our assessments are derived from published research, regulatory data, and material science, not marketing claims.
+            BioLens is not sponsored by any brand, retailer, or manufacturer. Alternatives may link to Sane Goods, a store in the same ecosystem, but no brand or store can pay to change a score. Our assessments are derived from published research, regulatory data, and material science, not marketing claims.
           </p>
         </section>
 

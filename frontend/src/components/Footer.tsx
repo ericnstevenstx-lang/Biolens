@@ -24,12 +24,14 @@ export default function Footer() {
         <div>
           <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Ecosystem</p>
           <p className="text-xs text-slate-500 leading-relaxed">
-            BioLens is a free educational tool that helps consumers understand the materials in everyday products. No sales. No politics. Just clarity.
+            BioLens is a free educational tool that helps consumers understand the materials in everyday products. No ads. No tracking. Scores are educational estimates.
           </p>
-          <div className="flex gap-4 mt-3 text-xs text-slate-600">
-            <a href="https://nowweevolve.com" target="_blank" rel="noopener" className="hover:text-slate-400">Now We Evolve</a>
-            <a href="https://bioeconomyfoundation.org" target="_blank" rel="noopener" className="hover:text-slate-400">BioeconomyFoundation.org</a>
-            <a href="https://fiberfoundry.co" target="_blank" rel="noopener" className="hover:text-slate-400">FiberFoundry</a>
+          <div className="flex flex-wrap gap-x-4 gap-y-1.5 mt-3 text-xs text-slate-600">
+            <a href="https://www.nowweevolve.com" target="_blank" rel="noopener" className="hover:text-slate-400 whitespace-nowrap">Now We Evolve</a>
+            <a href="https://www.thebioeconomyfoundation.org" target="_blank" rel="noopener" className="hover:text-slate-400 whitespace-nowrap">Bioeconomy Foundation</a>
+            <a href="https://www.americanfibergroup.com" target="_blank" rel="noopener" className="hover:text-slate-400 whitespace-nowrap">American Fiber Group</a>
+            <a href="https://sanegoods.com" target="_blank" rel="noopener" className="hover:text-slate-400 whitespace-nowrap">Sane Goods</a>
+            <a href="https://www.amazon.com/dp/B0G4RNJ5Y7" target="_blank" rel="noopener" className="hover:text-slate-400 whitespace-nowrap">Evolution Mine (book)</a>
           </div>
         </div>
       </div>

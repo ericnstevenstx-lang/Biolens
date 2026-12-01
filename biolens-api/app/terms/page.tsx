@@ -131,7 +131,7 @@ export default function TermsPage() {
           <section className="bg-[#0c1829] border border-[#1e3a5f] rounded-lg p-6">
             <h2 className="text-lg font-semibold text-cyan-400 mb-3">8. Third-Party Links and Services</h2>
             <p className="text-sm text-slate-300 leading-relaxed">
-              BioLens may contain links to third-party websites or services, including our marketplace partner FiberFoundry. We are not responsible for the content, privacy practices, or terms of service of any third-party sites. Your interactions with third-party services are governed by their respective terms and policies.
+              BioLens may contain links to third-party websites or services, including Sane Goods and other sites in the same ecosystem. We are not responsible for the content, privacy practices, or terms of service of any third-party sites. Your interactions with third-party services are governed by their respective terms and policies.
             </p>
           </section>
 
@@ -183,11 +183,11 @@ export default function TermsPage() {
           </div>
           <div>
             <p className="text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">About</p>
-            <p className="text-xs text-slate-500 leading-relaxed">BioLens is a free educational tool that helps consumers understand the materials in everyday products. No sales. No politics. Just clarity.</p>
+            <p className="text-xs text-slate-500 leading-relaxed">BioLens is a free educational tool that helps consumers understand the materials in everyday products. No ads. No tracking. Scores are educational estimates.</p>
             <div className="flex gap-4 mt-3 text-xs text-slate-600">
-              <a href="https://nowweevolve.com" target="_blank" rel="noopener" className="hover:text-slate-400">Now We Evolve</a>
-              <a href="https://bioeconomyfoundation.org" target="_blank" rel="noopener" className="hover:text-slate-400">BioeconomyFoundation.org</a>
-              <a href="https://fiberfoundry.co" target="_blank" rel="noopener" className="hover:text-slate-400">FiberFoundry</a>
+              <a href="https://www.nowweevolve.com" target="_blank" rel="noopener" className="hover:text-slate-400">Now We Evolve</a>
+              <a href="https://www.thebioeconomyfoundation.org" target="_blank" rel="noopener" className="hover:text-slate-400">Bioeconomy Foundation</a>
+              <a href="https://sanegoods.com" target="_blank" rel="noopener" className="hover:text-slate-400">Sane Goods</a>
             </div>
           </div>
         </div>

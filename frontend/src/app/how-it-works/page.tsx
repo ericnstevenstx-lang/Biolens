@@ -18,7 +18,7 @@ const steps = [
     number: 2,
     title: "Identify the material",
     description:
-      "BioLens looks up the product and identifies its likely primary material composition.",
+      "BioLens looks up the product and estimates its likely material composition from labels, listings, and material data.",
     icon: (
       <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
         <path strokeLinecap="round" strokeLinejoin="round" d="M9.75 3.104v5.714a2.25 2.25 0 0 1-.659 1.591L5 14.5M9.75 3.104c-.251.023-.501.05-.75.082m.75-.082a24.301 24.301 0 0 1 4.5 0m0 0v5.714a2.25 2.25 0 0 0 .659 1.591L19 14.5M14.25 3.104c.251.023.501.05.75.082M19 14.5l-2.47 2.47a2.25 2.25 0 0 1-1.591.659H9.061a2.25 2.25 0 0 1-1.591-.659L5 14.5m14 0V5.846a2.25 2.25 0 0 0-1.883-2.22m-13.234 0A2.233 2.233 0 0 0 5 5.846V14.5" />
@@ -29,7 +29,7 @@ const steps = [
     number: 3,
     title: "Understand the classification",
     description:
-      "Learn whether the material is petroleum-based, plant-based, or a transition material, and what that means.",
+      "See where the material falls on the 0 to 100 petroload scale (bio-based, bridge, synthetic, or petrochemical) and what that means.",
     icon: (
       <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
         <path strokeLinecap="round" strokeLinejoin="round" d="M9.568 3H5.25A2.25 2.25 0 0 0 3 5.25v4.318c0 .597.237 1.17.659 1.591l9.581 9.581c.699.699 1.78.872 2.607.33a18.095 18.095 0 0 0 5.223-5.223c.542-.827.369-1.908-.33-2.607L11.16 3.66A2.25 2.25 0 0 0 9.568 3Z" />
@@ -72,6 +72,15 @@ const steps = [
   },
 ];
 
+const layers = [
+  { name: "Petroload", description: "A 0 to 100 index of petroleum-derived content. Lower is better." },
+  { name: "Health", description: "Known concerns such as endocrine disruption, carcinogenicity, and microplastic shedding, from published research and regulatory databases." },
+  { name: "Capital flow", description: "Tariff exposure, foreign supply chain leakage, and domestic production options." },
+  { name: "Lifecycle", description: "Biodegradability and what happens to the material after use." },
+  { name: "Origin", description: "Where the material and product are likely made." },
+  { name: "Alternatives", description: "Lower-petroleum materials and products that do the same job." },
+];
+
 export default function HowItWorksPage() {
   return (
     <div className="min-h-screen bg-[#070b12] text-slate-100">
@@ -83,7 +92,7 @@ export default function HowItWorksPage() {
           How BioLens Works
         </h1>
         <p className="text-slate-400 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto">
-          Six steps to understand any product&apos;s material composition, health risks, and economic impact.
+          Six steps from search to result, and the six layers every result covers.
         </p>
       </section>
 
@@ -123,8 +132,20 @@ export default function HowItWorksPage() {
         </div>
 
         {/* Note about intelligence layers */}
-        <p className="text-center text-slate-500 text-sm mb-8">
-          Steps 5 and 6 represent deeper analysis, powered by health science data and economic modeling.
+        <p className="text-center text-slate-400 text-sm mb-6">
+          Every result is organized into the same six intelligence layers shown on the home page.
+        </p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
+          {layers.map((l) => (
+            <div key={l.name} className="bg-[#0c1829] border border-[#1e3a5f] rounded-lg p-4">
+              <p className="text-sm font-semibold text-cyan-400 mb-1">{l.name}</p>
+              <p className="text-xs text-slate-400 leading-relaxed">{l.description}</p>
+            </div>
+          ))}
+        </div>
+        <p className="text-center text-slate-500 text-xs leading-relaxed max-w-2xl mx-auto">
+          Petroload bands: bio-based 20 or less, bridge 21 to 50, synthetic 51 to 80, petrochemical above 80.
+          Scores are educational estimates based on publicly available data and material chemistry.
         </p>
       </section>
 

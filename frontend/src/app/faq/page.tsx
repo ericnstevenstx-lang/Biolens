@@ -94,7 +94,7 @@ export default async function FAQPage() {
               <span className="text-cyan-400 text-lg transition-transform group-open:rotate-45">+</span>
             </summary>
             <div className="px-6 pb-5 text-sm text-slate-300 leading-relaxed border-t border-[#1e3a5f] pt-4">
-              BioLens is currently funded independently. We have no brand sponsorships and no advertising. Our material intelligence is not influenced by any commercial interest. Future revenue may come from premium features and our marketplace partner FiberFoundry, but core material transparency will always remain free.
+              BioLens is currently funded independently. We have no brand sponsorships and no advertising. Alternatives may link to Sane Goods, a store in the same ecosystem, but no brand or store can pay to change a score. Future revenue may come from premium features, but core material transparency will always remain free.
             </div>
           </details>
 
@@ -112,11 +112,11 @@ export default async function FAQPage() {
           {/* Q9 */}
           <details className="group bg-[#0c1829] border border-[#1e3a5f] rounded-lg">
             <summary className="cursor-pointer px-6 py-4 text-sm font-semibold text-white flex items-center justify-between list-none">
-              <span>What is FiberFoundry?</span>
+              <span>What is Sane Goods?</span>
               <span className="text-cyan-400 text-lg transition-transform group-open:rotate-45">+</span>
             </summary>
             <div className="px-6 pb-5 text-sm text-slate-300 leading-relaxed border-t border-[#1e3a5f] pt-4">
-              FiberFoundry is our marketplace partner that curates bio-based product alternatives. When BioLens identifies a petrochemical-heavy product, FiberFoundry offers vetted replacements made from more sustainable, bio-based materials. FiberFoundry independently verifies the material claims of the products it lists.
+              Sane Goods is a store for everyday goods made from plants, opening in January 2027. When BioLens finds a petrochemical-heavy product, the alternatives panel can link to lower-petroleum options at Sane Goods. Sane Goods products are scored with the same BioLens method as every other product, and Sane Goods has no say over the scores.
             </div>
           </details>
 

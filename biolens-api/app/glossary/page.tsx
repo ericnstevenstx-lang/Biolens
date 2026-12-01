@@ -394,7 +394,7 @@ export default function GlossaryPage() {
             </p>
             <div className="flex gap-4 mt-3 text-xs text-slate-600">
               <a
-                href="https://nowweevolve.com"
+                href="https://www.nowweevolve.com"
                 target="_blank"
                 rel="noopener"
                 className="hover:text-slate-400"
@@ -402,20 +402,20 @@ export default function GlossaryPage() {
                 Now We Evolve
               </a>
               <a
-                href="https://bioeconomyfoundation.org"
+                href="https://www.thebioeconomyfoundation.org"
                 target="_blank"
                 rel="noopener"
                 className="hover:text-slate-400"
               >
-                BioeconomyFoundation.org
+                Bioeconomy Foundation
               </a>
               <a
-                href="https://fiberfoundry.co"
+                href="https://sanegoods.com"
                 target="_blank"
                 rel="noopener"
                 className="hover:text-slate-400"
               >
-                FiberFoundry
+                Sane Goods
               </a>
             </div>
           </div>
