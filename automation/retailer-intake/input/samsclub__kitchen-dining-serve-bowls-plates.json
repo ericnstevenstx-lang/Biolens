@@ -1,0 +1,24 @@
+{
+ "retailer": "samsclub",
+ "retailer_name": "Sam's Club",
+ "site": "https://www.samsclub.com/",
+ "category_tag": "kitchen-dining-serve-bowls-plates",
+ "category_name": "Serve Bowls Plates",
+ "scope_in": "dinner plates, bowls, dinnerware sets, kids plates and bowls for everyday reuse",
+ "scope_out": "disposable plates, serving platters, drinkware",
+ "search_terms": [
+  "dinner plates",
+  "bowls",
+  "dinnerware sets",
+  "kids plates",
+  "bamboo dinner plates",
+  "bamboo bowls",
+  "bamboo dinnerware sets",
+  "bamboo kids plates",
+  "wood dinner plates",
+  "wood bowls",
+  "wood dinnerware sets",
+  "wood kids plates"
+ ],
+ "products_wanted": 25
+}

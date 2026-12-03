@@ -1,0 +1,24 @@
+{
+ "retailer": "samsclub",
+ "retailer_name": "Sam's Club",
+ "site": "https://www.samsclub.com/",
+ "category_tag": "home-bedding-sheets",
+ "category_name": "Bedding Sheets",
+ "scope_in": "fitted sheets, flat sheets, sheet sets, pillowcases sold as part of sheet sets, for adult beds",
+ "scope_out": "duvet covers, standalone pillows, blankets and throws, crib sheets",
+ "search_terms": [
+  "fitted sheets",
+  "flat sheets",
+  "sheet sets",
+  "pillowcases",
+  "organic cotton fitted sheets",
+  "organic cotton flat sheets",
+  "organic cotton sheet sets",
+  "organic cotton pillowcases",
+  "linen fitted sheets",
+  "linen flat sheets",
+  "linen sheet sets",
+  "linen pillowcases"
+ ],
+ "products_wanted": 25
+}

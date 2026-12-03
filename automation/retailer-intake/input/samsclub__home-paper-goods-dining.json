@@ -1,0 +1,24 @@
+{
+ "retailer": "samsclub",
+ "retailer_name": "Sam's Club",
+ "site": "https://www.samsclub.com/",
+ "category_tag": "home-paper-goods-dining",
+ "category_name": "Paper Goods Dining",
+ "scope_in": "paper napkins, disposable plates, bowls, cups, cutlery for home use, compostable tableware",
+ "scope_out": "cloth napkins, reusable dinnerware",
+ "search_terms": [
+  "paper napkins",
+  "disposable plates",
+  "bowls",
+  "cups",
+  "bamboo paper napkins",
+  "bamboo disposable plates",
+  "bamboo bowls",
+  "bamboo cups",
+  "recycled paper napkins",
+  "recycled disposable plates",
+  "recycled bowls",
+  "recycled cups"
+ ],
+ "products_wanted": 25
+}

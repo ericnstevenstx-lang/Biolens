@@ -1,0 +1,24 @@
+{
+ "retailer": "bealls",
+ "retailer_name": "Bealls",
+ "site": "https://www.bealls.com/",
+ "category_tag": "apparel-women-s-tops",
+ "category_name": "Women's Tops",
+ "scope_in": "women's blouses, button-ups, tunics, camisoles, tank tops",
+ "scope_out": "tees (apparel-women-s-tees)",
+ "search_terms": [
+  "women's blouses",
+  "button-ups",
+  "tunics",
+  "camisoles",
+  "organic cotton women's blouses",
+  "organic cotton button-ups",
+  "organic cotton tunics",
+  "organic cotton camisoles",
+  "linen women's blouses",
+  "linen button-ups",
+  "linen tunics",
+  "linen camisoles"
+ ],
+ "products_wanted": 25
+}

@@ -1,0 +1,65 @@
+[
+ {
+  "gtin": "10051497406988",
+  "retailer": "officedepot",
+  "category_tag": "home-paper-goods-cleaning",
+  "product_url": "https://www.officedepot.com/a/products/6346620/Everest-Center-Pull-Paper-Towels-2/",
+  "product_name": "Everest Center-Pull Paper Towels - 2 Ply - 600 Sheets/Roll - Natural"
+ },
+ {
+  "gtin": "20644632902475",
+  "retailer": "officedepot",
+  "category_tag": "home-paper-goods-cleaning",
+  "product_url": "https://www.officedepot.com/a/products/876948/Eco-Products-Plant-Starch-Material-Cutlery/",
+  "product_name": "Eco Products Plant Starch Material Cutlery Forks Beige Pack Of 50 - Office Depot"
+ },
+ {
+  "gtin": "20644632902482",
+  "retailer": "officedepot",
+  "category_tag": "home-paper-goods-cleaning",
+  "product_url": "https://www.officedepot.com/a/products/876966/Eco-Products-Plant-Starch-Material-Cutlery/",
+  "product_name": "Eco-Products® Plant Starch Material Cutlery, Spoons, Beige, Pack Of 50"
+ },
+ {
+  "gtin": "40080196397779",
+  "retailer": "officedepot",
+  "category_tag": "home-paper-goods-cleaning",
+  "product_url": "https://www.officedepot.com/a/products/410313/Medline-ReadyBath-Complete-Washcloths-Fragrance-Free/",
+  "product_name": "Medline ReadyBath Complete Washcloths, Fragrance Free, 5 Cloths Per Soft Pack, Case Of 30 Packs"
+ },
+ {
+  "gtin": "40884389114378",
+  "retailer": "officedepot",
+  "category_tag": "home-paper-goods-cleaning",
+  "product_url": "https://www.officedepot.com/a/products/818663/Medline-Standard-Roll-Paper-Towels-8/",
+  "product_name": "Medline Standard Roll Paper Towels, 8\" x 800', White, Pack Of 6"
+ },
+ {
+  "gtin": "722950343388",
+  "retailer": "officedepot",
+  "category_tag": "home-paper-goods-cleaning",
+  "product_url": "https://www.officedepot.com/a/products/5105207/DM-Merchandising-Soap-N-Suds-En/",
+  "product_name": "DM Merchandising Soap N' Suds En Route Soap Sheets, Lavender Scent, Pack Of 100"
+ },
+ {
+  "gtin": "810326012362",
+  "retailer": "officedepot",
+  "category_tag": "home-paper-goods-cleaning",
+  "product_url": "https://www.officedepot.com/a/products/2555637/LoCor-Hardwound-1-Ply-Paper-Towels/",
+  "product_name": "LoCor; Hardwound 1-Ply Paper Towels, 850' Per Roll, Pack Of 6 Rolls - 1 Ply - 7\" Width x 850 ft Length - White - 6 Rolls Per Carton - 6 / Carton"
+ },
+ {
+  "gtin": "20644632902482",
+  "retailer": "officedepot",
+  "category_tag": "home-paper-goods-dining",
+  "product_url": "https://www.officedepot.com/a/products/876966/Eco-Products-Plant-Starch-Material-Cutlery/",
+  "product_name": "Eco-Products® Plant Starch Material Cutlery, Spoons, Beige, Pack Of 50"
+ },
+ {
+  "gtin": "812855011946",
+  "retailer": "officedepot",
+  "category_tag": "home-paper-goods-dining",
+  "product_url": "https://www.officedepot.com/a/products/6083652/Stalk-Market-Compostable-Round-Plates-6/",
+  "product_name": "StalkMarket Compostable Round Plates, 6\", White, Pack Of 1,000 Plates"
+ }
+]

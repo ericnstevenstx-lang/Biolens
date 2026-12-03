@@ -1,0 +1,24 @@
+{
+ "retailer": "bealls",
+ "retailer_name": "Bealls",
+ "site": "https://www.bealls.com/",
+ "category_tag": "home-bedding-throws-blankets",
+ "category_name": "Bedding Throws Blankets",
+ "scope_in": "blankets, throws, quilts, coverlets, weighted blankets",
+ "scope_out": "duvets and comforters, baby blankets",
+ "search_terms": [
+  "blankets",
+  "throws",
+  "quilts",
+  "coverlets",
+  "organic cotton blankets",
+  "organic cotton throws",
+  "organic cotton quilts",
+  "organic cotton coverlets",
+  "linen blankets",
+  "linen throws",
+  "linen quilts",
+  "linen coverlets"
+ ],
+ "products_wanted": 25
+}

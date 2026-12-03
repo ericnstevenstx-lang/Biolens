@@ -1,0 +1,24 @@
+{
+ "retailer": "samsclub",
+ "retailer_name": "Sam's Club",
+ "site": "https://www.samsclub.com/",
+ "category_tag": "home-linen-rugs-mats",
+ "category_name": "Linen Rugs Mats",
+ "scope_in": "area rugs, runners, door mats, bath mats, kitchen mats, floor mats",
+ "scope_out": "yoga mats, car mats",
+ "search_terms": [
+  "area rugs",
+  "runners",
+  "door mats",
+  "bath mats",
+  "organic cotton area rugs",
+  "organic cotton runners",
+  "organic cotton door mats",
+  "organic cotton bath mats",
+  "linen area rugs",
+  "linen runners",
+  "linen door mats",
+  "linen bath mats"
+ ],
+ "products_wanted": 25
+}

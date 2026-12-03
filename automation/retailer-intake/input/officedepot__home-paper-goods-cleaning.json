@@ -1,0 +1,24 @@
+{
+ "retailer": "officedepot",
+ "retailer_name": "Office Depot",
+ "site": "https://www.officedepot.com/",
+ "category_tag": "home-paper-goods-cleaning",
+ "category_name": "Paper Goods Cleaning",
+ "scope_in": "paper towels, reusable paper towel alternatives, Swedish dishcloths sold as towel replacements",
+ "scope_out": "toilet paper, sponges",
+ "search_terms": [
+  "paper towels",
+  "Swedish dishcloths",
+  "organic cotton paper towels",
+  "organic cotton Swedish dishcloths",
+  "linen paper towels",
+  "linen Swedish dishcloths",
+  "bamboo paper towels",
+  "bamboo Swedish dishcloths",
+  "wool paper towels",
+  "wool Swedish dishcloths",
+  "polyester paper towels",
+  "polyester Swedish dishcloths"
+ ],
+ "products_wanted": 25
+}

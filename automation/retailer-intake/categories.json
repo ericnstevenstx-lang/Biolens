@@ -1,0 +1,1136 @@
+[
+ {
+  "tag": "home-bedding-sheets",
+  "name": "Bedding Sheets",
+  "department": "home",
+  "scope_in": "fitted sheets, flat sheets, sheet sets, pillowcases sold as part of sheet sets, for adult beds",
+  "scope_out": "duvet covers, standalone pillows, blankets and throws, crib sheets"
+ },
+ {
+  "tag": "home-bedding-duvet",
+  "name": "Bedding Duvet",
+  "department": "home",
+  "scope_in": "duvet inserts, comforters, duvet covers",
+  "scope_out": "sheets, pillows, throws"
+ },
+ {
+  "tag": "home-bedding-pillows-cases",
+  "name": "Bedding Pillows Cases",
+  "department": "home",
+  "scope_in": "bed pillows, pillow inserts, pillow protectors, standalone pillowcases",
+  "scope_out": "decorative throw pillows, sheet sets"
+ },
+ {
+  "tag": "home-bedding-throws-blankets",
+  "name": "Bedding Throws Blankets",
+  "department": "home",
+  "scope_in": "blankets, throws, quilts, coverlets, weighted blankets",
+  "scope_out": "duvets and comforters, baby blankets"
+ },
+ {
+  "tag": "home-linen-cooking",
+  "name": "Linen Cooking",
+  "department": "home",
+  "scope_in": "kitchen towels, dish cloths, aprons, oven mitts, pot holders, napkins for kitchen use",
+  "scope_out": "tablecloths, bath towels, cleaning sponges"
+ },
+ {
+  "tag": "home-linen-curtains-drapes",
+  "name": "Linen Curtains Drapes",
+  "department": "home",
+  "scope_in": "window curtains, drapes, sheers, curtain panels, bamboo and woven wood blinds",
+  "scope_out": "shower curtains, hardware"
+ },
+ {
+  "tag": "home-linen-rugs-mats",
+  "name": "Linen Rugs Mats",
+  "department": "home",
+  "scope_in": "area rugs, runners, door mats, bath mats, kitchen mats, floor mats",
+  "scope_out": "yoga mats, car mats"
+ },
+ {
+  "tag": "home-linen-table-covers",
+  "name": "Linen Table Covers",
+  "department": "home",
+  "scope_in": "tablecloths, table runners, placemats, cloth napkins for dining",
+  "scope_out": "kitchen towels, paper napkins"
+ },
+ {
+  "tag": "home-paper-goods-bath",
+  "name": "Paper Goods Bath",
+  "department": "home",
+  "scope_in": "toilet paper, facial tissue",
+  "scope_out": "paper towels, napkins"
+ },
+ {
+  "tag": "home-paper-goods-cleaning",
+  "name": "Paper Goods Cleaning",
+  "department": "home",
+  "scope_in": "paper towels, reusable paper towel alternatives, Swedish dishcloths sold as towel replacements",
+  "scope_out": "toilet paper, sponges"
+ },
+ {
+  "tag": "home-paper-goods-dining",
+  "name": "Paper Goods Dining",
+  "department": "home",
+  "scope_in": "paper napkins, disposable plates, bowls, cups, cutlery for home use, compostable tableware",
+  "scope_out": "cloth napkins, reusable dinnerware"
+ },
+ {
+  "tag": "home-cleaning-laundry-dish-tools",
+  "name": "Cleaning Laundry Dish Tools",
+  "department": "home",
+  "scope_in": "dish brushes, sponges, scrubbers, scouring pads, dish cloths, bottle brushes, soap dishes",
+  "scope_out": "dish soap, drying racks"
+ },
+ {
+  "tag": "home-cleaning-laundry-laundry-tools",
+  "name": "Cleaning Laundry Laundry Tools",
+  "department": "home",
+  "scope_in": "wool dryer balls, laundry baskets, hampers, drying racks for clothes, clothespins, lint brushes, mesh wash bags",
+  "scope_out": "detergent, dryer sheets (soap-refills)"
+ },
+ {
+  "tag": "home-cleaning-laundry-soap-refills",
+  "name": "Cleaning Laundry Soap Refills",
+  "department": "home",
+  "scope_in": "laundry detergent sheets, powders, strips, refill concentrates, dish soap bars and refills, all-purpose cleaner concentrates and tablets",
+  "scope_out": "brushes, sponges, tools"
+ },
+ {
+  "tag": "home-cleaning-laundry-surface-scrub",
+  "name": "Cleaning Laundry Surface Scrub",
+  "department": "home",
+  "scope_in": "brooms, mops, dustpans, dusters, scrub brushes, toilet brushes, squeegees, microfiber and natural cloths",
+  "scope_out": "dish tools, cleaning chemicals"
+ },
+ {
+  "tag": "home-storage-organization-bins-baskets",
+  "name": "Storage Organization Bins Baskets",
+  "department": "home",
+  "scope_in": "storage bins, baskets, crates, cube bins, laundry-room and closet baskets, decorative storage baskets",
+  "scope_out": "jars, trays, closet hangers"
+ },
+ {
+  "tag": "home-storage-organization-closet",
+  "name": "Storage Organization Closet",
+  "department": "home",
+  "scope_in": "hangers, shoe racks, closet organizers, garment bags, drawer dividers, shelf dividers",
+  "scope_out": "bins and baskets, laundry hampers"
+ },
+ {
+  "tag": "home-storage-organization-jars-lids",
+  "name": "Storage Organization Jars Lids",
+  "department": "home",
+  "scope_in": "glass storage jars, canisters, pantry jars with lids, spice jars, bamboo-lid containers, mason jars and lids",
+  "scope_out": "plastic food storage sets (kitchen-dining-storage-food-storage)"
+ },
+ {
+  "tag": "home-storage-organization-trays-caddies",
+  "name": "Storage Organization Trays Caddies",
+  "department": "home",
+  "scope_in": "trays, caddies, catch-alls, entryway organizers, bathroom organizers, shower caddies, desk trays for home",
+  "scope_out": "office desk accessories, kitchen utensil holders"
+ },
+ {
+  "tag": "kitchen-dining-serve-bowls-plates",
+  "name": "Serve Bowls Plates",
+  "department": "kitchen-dining",
+  "scope_in": "dinner plates, bowls, dinnerware sets, kids plates and bowls for everyday reuse",
+  "scope_out": "disposable plates, serving platters, drinkware"
+ },
+ {
+  "tag": "kitchen-dining-serve-drinkware-straws",
+  "name": "Serve Drinkware Straws",
+  "department": "kitchen-dining",
+  "scope_in": "reusable drinking straws, straw sets with cleaning brushes, cups, tumblers, glasses for everyday home use",
+  "scope_out": "insulated travel bottles, single-use party cups, barware sets"
+ },
+ {
+  "tag": "kitchen-dining-serve-serving-entertaining",
+  "name": "Serve Serving Entertaining",
+  "department": "kitchen-dining",
+  "scope_in": "serving platters, boards, serving bowls, trays, coasters, trivets, pitchers, salad servers",
+  "scope_out": "cutting boards for prep, dinner plates, drinkware"
+ },
+ {
+  "tag": "kitchen-dining-create-cooking-tools",
+  "name": "Create Cooking Tools",
+  "department": "kitchen-dining",
+  "scope_in": "spatulas, spoons, turners, whisks, tongs, ladles, rolling pins, mixing bowls",
+  "scope_out": "knives, chopsticks, eating utensils, cookware pots and pans"
+ },
+ {
+  "tag": "kitchen-dining-create-utensils-chopsticks",
+  "name": "Create Utensils Chopsticks",
+  "department": "kitchen-dining",
+  "scope_in": "reusable chopsticks, eating utensil sets, travel cutlery, kids utensils, flatware alternatives",
+  "scope_out": "cooking tools, disposable cutlery"
+ },
+ {
+  "tag": "kitchen-dining-prep-boards-prep",
+  "name": "Prep Boards Prep",
+  "department": "kitchen-dining",
+  "scope_in": "cutting boards, chopping blocks, prep boards, board care oils",
+  "scope_out": "serving boards, knives"
+ },
+ {
+  "tag": "kitchen-dining-storage-food-storage",
+  "name": "Storage Food Storage",
+  "department": "kitchen-dining",
+  "scope_in": "food storage containers, beeswax wraps, silicone and fabric bowl covers, produce bags, bread boxes, lunch containers for home fridge use",
+  "scope_out": "pantry jars (home-storage-organization-jars-lids), lunch boxes and bento (kitchen-dining-essentials-lunch-bento)"
+ },
+ {
+  "tag": "kitchen-dining-storage-organization",
+  "name": "Storage Organization",
+  "department": "kitchen-dining",
+  "scope_in": "drawer organizers, utensil holders, spice racks, shelf risers, pantry organizers, dish and lid organizers",
+  "scope_out": "jars, food containers"
+ },
+ {
+  "tag": "kitchen-dining-cleanup-drying-racks",
+  "name": "Cleanup Drying Racks",
+  "department": "kitchen-dining",
+  "scope_in": "dish drying racks, dish mats, bottle drying racks, sink caddies, compost pails for the counter",
+  "scope_out": "dish brushes, sponges"
+ },
+ {
+  "tag": "kitchen-dining-essentials-lunch-bento",
+  "name": "Essentials Lunch Bento",
+  "department": "kitchen-dining",
+  "scope_in": "lunch boxes, bento boxes, insulated bottles, food jars, lunch bags, reusable snack and sandwich bags",
+  "scope_out": "home fridge storage, kids feeding bowls"
+ },
+ {
+  "tag": "personal-care-essentials-oral-care",
+  "name": "Essentials Oral Care",
+  "department": "personal-care",
+  "scope_in": "toothbrushes, floss, floss picks, tongue scrapers, toothbrush holders and travel cases, toothpaste tablets and toothpaste only when full ingredients are stated",
+  "scope_out": "electric toothbrush motors, mouthwash"
+ },
+ {
+  "tag": "personal-care-essentials-bath-body",
+  "name": "Essentials Bath Body",
+  "department": "personal-care",
+  "scope_in": "body brushes, loofahs, washcloths, bath towels, bath mats, soap dishes, safety razors, sponges, bar soap only when full ingredients are stated",
+  "scope_out": "lotions and washes with incomplete ingredient lists, hair brushes"
+ },
+ {
+  "tag": "personal-care-essentials-hair-care",
+  "name": "Essentials Hair Care",
+  "department": "personal-care",
+  "scope_in": "hair brushes, combs, hair ties, scrunchies, shower caps, shampoo bars only when full ingredients are stated",
+  "scope_out": "liquid shampoo and conditioner, styling tools with motors"
+ },
+ {
+  "tag": "personal-care-essentials-feminine-care",
+  "name": "Essentials Feminine Care",
+  "department": "personal-care",
+  "scope_in": "pads, liners, tampons, period underwear, menstrual cups, reusable pads",
+  "scope_out": "supplements, cosmetics"
+ },
+ {
+  "tag": "baby-kids-bath",
+  "name": "Bath",
+  "department": "baby-kids",
+  "scope_in": "baby bath tubs, hooded towels, washcloths, bath toys, bath mats and kneelers, bath sponges for babies and kids",
+  "scope_out": "soaps and washes, adult towels"
+ },
+ {
+  "tag": "baby-kids-feeding",
+  "name": "Feeding",
+  "department": "baby-kids",
+  "scope_in": "baby bowls, plates, cups, sippy cups, utensils, bibs, bottles, placemats for babies and toddlers",
+  "scope_out": "food, formula, high chairs"
+ },
+ {
+  "tag": "baby-kids-toys",
+  "name": "Toys",
+  "department": "baby-kids",
+  "scope_in": "wooden toys, rattles, teethers, stacking toys, blocks, puzzles, plush, ride-ons for babies and young kids",
+  "scope_out": "electronics, screens, bath toys"
+ },
+ {
+  "tag": "baby-kids-storage",
+  "name": "Storage",
+  "department": "baby-kids",
+  "scope_in": "toy bins, nursery baskets, hampers, bookshelves and toy organizers, diaper caddies",
+  "scope_out": "adult closet storage, furniture with drawers"
+ },
+ {
+  "tag": "baby-kids-furntiure",
+  "name": "Furntiure",
+  "department": "baby-kids",
+  "scope_in": "cribs, crib mattresses, changing tables, toddler beds, kids tables and chairs, rockers, high chairs, bookcases",
+  "scope_out": "storage bins, bedding"
+ },
+ {
+  "tag": "baby-kids-wellness",
+  "name": "Wellness",
+  "department": "baby-kids",
+  "scope_in": "thermometers, nasal aspirators, humidifiers, baby carriers and wraps, swaddles, sleep sacks, pacifiers, teethers, diaper covers and cloth diapers",
+  "scope_out": "medicines, lotions with incomplete ingredient lists, toys"
+ },
+ {
+  "tag": "pets-essentials-bedding",
+  "name": "Essentials Bedding",
+  "department": "pets",
+  "scope_in": "dog beds, cat beds, crate mats, blankets for pets, small-animal bedding",
+  "scope_out": "crates, carriers, litter"
+ },
+ {
+  "tag": "pets-essentials-bowls",
+  "name": "Essentials Bowls",
+  "department": "pets",
+  "scope_in": "food and water bowls, elevated feeders, slow feeders, placemats for pet bowls",
+  "scope_out": "fountains with pumps, food storage"
+ },
+ {
+  "tag": "pets-essentials-dining",
+  "name": "Essentials Dining",
+  "department": "pets",
+  "scope_in": "pet food storage containers, treat jars, scoops, lick mats, feeding mats, travel bowls",
+  "scope_out": "bowls (pets-essentials-bowls), food and treats"
+ },
+ {
+  "tag": "pets-essentials-grooming",
+  "name": "Essentials Grooming",
+  "department": "pets",
+  "scope_in": "brushes, combs, nail clippers, grooming gloves, towels, shampoo bars and shampoos only with full ingredients",
+  "scope_out": "clippers with motors, medications"
+ },
+ {
+  "tag": "pets-essentials-leashes-collars",
+  "name": "Essentials Leashes Collars",
+  "department": "pets",
+  "scope_in": "collars, leashes, harnesses, ID tags, poop bag holders",
+  "scope_out": "crates, toys, poop bags themselves (pets-essentials-litter-care)"
+ },
+ {
+  "tag": "pets-essentials-litter-care",
+  "name": "Essentials Litter Care",
+  "department": "pets",
+  "scope_in": "cat litter, litter boxes, scoops, poop bags, pee pads, waste disposal bins",
+  "scope_out": "small-animal bedding (pets-essentials-bedding)"
+ },
+ {
+  "tag": "pets-essentials-toys",
+  "name": "Essentials Toys",
+  "department": "pets",
+  "scope_in": "dog toys, cat toys, chew toys, fetch toys, plush, rope toys, catnip toys",
+  "scope_out": "treats, beds"
+ },
+ {
+  "tag": "office-desk-accessories",
+  "name": "Desk Accessories",
+  "department": "office",
+  "scope_in": "desk organizers, pen holders, monitor stands, mouse pads, desk mats, file holders, tape dispensers, staplers, scissors",
+  "scope_out": "paper products, writing instruments, electronics"
+ },
+ {
+  "tag": "office-desk-notebooks-paper",
+  "name": "Desk Notebooks Paper",
+  "department": "office",
+  "scope_in": "notebooks, journals, planners, printer paper, sticky notes, index cards, envelopes, folders",
+  "scope_out": "pens, pencils, desk hardware"
+ },
+ {
+  "tag": "office-desk-pens-pencils",
+  "name": "Desk Pens Pencils",
+  "department": "office",
+  "scope_in": "pens, pencils, markers, highlighters, erasers, sharpeners, refills",
+  "scope_out": "paper, art supplies sold as kits"
+ },
+ {
+  "tag": "apparel-men-s-tees",
+  "name": "Men's Tees",
+  "department": "apparel",
+  "scope_in": "men's t-shirts, tanks, henleys, long-sleeve tees",
+  "scope_out": "button shirts, sweaters, activewear"
+ },
+ {
+  "tag": "apparel-men-s-socks",
+  "name": "Men's Socks",
+  "department": "apparel",
+  "scope_in": "men's socks: crew, ankle, dress, boot, athletic",
+  "scope_out": "slippers, shoes"
+ },
+ {
+  "tag": "apparel-men-s-underwear",
+  "name": "Men's Underwear",
+  "department": "apparel",
+  "scope_in": "men's briefs, boxers, boxer briefs, trunks, undershirts",
+  "scope_out": "socks, sleepwear"
+ },
+ {
+  "tag": "apparel-women-s-tees",
+  "name": "Women's Tees",
+  "department": "apparel",
+  "scope_in": "women's t-shirts, tanks, long-sleeve tees",
+  "scope_out": "blouses, tops (apparel-women-s-tops), sweaters"
+ },
+ {
+  "tag": "apparel-women-s-socks",
+  "name": "Women's Socks",
+  "department": "apparel",
+  "scope_in": "women's socks: crew, ankle, no-show, boot, athletic, tights only if fiber stated",
+  "scope_out": "slippers, shoes"
+ },
+ {
+  "tag": "apparel-women-s-underwear",
+  "name": "Women's Underwear",
+  "department": "apparel",
+  "scope_in": "women's underwear, bras, bralettes, camisoles, period underwear only if fiber stated",
+  "scope_out": "socks, sleepwear, swimwear"
+ },
+ {
+  "tag": "apparel-kids-tees",
+  "name": "Kids Tees",
+  "department": "apparel",
+  "scope_in": "kids and toddler t-shirts, tanks, long-sleeve tees",
+  "scope_out": "baby onesies (baby-kids), sweaters, button shirts"
+ },
+ {
+  "tag": "apparel-kids-socks",
+  "name": "Kids Socks",
+  "department": "apparel",
+  "scope_in": "kids and toddler socks, grip socks",
+  "scope_out": "shoes, tights"
+ },
+ {
+  "tag": "sports-fitness-fitness-yoga",
+  "name": "Fitness Yoga",
+  "department": "sports-fitness",
+  "scope_in": "yoga mats, blocks, straps, bolsters, yoga towels, meditation cushions",
+  "scope_out": "apparel, resistance bands, dumbbells"
+ },
+ {
+  "tag": "garden-outdoor-grow-planters-pots",
+  "name": "Grow Planters Pots",
+  "department": "garden-outdoor",
+  "scope_in": "planters, pots, seed starting trays, grow bags, raised bed kits, saucers",
+  "scope_out": "soil, tools, fencing"
+ },
+ {
+  "tag": "garden-outdoor-grow-compost-bins",
+  "name": "Grow Compost Bins",
+  "department": "garden-outdoor",
+  "scope_in": "outdoor compost bins, tumblers, worm bins, compostable liner bags, compost aerators",
+  "scope_out": "countertop compost pails (kitchen-dining-cleanup-drying-racks), fertilizer"
+ },
+ {
+  "tag": "garden-outdoor-essentials-ties-rope",
+  "name": "Essentials Ties Rope",
+  "department": "garden-outdoor",
+  "scope_in": "garden twine, plant ties, jute and sisal rope, trellis netting, tree ties, bungee alternatives",
+  "scope_out": "fencing, hoses, tools"
+ },
+ {
+  "tag": "home-furniture-bed",
+  "name": "Furniture Bed",
+  "department": "home",
+  "scope_in": "bed frames, headboards, platform beds, nightstands, bed slats",
+  "scope_out": "mattresses, bedding textiles"
+ },
+ {
+  "tag": "home-furniture-dining",
+  "name": "Furniture Dining",
+  "department": "home",
+  "scope_in": "dining tables, dining chairs, benches, bar stools",
+  "scope_out": "tableware, table linens"
+ },
+ {
+  "tag": "home-furniture-living-room",
+  "name": "Furniture Living Room",
+  "department": "home",
+  "scope_in": "sofas, sectionals, accent chairs, ottomans, coffee tables, TV stands",
+  "scope_out": "outdoor furniture, office chairs"
+ },
+ {
+  "tag": "home-furniture-tables",
+  "name": "Furniture Tables",
+  "department": "home",
+  "scope_in": "side tables, console tables, desks, end tables, entryway tables",
+  "scope_out": "dining tables (home-furniture-dining)"
+ },
+ {
+  "tag": "home-furniture-storage",
+  "name": "Furniture Storage",
+  "department": "home",
+  "scope_in": "bookcases, dressers, cabinets, shelving units, storage benches",
+  "scope_out": "bins and baskets"
+ },
+ {
+  "tag": "home-furniture-outdoor",
+  "name": "Furniture Outdoor",
+  "department": "home",
+  "scope_in": "patio furniture, outdoor dining sets, adirondack chairs, porch swings",
+  "scope_out": "garden structures"
+ },
+ {
+  "tag": "home-furniture-gaming",
+  "name": "Furniture Gaming",
+  "department": "home",
+  "scope_in": "gaming desks, gaming chairs, media consoles",
+  "scope_out": "electronics"
+ },
+ {
+  "tag": "home-decor-decor",
+  "name": "Decor",
+  "department": "home",
+  "scope_in": "vases, decorative objects, baskets as decor, candle holders, trays, wall art",
+  "scope_out": "furniture, lighting"
+ },
+ {
+  "tag": "home-decor-frames",
+  "name": "Decor Frames",
+  "department": "home",
+  "scope_in": "picture frames, photo frames, gallery frame sets, mirrors",
+  "scope_out": "wall art prints"
+ },
+ {
+  "tag": "home-decor-lighting",
+  "name": "Decor Lighting",
+  "department": "home",
+  "scope_in": "table lamps, floor lamps, pendant lights, lamp shades, string lights",
+  "scope_out": "light bulbs, ceiling fans"
+ },
+ {
+  "tag": "home-decor-shelves",
+  "name": "Decor Shelves",
+  "department": "home",
+  "scope_in": "floating shelves, wall shelves, ladder shelves, shelf brackets",
+  "scope_out": "bookcases (home-furniture-storage)"
+ },
+ {
+  "tag": "home-decor-storage",
+  "name": "Decor Storage",
+  "department": "home",
+  "scope_in": "decorative storage boxes, baskets, ottomans with storage, wall hooks",
+  "scope_out": "plastic bins"
+ },
+ {
+  "tag": "home-decor-wall-acoustic-panels",
+  "name": "Decor Wall Acoustic Panels",
+  "department": "home",
+  "scope_in": "acoustic wall panels, wood slat panels, felt panels, sound absorbing tiles, wall coverings",
+  "scope_out": "paint"
+ },
+ {
+  "tag": "home-environment-calming",
+  "name": "Environment Calming",
+  "department": "home",
+  "scope_in": "weighted blankets, aromatherapy diffusers, essential oil sets, soy and beeswax candles, meditation cushions",
+  "scope_out": "supplements, pharmaceuticals"
+ },
+ {
+  "tag": "home-environment-filtration",
+  "name": "Environment Filtration",
+  "department": "home",
+  "scope_in": "air purifiers, replacement filters, activated charcoal bags, water filter pitchers and replacement cartridges, shower filters",
+  "scope_out": "HVAC whole house systems"
+ },
+ {
+  "tag": "apparel-men-s-accessories",
+  "name": "Men's Accessories",
+  "department": "apparel",
+  "scope_in": "men's belts, wallets, scarves, gloves, bags, ties",
+  "scope_out": "jewelry, watches"
+ },
+ {
+  "tag": "apparel-men-s-activewear",
+  "name": "Men's Activewear",
+  "department": "apparel",
+  "scope_in": "men's athletic shorts, joggers, performance tees, training tops",
+  "scope_out": "shoes"
+ },
+ {
+  "tag": "apparel-men-s-hats-caps",
+  "name": "Men's Hats Caps",
+  "department": "apparel",
+  "scope_in": "men's caps, beanies, sun hats, bucket hats",
+  "scope_out": ""
+ },
+ {
+  "tag": "apparel-men-s-jackets-coats",
+  "name": "Men's Jackets Coats",
+  "department": "apparel",
+  "scope_in": "men's jackets, coats, parkas, vests, rain shells",
+  "scope_out": ""
+ },
+ {
+  "tag": "apparel-men-s-jeans",
+  "name": "Men's Jeans",
+  "department": "apparel",
+  "scope_in": "men's jeans, denim pants, denim shorts",
+  "scope_out": "chinos (apparel-men-s-pants)"
+ },
+ {
+  "tag": "apparel-men-s-pants",
+  "name": "Men's Pants",
+  "department": "apparel",
+  "scope_in": "men's chinos, trousers, work pants, cargo pants, linen pants",
+  "scope_out": "jeans, activewear"
+ },
+ {
+  "tag": "apparel-men-s-shirts",
+  "name": "Men's Shirts",
+  "department": "apparel",
+  "scope_in": "men's button-up shirts, flannels, polos, henleys",
+  "scope_out": "tees"
+ },
+ {
+  "tag": "apparel-men-s-shorts",
+  "name": "Men's Shorts",
+  "department": "apparel",
+  "scope_in": "men's casual shorts, chino shorts, hemp shorts",
+  "scope_out": "athletic shorts, swim trunks"
+ },
+ {
+  "tag": "apparel-men-s-sweaters-hoodies",
+  "name": "Men's Sweaters Hoodies",
+  "department": "apparel",
+  "scope_in": "men's sweaters, cardigans, hoodies, sweatshirts, fleece",
+  "scope_out": "jackets"
+ },
+ {
+  "tag": "apparel-women-s-accessories",
+  "name": "Women's Accessories",
+  "department": "apparel",
+  "scope_in": "women's bags, belts, scarves, gloves, wallets, hair accessories",
+  "scope_out": "jewelry, watches"
+ },
+ {
+  "tag": "apparel-women-s-active-wear",
+  "name": "Women's Active Wear",
+  "department": "apparel",
+  "scope_in": "women's leggings, sports bras, athletic tops, joggers",
+  "scope_out": "yoga mats, shoes"
+ },
+ {
+  "tag": "apparel-women-s-dresses",
+  "name": "Women's Dresses",
+  "department": "apparel",
+  "scope_in": "women's dresses, jumpsuits, skirts",
+  "scope_out": ""
+ },
+ {
+  "tag": "apparel-women-s-hats-caps",
+  "name": "Women's Hats Caps",
+  "department": "apparel",
+  "scope_in": "women's hats, caps, beanies, sun hats",
+  "scope_out": ""
+ },
+ {
+  "tag": "apparel-women-s-jackets-coats",
+  "name": "Women's Jackets Coats",
+  "department": "apparel",
+  "scope_in": "women's jackets, coats, blazers, vests, rain shells",
+  "scope_out": ""
+ },
+ {
+  "tag": "apparel-women-s-pants",
+  "name": "Women's Pants",
+  "department": "apparel",
+  "scope_in": "women's pants, trousers, jeans, linen pants, wide-leg pants",
+  "scope_out": "leggings (active wear)"
+ },
+ {
+  "tag": "apparel-women-s-shorts",
+  "name": "Women's Shorts",
+  "department": "apparel",
+  "scope_in": "women's shorts, linen shorts, denim shorts",
+  "scope_out": "athletic shorts"
+ },
+ {
+  "tag": "apparel-women-s-sweaters-hoodies",
+  "name": "Women's Sweaters Hoodies",
+  "department": "apparel",
+  "scope_in": "women's sweaters, cardigans, hoodies, sweatshirts",
+  "scope_out": "jackets"
+ },
+ {
+  "tag": "apparel-women-s-tops",
+  "name": "Women's Tops",
+  "department": "apparel",
+  "scope_in": "women's blouses, button-ups, tunics, camisoles, tank tops",
+  "scope_out": "tees (apparel-women-s-tees)"
+ },
+ {
+  "tag": "apparel-kids-accessories",
+  "name": "Kids Accessories",
+  "department": "apparel",
+  "scope_in": "kids backpacks, belts, gloves, scarves, hair accessories",
+  "scope_out": "toys"
+ },
+ {
+  "tag": "apparel-kids-hats",
+  "name": "Kids Hats",
+  "department": "apparel",
+  "scope_in": "kids hats, caps, beanies, sun hats",
+  "scope_out": ""
+ },
+ {
+  "tag": "apparel-kids-jackets-coats",
+  "name": "Kids Jackets Coats",
+  "department": "apparel",
+  "scope_in": "kids jackets, coats, rain jackets, snow suits, vests",
+  "scope_out": ""
+ },
+ {
+  "tag": "apparel-kids-pants",
+  "name": "Kids Pants",
+  "department": "apparel",
+  "scope_in": "kids pants, jeans, joggers, leggings",
+  "scope_out": ""
+ },
+ {
+  "tag": "apparel-kids-shirts",
+  "name": "Kids Shirts",
+  "department": "apparel",
+  "scope_in": "kids button-up shirts, polos, blouses",
+  "scope_out": "tees"
+ },
+ {
+  "tag": "apparel-kids-shorts",
+  "name": "Kids Shorts",
+  "department": "apparel",
+  "scope_in": "kids shorts",
+  "scope_out": ""
+ },
+ {
+  "tag": "apparel-kids-sweaters-hoodies",
+  "name": "Kids Sweaters Hoodies",
+  "department": "apparel",
+  "scope_in": "kids sweaters, hoodies, sweatshirts, cardigans",
+  "scope_out": ""
+ },
+ {
+  "tag": "garden-outdoor-grow-soil-amendments",
+  "name": "Grow Soil Amendments",
+  "department": "garden-outdoor",
+  "scope_in": "potting soil, compost, mulch, coco coir, worm castings, organic fertilizers, peat alternatives",
+  "scope_out": "pesticides"
+ },
+ {
+  "tag": "garden-outdoor-grow-weed-control-erosion",
+  "name": "Grow Weed Control Erosion",
+  "department": "garden-outdoor",
+  "scope_in": "landscape fabric, biodegradable weed barrier, burlap, jute netting, erosion control blankets, coir logs",
+  "scope_out": "herbicides"
+ },
+ {
+  "tag": "garden-outdoor-essentials-tools",
+  "name": "Essentials Tools",
+  "department": "garden-outdoor",
+  "scope_in": "hand trowels, pruners, rakes, shovels, garden gloves, kneelers, watering cans",
+  "scope_out": "power tools"
+ },
+ {
+  "tag": "garden-outdoor-leisure-outdoor-furniture",
+  "name": "Leisure Outdoor Furniture",
+  "department": "garden-outdoor",
+  "scope_in": "outdoor chairs, benches, hammocks, picnic tables, patio sets, outdoor cushions",
+  "scope_out": "structures"
+ },
+ {
+  "tag": "garden-outdoor-leisure-structures",
+  "name": "Leisure Structures",
+  "department": "garden-outdoor",
+  "scope_in": "pergolas, gazebos, sheds, arbors, trellises, raised bed kits, greenhouses",
+  "scope_out": "fencing"
+ },
+ {
+  "tag": "sports-fitness-fitness-activewear",
+  "name": "Fitness Activewear",
+  "department": "sports-fitness",
+  "scope_in": "performance tops, leggings, shorts, sports bras, base layers",
+  "scope_out": "yoga mats, shoes"
+ },
+ {
+  "tag": "sports-fitness-fitness-essentials",
+  "name": "Fitness Essentials",
+  "department": "sports-fitness",
+  "scope_in": "resistance bands, jump ropes, dumbbells, kettlebells, foam rollers, exercise mats, water bottles",
+  "scope_out": "yoga (sports-fitness-fitness-yoga), apparel"
+ },
+ {
+  "tag": "sports-fitness-outdoor-camping",
+  "name": "Outdoor Camping",
+  "department": "sports-fitness",
+  "scope_in": "tents, sleeping bags, sleeping pads, camp chairs, camp kitchen, coolers, lanterns",
+  "scope_out": "hiking packs"
+ },
+ {
+  "tag": "sports-fitness-outdoor-trekking-hiking",
+  "name": "Outdoor Trekking Hiking",
+  "department": "sports-fitness",
+  "scope_in": "backpacks, daypacks, trekking poles, hydration packs, hiking socks, gaiters",
+  "scope_out": "tents, boots"
+ },
+ {
+  "tag": "sports-fitness-outdoor-water",
+  "name": "Outdoor Water",
+  "department": "sports-fitness",
+  "scope_in": "paddle boards, kayaks, life vests, dry bags, snorkel gear, swim towels, water shoes",
+  "scope_out": "boats with motors"
+ },
+ {
+  "tag": "sports-fitness-outdoor-fishing",
+  "name": "Outdoor Fishing",
+  "department": "sports-fitness",
+  "scope_in": "rods, reels, tackle boxes, fishing line, lures, nets, waders",
+  "scope_out": "boats"
+ },
+ {
+  "tag": "sports-fitness-outdoor-boards-field",
+  "name": "Outdoor Boards Field",
+  "department": "sports-fitness",
+  "scope_in": "skateboards, longboards, cornhole boards, field game sets, frisbees, balls",
+  "scope_out": "bikes"
+ },
+ {
+  "tag": "sports-fitness-outdoor-archery",
+  "name": "Outdoor Archery",
+  "department": "sports-fitness",
+  "scope_in": "bows, arrows, targets, quivers, arm guards",
+  "scope_out": "firearms, hunting weapons other than archery"
+ },
+ {
+  "tag": "sports-fitness-outdoor-skiing",
+  "name": "Outdoor Skiing",
+  "department": "sports-fitness",
+  "scope_in": "skis, snowboards, poles, goggles, ski socks, base layers, wax",
+  "scope_out": "lift tickets, apparel outerwear"
+ },
+ {
+  "tag": "adventure-travel-luggage-organizers",
+  "name": "Travel Luggage Organizers",
+  "department": "adventure",
+  "scope_in": "packing cubes, garment folders, shoe bags, laundry bags for travel",
+  "scope_out": "suitcases"
+ },
+ {
+  "tag": "adventure-travel-luggage-refillables",
+  "name": "Travel Luggage Refillables",
+  "department": "adventure",
+  "scope_in": "refillable travel bottles, silicone and aluminum travel containers, solid toiletry tins",
+  "scope_out": "toiletries themselves"
+ },
+ {
+  "tag": "adventure-travel-luggage-tech-on-the-go",
+  "name": "Travel Luggage Tech On The Go",
+  "department": "adventure",
+  "scope_in": "cable organizers, tech pouches, travel adapters, power banks with natural housings, laptop sleeves",
+  "scope_out": "phones, laptops"
+ },
+ {
+  "tag": "adventure-travel-luggage-toiletry",
+  "name": "Travel Luggage Toiletry",
+  "department": "adventure",
+  "scope_in": "toiletry bags, dopp kits, hanging wash bags",
+  "scope_out": "toiletries"
+ },
+ {
+  "tag": "eco-electronics-audio-personal",
+  "name": "Audio Personal",
+  "department": "eco-electronics",
+  "scope_in": "headphones and earbuds with wood, bamboo or recycled housings, headphone stands",
+  "scope_out": "internal electronics"
+ },
+ {
+  "tag": "eco-electronics-audio-speakers",
+  "name": "Audio Speakers",
+  "department": "eco-electronics",
+  "scope_in": "bluetooth speakers and radios with wood, bamboo, cork or recycled housings",
+  "scope_out": "car audio"
+ },
+ {
+  "tag": "eco-electronics-audio-sound-panels",
+  "name": "Audio Sound Panels",
+  "department": "eco-electronics",
+  "scope_in": "acoustic panels, bass traps, felt and wood diffusers for studios and rooms",
+  "scope_out": "speakers"
+ },
+ {
+  "tag": "eco-electronics-devices-accessories",
+  "name": "Devices Accessories",
+  "department": "eco-electronics",
+  "scope_in": "phone cases, laptop sleeves, screen cleaning kits, cable wraps made of cork, wood, wheat straw, recycled plastic",
+  "scope_out": "phones themselves"
+ },
+ {
+  "tag": "eco-electronics-devices-chargers",
+  "name": "Devices Chargers",
+  "department": "eco-electronics",
+  "scope_in": "chargers, charging cables, power banks, wireless charging pads with wood, bamboo, wheat straw or recycled housings",
+  "scope_out": "batteries"
+ },
+ {
+  "tag": "eco-electronics-devices-stands-hubs",
+  "name": "Devices Stands Hubs",
+  "department": "eco-electronics",
+  "scope_in": "phone stands, laptop stands, monitor risers, docking hubs in wood, bamboo, cork or aluminum",
+  "scope_out": "monitors"
+ },
+ {
+  "tag": "eco-electronics-computers-mice-keyboards",
+  "name": "Computers Mice Keyboards",
+  "department": "eco-electronics",
+  "scope_in": "bamboo and wood keyboards and mice, wrist rests, mouse pads in cork or wool",
+  "scope_out": "computers"
+ },
+ {
+  "tag": "personal-care-essentials-nails",
+  "name": "Essentials Nails",
+  "department": "personal-care",
+  "scope_in": "nail files, clippers, buffers, cuticle tools, nail brushes, manicure sets; polish only with full ingredients",
+  "scope_out": "salon equipment"
+ },
+ {
+  "tag": "personal-care-essentials-cosmetics",
+  "name": "Essentials Cosmetics",
+  "department": "personal-care",
+  "scope_in": "makeup brushes, sponges, compacts, reusable cotton rounds, makeup bags; cosmetics only with full ingredient lists",
+  "scope_out": "fragrance"
+ },
+ {
+  "tag": "personal-care-healing-first-aid",
+  "name": "Healing First Aid",
+  "department": "personal-care",
+  "scope_in": "bandages, gauze, first aid kits, hot and cold packs, wraps and braces",
+  "scope_out": "prescription medicines"
+ },
+ {
+  "tag": "personal-care-healing-skin-care",
+  "name": "Healing Skin Care",
+  "department": "personal-care",
+  "scope_in": "face and body tools (dry brushes, gua sha, rollers, konjac sponges) and skin care products with full ingredient lists",
+  "scope_out": "prescription treatments"
+ },
+ {
+  "tag": "personal-care-healing-baby-kids",
+  "name": "Healing Baby Kids",
+  "department": "personal-care",
+  "scope_in": "baby thermometers, nasal aspirators, teething relief, kids first aid, baby grooming kits",
+  "scope_out": "toys, diapers"
+ },
+ {
+  "tag": "personal-care-healing-hollistic-healing",
+  "name": "Healing Holistic Healing",
+  "department": "personal-care",
+  "scope_in": "acupressure mats, massage tools, heat wraps, salt lamps, herbal compresses",
+  "scope_out": "supplements"
+ },
+ {
+  "tag": "build-diy-materials-3d-printing",
+  "name": "Diy Materials 3D Printing",
+  "department": "build",
+  "scope_in": "3D printer filament (PLA, wood-fill, hemp-fill, PHA, recycled), resin alternatives",
+  "scope_out": "printers (build-essentials-3d-printers)"
+ },
+ {
+  "tag": "build-diy-materials-binders",
+  "name": "Diy Materials Binders",
+  "department": "build",
+  "scope_in": "lime binders for hempcrete, natural plasters, clay plaster, casein and soy binders, bio-based resins",
+  "scope_out": "portland cement and epoxy as incumbents only"
+ },
+ {
+  "tag": "build-diy-materials-charcoal-purifiers",
+  "name": "Diy Materials Charcoal Purifiers",
+  "department": "build",
+  "scope_in": "activated charcoal, biochar, bamboo charcoal bags and filter media sold for building and air purification",
+  "scope_out": "consumer air purifiers"
+ },
+ {
+  "tag": "build-diy-materials-fabrics",
+  "name": "Diy Materials Fabrics",
+  "department": "build",
+  "scope_in": "hemp, linen, jute, cotton canvas and burlap fabric sold by the yard or roll, upholstery fabric",
+  "scope_out": "finished textiles"
+ },
+ {
+  "tag": "build-diy-materials-hurd-shives",
+  "name": "Diy Materials Hurd Shives",
+  "department": "build",
+  "scope_in": "hemp hurd, hemp shiv, hempcrete aggregate sold in bags or bales",
+  "scope_out": "pet bedding"
+ },
+ {
+  "tag": "build-diy-materials-mats-nonwovens",
+  "name": "Diy Materials Mats Nonwovens",
+  "department": "build",
+  "scope_in": "natural fiber mats, felts, nonwoven batting, coir mats, wool felt sheets sold as materials",
+  "scope_out": "floor mats for homes"
+ },
+ {
+  "tag": "build-diy-materials-poles-culms",
+  "name": "Diy Materials Poles Culms",
+  "department": "build",
+  "scope_in": "bamboo poles, culms, treated bamboo lumber, hemp stalk bundles, willow rods",
+  "scope_out": "finished furniture"
+ },
+ {
+  "tag": "build-diy-materials-splits-slats",
+  "name": "Diy Materials Splits Slats",
+  "department": "build",
+  "scope_in": "bamboo splits, slats, lath, reed, wood slats sold as materials",
+  "scope_out": "fencing panels"
+ },
+ {
+  "tag": "build-diy-materials-yarns-webbing",
+  "name": "Diy Materials Yarns Webbing",
+  "department": "build",
+  "scope_in": "hemp, jute, cotton and wool yarn, twine, webbing, rope sold as craft or construction material",
+  "scope_out": "garden twine (garden-outdoor-essentials-ties-rope)"
+ },
+ {
+  "tag": "build-structural-finishes-beams-trim",
+  "name": "Structural Finishes Beams Trim",
+  "department": "build",
+  "scope_in": "wood beams, trim, molding, baseboards, bamboo trim, reclaimed wood",
+  "scope_out": "flooring"
+ },
+ {
+  "tag": "build-structural-finishes-flooring",
+  "name": "Structural Finishes Flooring",
+  "department": "build",
+  "scope_in": "bamboo flooring, cork flooring, hardwood, linoleum, hemp and jute floor coverings",
+  "scope_out": "rugs"
+ },
+ {
+  "tag": "build-structural-finishes-insulation",
+  "name": "Structural Finishes Insulation",
+  "department": "build",
+  "scope_in": "hemp batt, wool batt, cellulose, cork board, wood fiber board, cotton denim insulation; fiberglass and spray foam as incumbents",
+  "scope_out": ""
+ },
+ {
+  "tag": "build-structural-finishes-panels-boards",
+  "name": "Structural Finishes Panels Boards",
+  "department": "build",
+  "scope_in": "hempboard, strawboard, wheat straw panels, MDF alternatives, plywood, OSB, bamboo panels, cork panels",
+  "scope_out": "acoustic decor panels"
+ },
+ {
+  "tag": "build-structural-finishes-roofing",
+  "name": "Structural Finishes Roofing",
+  "department": "build",
+  "scope_in": "cedar shakes, slate, clay tile, metal roofing, recycled rubber shingles, green roof trays",
+  "scope_out": "gutters"
+ },
+ {
+  "tag": "build-garden-outdoor-fencing-screens",
+  "name": "Garden Outdoor Fencing Screens",
+  "department": "build",
+  "scope_in": "bamboo fencing, reed screens, willow screens, wood fence panels, privacy screens",
+  "scope_out": "structures"
+ },
+ {
+  "tag": "build-garden-outdoor-structures",
+  "name": "Garden Outdoor Structures",
+  "department": "build",
+  "scope_in": "sheds, pergola kits, greenhouse kits, chicken coops, cold frames",
+  "scope_out": "furniture"
+ },
+ {
+  "tag": "build-garden-outdoor-supports",
+  "name": "Garden Outdoor Supports",
+  "department": "build",
+  "scope_in": "bamboo stakes, trellises, tomato cages, plant supports, arbors",
+  "scope_out": "fencing"
+ },
+ {
+  "tag": "build-essentials-3d-printers",
+  "name": "Essentials 3D Printers",
+  "department": "build",
+  "scope_in": "3D printers and print beds",
+  "scope_out": "filament"
+ },
+ {
+  "tag": "build-essentials-tools",
+  "name": "Essentials Tools",
+  "department": "build",
+  "scope_in": "hand tools with wood handles, saws, hammers, chisels, planes, measuring tools, tool storage",
+  "scope_out": "power tools"
+ },
+ {
+  "tag": "diy-materials-shop-by-material-blocks-panels",
+  "name": "Shop By Material Blocks Panels",
+  "department": "diy-materials",
+  "scope_in": "hempcrete blocks, compressed earth blocks, straw panels, cork blocks, mycelium panels",
+  "scope_out": ""
+ },
+ {
+  "tag": "diy-materials-shop-by-material-insulation",
+  "name": "Shop By Material Insulation",
+  "department": "diy-materials",
+  "scope_in": "insulation materials by type: hemp, wool, cellulose, cork, wood fiber, cotton",
+  "scope_out": ""
+ },
+ {
+  "tag": "diy-materials-shop-by-material-trim-dowels",
+  "name": "Shop By Material Trim Dowels",
+  "department": "diy-materials",
+  "scope_in": "wood dowels, bamboo dowels, trim stock, edge banding",
+  "scope_out": ""
+ },
+ {
+  "tag": "diy-materials-shop-by-material-veneers",
+  "name": "Shop By Material Veneers",
+  "department": "diy-materials",
+  "scope_in": "wood veneer, bamboo veneer, cork veneer sheets",
+  "scope_out": ""
+ },
+ {
+  "tag": "auto-marine-essentials-accessories",
+  "name": "Essentials Accessories",
+  "department": "auto-marine",
+  "scope_in": "car seat covers, floor mats, steering wheel covers, boat cushions, cargo liners in natural fibers, cork or recycled materials",
+  "scope_out": "parts, tires"
+ },
+ {
+  "tag": "auto-marine-essentials-interior-panels",
+  "name": "Essentials Interior Panels",
+  "department": "auto-marine",
+  "scope_in": "aftermarket door panels, headliners, trunk liners, dash kits in natural fiber composites, bamboo or cork",
+  "scope_out": "OEM parts"
+ },
+ {
+  "tag": "disaster-preparation-essentials",
+  "name": "Essentials",
+  "department": "disaster-preparation",
+  "scope_in": "emergency kits, first aid kits, emergency food storage containers, hand crank radios",
+  "scope_out": "firearms, ammunition"
+ },
+ {
+  "tag": "disaster-preparation-field",
+  "name": "Field",
+  "department": "disaster-preparation",
+  "scope_in": "flashlights, lanterns, multi-tools, fire starters, work gloves, tarps",
+  "scope_out": "weapons"
+ },
+ {
+  "tag": "disaster-preparation-filtration",
+  "name": "Filtration",
+  "department": "disaster-preparation",
+  "scope_in": "water filters, gravity filters, purification tablets, water storage containers",
+  "scope_out": ""
+ },
+ {
+  "tag": "disaster-preparation-power",
+  "name": "Power",
+  "department": "disaster-preparation",
+  "scope_in": "solar chargers, portable power stations, solar lanterns, rechargeable batteries",
+  "scope_out": "generators with engines"
+ },
+ {
+  "tag": "disaster-preparation-shelter",
+  "name": "Shelter",
+  "department": "disaster-preparation",
+  "scope_in": "emergency blankets, wool blankets, tarps, tents, sleeping bags, ponchos",
+  "scope_out": ""
+ }
+]
