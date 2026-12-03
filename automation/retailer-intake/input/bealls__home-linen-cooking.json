@@ -1,0 +1,24 @@
+{
+ "retailer": "bealls",
+ "retailer_name": "Bealls",
+ "site": "https://www.bealls.com/",
+ "category_tag": "home-linen-cooking",
+ "category_name": "Linen Cooking",
+ "scope_in": "kitchen towels, dish cloths, aprons, oven mitts, pot holders, napkins for kitchen use",
+ "scope_out": "tablecloths, bath towels, cleaning sponges",
+ "search_terms": [
+  "kitchen towels",
+  "dish cloths",
+  "aprons",
+  "oven mitts",
+  "organic cotton kitchen towels",
+  "organic cotton dish cloths",
+  "organic cotton aprons",
+  "organic cotton oven mitts",
+  "linen kitchen towels",
+  "linen dish cloths",
+  "linen aprons",
+  "linen oven mitts"
+ ],
+ "products_wanted": 25
+}

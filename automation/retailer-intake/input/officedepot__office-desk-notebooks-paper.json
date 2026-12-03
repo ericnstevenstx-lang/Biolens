@@ -1,0 +1,24 @@
+{
+ "retailer": "officedepot",
+ "retailer_name": "Office Depot",
+ "site": "https://www.officedepot.com/",
+ "category_tag": "office-desk-notebooks-paper",
+ "category_name": "Desk Notebooks Paper",
+ "scope_in": "notebooks, journals, planners, printer paper, sticky notes, index cards, envelopes, folders",
+ "scope_out": "pens, pencils, desk hardware",
+ "search_terms": [
+  "notebooks",
+  "journals",
+  "planners",
+  "printer paper",
+  "bamboo notebooks",
+  "bamboo journals",
+  "bamboo planners",
+  "bamboo printer paper",
+  "wood notebooks",
+  "wood journals",
+  "wood planners",
+  "wood printer paper"
+ ],
+ "products_wanted": 25
+}

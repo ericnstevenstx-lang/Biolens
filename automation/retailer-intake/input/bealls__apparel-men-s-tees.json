@@ -1,0 +1,24 @@
+{
+ "retailer": "bealls",
+ "retailer_name": "Bealls",
+ "site": "https://www.bealls.com/",
+ "category_tag": "apparel-men-s-tees",
+ "category_name": "Men's Tees",
+ "scope_in": "men's t-shirts, tanks, henleys, long-sleeve tees",
+ "scope_out": "button shirts, sweaters, activewear",
+ "search_terms": [
+  "men's t-shirts",
+  "tanks",
+  "henleys",
+  "long-sleeve tees",
+  "organic cotton men's t-shirts",
+  "organic cotton tanks",
+  "organic cotton henleys",
+  "organic cotton long-sleeve tees",
+  "linen men's t-shirts",
+  "linen tanks",
+  "linen henleys",
+  "linen long-sleeve tees"
+ ],
+ "products_wanted": 25
+}

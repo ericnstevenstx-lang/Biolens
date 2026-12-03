@@ -1,0 +1,24 @@
+{
+ "retailer": "officedepot",
+ "retailer_name": "Office Depot",
+ "site": "https://www.officedepot.com/",
+ "category_tag": "home-storage-organization-bins-baskets",
+ "category_name": "Storage Organization Bins Baskets",
+ "scope_in": "storage bins, baskets, crates, cube bins, laundry-room and closet baskets, decorative storage baskets",
+ "scope_out": "jars, trays, closet hangers",
+ "search_terms": [
+  "storage bins",
+  "baskets",
+  "crates",
+  "cube bins",
+  "bamboo storage bins",
+  "bamboo baskets",
+  "bamboo crates",
+  "bamboo cube bins",
+  "wood storage bins",
+  "wood baskets",
+  "wood crates",
+  "wood cube bins"
+ ],
+ "products_wanted": 25
+}

@@ -1,0 +1,24 @@
+{
+ "retailer": "officedepot",
+ "retailer_name": "Office Depot",
+ "site": "https://www.officedepot.com/",
+ "category_tag": "office-desk-pens-pencils",
+ "category_name": "Desk Pens Pencils",
+ "scope_in": "pens, pencils, markers, highlighters, erasers, sharpeners, refills",
+ "scope_out": "paper, art supplies sold as kits",
+ "search_terms": [
+  "pens",
+  "pencils",
+  "markers",
+  "highlighters",
+  "bamboo pens",
+  "bamboo pencils",
+  "bamboo markers",
+  "bamboo highlighters",
+  "wood pens",
+  "wood pencils",
+  "wood markers",
+  "wood highlighters"
+ ],
+ "products_wanted": 25
+}
