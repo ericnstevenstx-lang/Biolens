@@ -711,14 +711,19 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
     const productId = await upsertProduct(inputType, value, extracted, canonicalKey);
 
     // For search products, read manufacturer + country from DB as fallback
-    if (!extracted.brand || !extracted.countryOfOrigin) {
+    if (!extracted.brand || !extracted.countryOfOrigin || !extracted.title) {
       const supabase = await createSupabaseServerClient();
       const { data: prodRow } = await supabase
         .from("products")
-        .select("manufacturer_name, country_of_origin")
+        .select("manufacturer_name, country_of_origin, product_title")
         .eq("id", productId)
         .maybeSingle();
       if (prodRow) {
+        // Barcode lookups extract no title; use the stored one unless it is just the code
+        const storedTitle = (prodRow.product_title as string | null)?.trim();
+        if (!extracted.title && storedTitle && storedTitle !== value.trim()) {
+          extracted.title = storedTitle;
+        }
         if (!extracted.brand && prodRow.manufacturer_name) {
           extracted.brand = prodRow.manufacturer_name;
         }
