@@ -115,7 +115,7 @@ export default async function ExplorePage({
   const chip = (key: string) => {
     const active = key ? type === key : !type;
     const b = BAND_STYLE[key];
-    if (active) return `inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-sm font-bold ${b ? `${b.solid} ${b.text}` : "bg-[#06B6D4] text-[#062A33]"}`;
+    if (active) return `inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-sm font-bold ring-2 ring-white ${b ? `${b.solid} ${b.text}` : "bg-[#06B6D4] text-[#062A33]"}`;
     return "inline-flex items-center gap-2 rounded-full border border-white/25 px-3.5 py-2 text-sm font-semibold text-white hover:bg-white/10";
   };
 
