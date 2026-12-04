@@ -123,6 +123,63 @@ export interface EnrichedIntelligence {
   politicalActivity: NormalizedPoliticalActivity | null
   materialInsight: { headline: string; body: string } | null
   confidence: string
+  /** Per-part composition. Empty when the product is not split by part. */
+  parts?: NormalizedPart[]
+  /** 'full' = every part disclosed, 'partial' = at least one part missing, 'unsplit' = no part data. */
+  disclosure?: 'full' | 'partial' | 'unsplit'
+}
+
+export interface NormalizedPart {
+  component: string
+  label: string | null
+  disclosure: 'disclosed' | 'partial' | 'missing'
+  evidenceType: string
+  shareNote: string | null
+  materials: Array<{ name: string; percentage: number | null }>
+}
+
+/**
+ * Parts of a product (shell, fill, pile, backing...) from product_components,
+ * with the materials linked to each part via product_materials.component.
+ * Returns unsplit when the table is missing or the product has no part rows,
+ * so this is safe to deploy before the migration.
+ */
+export async function fetchProductParts(
+  productId: string
+): Promise<{ parts: NormalizedPart[]; disclosure: 'full' | 'partial' | 'unsplit' }> {
+  const none = { parts: [], disclosure: 'unsplit' as const }
+  try {
+    const supabase = await createSupabaseServerClient()
+    const { data: comps, error } = await supabase
+      .from('product_components')
+      .select('component, label, disclosure, evidence_type, share_note')
+      .eq('product_id', productId)
+    if (error || !comps?.length) return none
+
+    const { data: links } = await supabase
+      .from('product_materials')
+      .select('component, percentage, declared_percentage, materials(material_name)')
+      .eq('product_id', productId)
+      .not('component', 'is', null)
+
+    const parts: NormalizedPart[] = comps.map((c: any) => ({
+      component: c.component,
+      label: c.label ?? null,
+      disclosure: c.disclosure,
+      evidenceType: c.evidence_type,
+      shareNote: c.share_note ?? null,
+      materials: (links ?? [])
+        .filter((l: any) => l.component === c.component)
+        .map((l: any) => ({
+          name: l.materials?.material_name ?? 'Unknown material',
+          percentage: l.declared_percentage ?? l.percentage ?? null,
+        })),
+    }))
+    const disclosure = parts.every((p) => p.disclosure === 'disclosed') ? 'full' : 'partial'
+    return { parts, disclosure }
+  } catch {
+    return none
+  }
 }
 
 type SupabaseMaterialRow = {
@@ -863,7 +920,28 @@ export async function enrichByProductId(productId: string): Promise<EnrichedInte
     )
   }
 
-  return normalizeIntelligence(pi, graphMaterials, capitalFlow, directConcerns)
+  const result = normalizeIntelligence(pi, graphMaterials, capitalFlow, directConcerns)
+  return applyPartDisclosure(result, await fetchProductParts(productId))
+}
+
+/**
+ * A product with an undisclosed part must not get a clean score: the score
+ * would only describe the parts we can see. Withhold it and say why.
+ */
+export function applyPartDisclosure(
+  result: EnrichedIntelligence,
+  { parts, disclosure }: { parts: NormalizedPart[]; disclosure: 'full' | 'partial' | 'unsplit' }
+): EnrichedIntelligence {
+  const out: EnrichedIntelligence = { ...result, parts, disclosure }
+  if (disclosure !== 'partial') return out
+  const missing = parts.filter((p) => p.disclosure !== 'disclosed').map((p) => (p.label ?? p.component).toLowerCase())
+  out.petroloadIndex = null
+  out.petroloadLabel = petroLabel(null)
+  out.materialInsight = {
+    headline: 'Not scored: part of this product is not disclosed',
+    body: `The label does not say what the ${missing.join(' and ')} is made of, so a score would only describe part of it.`,
+  }
+  return out
 }
 
 export function normalizeIntelligence(
