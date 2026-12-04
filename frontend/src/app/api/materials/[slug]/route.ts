@@ -1,20 +1,30 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createClient } from "@supabase/supabase-js";
 
+// Same env resolution as /api/materials/browse and /explore, so the URL and
+// key always come from the same project. A hardcoded URL paired with an env
+// key gave "Invalid API key" on preview deploys.
 const supabaseUrl =
   process.env.NEXT_PUBLIC_SUPABASE_URL ||
-  "https://xjddcvjbpxxmlywgdgfj.supabase.co";
+  process.env.REACT_APP_SUPABASE_URL ||
+  "";
 const supabaseKey =
   process.env.SUPABASE_SERVICE_ROLE_KEY ||
   process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
-  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhqZGRjdmpicHh4bWx5d2dkZ2ZqIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzI5MDU4ODgsImV4cCI6MjA4ODQ4MTg4OH0.kz1PnKVsGEEhXsp9GLQZTLdhkaZuubLvrkaqy047j7I";
-
-const supabase = createClient(supabaseUrl, supabaseKey);
+  process.env.REACT_APP_SUPABASE_ANON_KEY ||
+  "";
 
 export async function GET(
   _request: NextRequest,
   { params }: { params: Promise<{ slug: string }> }
 ) {
+  if (!supabaseUrl || !supabaseKey) {
+    return NextResponse.json(
+      { success: false, error: "Material data is not configured" },
+      { status: 503 }
+    );
+  }
+  const supabase = createClient(supabaseUrl, supabaseKey);
   const { slug } = await params;
 
   if (!slug) {
