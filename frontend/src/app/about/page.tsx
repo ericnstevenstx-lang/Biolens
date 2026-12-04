@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Nav from "@/components/Nav";
-import Footer from "@/components/Footer";
+import LightFooter from "@/components/LightFooter";
 import { getSiteStats, fmt } from "@/lib/stats";
 
 // Re-read live database counts at most once a day.
@@ -77,7 +77,7 @@ export default async function AboutPage() {
     { value: fmt(stats.tariffComparisons), label: "tariff comparisons for economic impact analysis" },
   ];
   return (
-    <div className="min-h-screen bg-[#070b12] text-slate-100">
+    <div className="min-h-screen bg-[#FAF8F3] text-[#0F1B2D]">
       <Nav />
 
       <main className="max-w-3xl mx-auto px-4 pt-16 pb-20">
@@ -88,35 +88,35 @@ export default async function AboutPage() {
 
         {/* Mission */}
         <section className="mb-14">
-          <h2 className="text-xl font-bold text-cyan-400 mb-4">Our Mission</h2>
-          <div className="space-y-4 text-slate-400 text-sm leading-relaxed">
+          <h2 className="text-xl font-bold text-[#0E7490] mb-4">Our Mission</h2>
+          <div className="space-y-4 text-[#4A5260] text-sm leading-relaxed">
             <p>
               BioLens exists to make the invisible visible. Every product you buy is made of materials, and those materials have consequences for your health, your economy, and your planet.
             </p>
             <p>
-              We built BioLens to answer one simple question: <span className="text-slate-200 font-medium">What is this really made of?</span>
+              We built BioLens to answer one simple question: <span className="text-[#0F1B2D] font-medium">What is this really made of?</span>
             </p>
           </div>
         </section>
 
         {/* What We Do */}
         <section className="mb-14">
-          <h2 className="text-xl font-bold text-cyan-400 mb-4">What We Do</h2>
-          <p className="text-slate-400 text-sm leading-relaxed mb-6">
+          <h2 className="text-xl font-bold text-[#0E7490] mb-4">What We Do</h2>
+          <p className="text-[#4A5260] text-sm leading-relaxed mb-6">
             BioLens is a material intelligence engine. We analyze products across six intelligence layers:
           </p>
           <div className="space-y-3">
             {dimensions.map((dim, i) => (
               <div
                 key={dim.name}
-                className="bg-[#0c1829] border border-[#1e3a5f] rounded-lg p-4 flex gap-4 items-start"
+                className="bg-white border border-[#E2DCCD] rounded-lg p-4 flex gap-4 items-start"
               >
-                <span className="flex-shrink-0 w-7 h-7 rounded-full bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 font-bold text-xs">
+                <span className="flex-shrink-0 w-7 h-7 rounded-full bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-[#0E7490] font-bold text-xs">
                   {i + 1}
                 </span>
                 <div>
-                  <p className="text-sm font-semibold text-slate-200">{dim.name}</p>
-                  <p className="text-xs text-slate-500 mt-0.5">{dim.description}</p>
+                  <p className="text-sm font-semibold text-[#0F1B2D]">{dim.name}</p>
+                  <p className="text-xs text-[#5B6270] mt-0.5">{dim.description}</p>
                 </div>
               </div>
             ))}
@@ -125,8 +125,8 @@ export default async function AboutPage() {
 
         {/* Our Data */}
         <section className="mb-14">
-          <h2 className="text-xl font-bold text-cyan-400 mb-4">Our Data</h2>
-          <p className="text-slate-400 text-sm leading-relaxed mb-6">
+          <h2 className="text-xl font-bold text-[#0E7490] mb-4">Our Data</h2>
+          <p className="text-[#4A5260] text-sm leading-relaxed mb-6">
             BioLens intelligence is built on:
           </p>
 
@@ -135,21 +135,21 @@ export default async function AboutPage() {
             {dataPoints.map((dp) => (
               <div
                 key={dp.value}
-                className="bg-[#0c1829] border border-[#1e3a5f] rounded-lg p-5 text-center"
+                className="bg-white border border-[#E2DCCD] rounded-lg p-5 text-center"
               >
-                <p className="text-2xl font-bold text-cyan-400">{dp.value}</p>
-                <p className="text-xs text-slate-500 mt-1 leading-snug">{dp.label}</p>
+                <p className="text-2xl font-bold text-[#0E7490]">{dp.value}</p>
+                <p className="text-xs text-[#5B6270] mt-1 leading-snug">{dp.label}</p>
               </div>
             ))}
           </div>
           {stats.asOf && (
-            <p className="text-xs text-slate-600 text-center -mt-2 mb-6">Live counts, updated {stats.asOf}</p>
+            <p className="text-xs text-[#6B7280] text-center -mt-2 mb-6">Live counts, updated {stats.asOf}</p>
           )}
 
-          <ul className="space-y-2 text-sm text-slate-400">
+          <ul className="space-y-2 text-sm text-[#4A5260]">
             {dataSources.map((src) => (
               <li key={src} className="flex items-start gap-2">
-                <span className="text-cyan-500 mt-0.5">&#8226;</span>
+                <span className="text-[#0E7490] mt-0.5">&#8226;</span>
                 <span>{src}</span>
               </li>
             ))}
@@ -158,16 +158,16 @@ export default async function AboutPage() {
 
         {/* Independence */}
         <section className="mb-14">
-          <h2 className="text-xl font-bold text-cyan-400 mb-4">Independence</h2>
-          <p className="text-slate-400 text-sm leading-relaxed">
+          <h2 className="text-xl font-bold text-[#0E7490] mb-4">Independence</h2>
+          <p className="text-[#4A5260] text-sm leading-relaxed">
             BioLens is not sponsored by any brand, retailer, or manufacturer. Alternatives may link to Sane Goods, a store in the same ecosystem, but no brand or store can pay to change a score. Our assessments are derived from published research, regulatory data, and material science, not marketing claims.
           </p>
         </section>
 
         {/* Part of the Ecosystem */}
         <section className="mb-8">
-          <h2 className="text-xl font-bold text-cyan-400 mb-4">Part of the Ecosystem</h2>
-          <p className="text-slate-400 text-sm leading-relaxed mb-6">
+          <h2 className="text-xl font-bold text-[#0E7490] mb-4">Part of the Ecosystem</h2>
+          <p className="text-[#4A5260] text-sm leading-relaxed mb-6">
             BioLens is part of a broader movement to shift the economy from petrochemical dependency to bio-based production.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -177,19 +177,19 @@ export default async function AboutPage() {
                 href={org.href}
                 target="_blank"
                 rel="noopener"
-                className="bg-[#0c1829] border border-[#1e3a5f] rounded-lg p-5 hover:border-cyan-500/40 transition-colors group"
+                className="bg-white border border-[#E2DCCD] rounded-lg p-5 hover:border-cyan-500/40 transition-colors group"
               >
-                <p className="text-sm font-semibold text-slate-200 group-hover:text-cyan-400 transition-colors">
+                <p className="text-sm font-semibold text-[#0F1B2D] group-hover:text-[#0E7490] transition-colors">
                   {org.name}
                 </p>
-                <p className="text-xs text-slate-500 mt-1">{org.tagline}</p>
+                <p className="text-xs text-[#5B6270] mt-1">{org.tagline}</p>
               </a>
             ))}
           </div>
         </section>
       </main>
 
-      <Footer />
+      <LightFooter />
     </div>
   );
 }

@@ -1,7 +1,7 @@
 "use client";
 import { useState, useMemo } from "react";
 import Nav from "@/components/Nav";
-import Footer from "@/components/Footer";
+import LightFooter from "@/components/LightFooter";
 
 /* ------------------------------------------------------------------ */
 /*  Glossary data                                                      */
@@ -233,19 +233,19 @@ export default function GlossaryPage() {
   const totalTerms = filtered.reduce((n, c) => n + c.terms.length, 0);
 
   return (
-    <div className="min-h-screen bg-[#070b12] text-slate-100">
+    <div className="min-h-screen bg-[#FAF8F3] text-[#0F1B2D]">
       <Nav />
 
       <main className="max-w-3xl mx-auto px-4 pt-16 pb-20">
         {/* Title */}
         <div className="mb-10 text-center">
-          <p className="text-xs uppercase tracking-[0.28em] text-cyan-300/80 mb-3">
+          <p className="text-xs uppercase tracking-[0.28em] text-[#0E7490] mb-3">
             Reference
           </p>
           <h1 className="text-3xl sm:text-4xl font-bold tracking-tight mb-3">
             Glossary
           </h1>
-          <p className="text-slate-400 text-sm max-w-xl mx-auto">
+          <p className="text-[#4A5260] text-sm max-w-xl mx-auto">
             Material science, health concern, trade, and BioLens-specific terms
             used throughout our intelligence reports.
           </p>
@@ -258,11 +258,11 @@ export default function GlossaryPage() {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search terms or definitions..."
-            className="w-full bg-[#0c1829] border border-[#1e3a5f] rounded-xl px-4 py-3 text-sm text-white placeholder-slate-600 focus:outline-none focus:border-cyan-400/50 transition-colors"
+            className="w-full bg-white border border-[#E2DCCD] rounded-xl px-4 py-3 text-sm text-[#0F1B2D] placeholder-[#6B7280] focus:outline-none focus:border-cyan-400/50 transition-colors"
             autoFocus
           />
           {search && (
-            <p className="text-xs text-slate-500 mt-2">
+            <p className="text-xs text-[#5B6270] mt-2">
               {totalTerms} term{totalTerms !== 1 ? "s" : ""} matching &ldquo;
               {search}&rdquo;
             </p>
@@ -271,14 +271,14 @@ export default function GlossaryPage() {
 
         {/* Terms */}
         {filtered.length === 0 ? (
-          <div className="bg-[#0c1829] border border-[#1e3a5f] rounded-xl p-8 text-center text-slate-500 text-sm">
+          <div className="bg-white border border-[#E2DCCD] rounded-xl p-8 text-center text-[#5B6270] text-sm">
             No terms match your search.
           </div>
         ) : (
           <div className="space-y-12">
             {filtered.map((cat) => (
               <section key={cat.category}>
-                <h2 className="text-lg font-bold text-cyan-400 mb-4 border-b border-[#1e3a5f] pb-2">
+                <h2 className="text-lg font-bold text-[#0E7490] mb-4 border-b border-[#E2DCCD] pb-2">
                   {cat.category}
                 </h2>
                 <div className="space-y-3">
@@ -286,15 +286,15 @@ export default function GlossaryPage() {
                     <div
                       key={t.slug}
                       id={t.slug}
-                      className="bg-[#0c1829] border border-[#1e3a5f] rounded-lg p-4 scroll-mt-16"
+                      className="bg-white border border-[#E2DCCD] rounded-lg p-4 scroll-mt-16"
                     >
                       <a
                         href={`#${t.slug}`}
-                        className="text-sm font-semibold text-slate-200 hover:text-cyan-400 transition-colors"
+                        className="text-sm font-semibold text-[#0F1B2D] hover:text-[#0B5E75] transition-colors"
                       >
                         {t.term}
                       </a>
-                      <p className="text-sm text-slate-400 mt-1 leading-relaxed">
+                      <p className="text-sm text-[#4A5260] mt-1 leading-relaxed">
                         {t.definition}
                       </p>
                     </div>
@@ -306,7 +306,7 @@ export default function GlossaryPage() {
         )}
       </main>
 
-      <Footer />
+      <LightFooter />
     </div>
   );
 }
