@@ -28,7 +28,7 @@ export default async function FAQPage() {
               <span className="text-[#0E7490] text-lg transition-transform group-open:rotate-45">+</span>
             </summary>
             <div className="px-6 pb-5 text-sm text-[#1F2328] leading-relaxed border-t border-[#E2DCCD] pt-4">
-              BioLens is a free material intelligence tool that reveals what everyday products are really made of and what that means for your health and economy. We analyze product materials, score their petroleum dependency, and assess health concerns across {stats.concernCategories} categories so you can make informed decisions about the products you use.
+              BioLens is a material intelligence tool that reveals what everyday products are really made of and what that means for your health and economy. We analyze product materials, score their petroleum dependency, and assess health concerns across {stats.concernCategories} categories so you can make informed decisions about the products you use.
             </div>
           </details>
 
@@ -57,11 +57,11 @@ export default async function FAQPage() {
           {/* Q4 */}
           <details className="group bg-white border border-[#E2DCCD] rounded-lg">
             <summary className="cursor-pointer px-6 py-4 text-sm font-semibold text-[#0F1B2D] flex items-center justify-between list-none">
-              <span>Is BioLens free?</span>
+              <span>How much does BioLens cost?</span>
               <span className="text-[#0E7490] text-lg transition-transform group-open:rotate-45">+</span>
             </summary>
             <div className="px-6 pb-5 text-sm text-[#1F2328] leading-relaxed border-t border-[#E2DCCD] pt-4">
-              Yes. BioLens is free for consumers. We believe material transparency should be accessible to everyone. There are no paywalls, no premium tiers required for basic material intelligence, and no advertising.
+              The BioLens apps for iPhone and Android are $19.99 a year or $2.99 a month, with a 7-day free trial. Your subscription includes monthly database updates: new products, new materials, and new research as it is published. There is no advertising.
             </div>
           </details>
 
@@ -94,7 +94,7 @@ export default async function FAQPage() {
               <span className="text-[#0E7490] text-lg transition-transform group-open:rotate-45">+</span>
             </summary>
             <div className="px-6 pb-5 text-sm text-[#1F2328] leading-relaxed border-t border-[#E2DCCD] pt-4">
-              BioLens is currently funded independently. We have no brand sponsorships and no advertising. Alternatives may link to Sane Goods, a store in the same ecosystem, but no brand or store can pay to change a score. Future revenue may come from premium features, but core material transparency will always remain free.
+              BioLens is paid for by its subscribers. We have no brand sponsorships and no advertising. Alternatives may link to Sane Goods, a store in the same ecosystem, but no brand or store can pay to change a score.
             </div>
           </details>
 
