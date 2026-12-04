@@ -15,7 +15,8 @@ interface ImpactDelta { petroloadReduction?: number; microplasticReduction?: num
 interface OriginData { madeIn?: string; shipsFrom?: string; soldBy?: string; manufacturer?: string; importer?: string; disclosureLevel?: string; confidence?: string; flags?: string[]; }
 interface CapitalFlowData { tariffDrainPct: number; domesticRetentionPct: number; foreignLeakagePct: number; section301Applies: boolean; feocDisqualified: boolean; uflpaRisk: boolean; babaEligible: boolean; tariffRatePct: number; originCountry: string|null; domesticAlternativeTariffPct: number|null; atPrice?: { price: number; tariffDrain: number; domesticRetention: number; foreignLeakage: number }; confidence: string; }
 interface PoliticalActivity { companyName: string; totalContributions: number; republicanPct: number; democratPct: number; otherPct: number; cycle: number; pacName: string; topRecipients: { name: string; party: string; amount: number }[]; confidence: string; }
-interface ProductData { id: string; name: string; brand?: string; imageUrl?: string; barcode?: string; category?: string; petroloadIndex: number; petroloadLabel?: string; materials?: Material[]; healthEffects?: HealthEffects; lifecycle?: LifecycleData; alternatives?: Alternative[]; corporate?: CorporateData; evidence?: { sources?: { title: string; type: string; year?: number; url?: string }[]; methodology?: string; lastUpdated?: string }; materialInsight?: { headline: string; body: string }; confidence?: string; impactDelta?: ImpactDelta; capitalFlow?: CapitalFlowData; politicalActivity?: PoliticalActivity; certifications?: string[]; price?: number; }
+interface ProductData { id: string; name: string; brand?: string; imageUrl?: string; barcode?: string; category?: string; petroloadIndex: number|null; petroloadLabel?: string; materials?: Material[]; healthEffects?: HealthEffects; lifecycle?: LifecycleData; alternatives?: Alternative[]; corporate?: CorporateData; evidence?: { sources?: { title: string; type: string; year?: number; url?: string }[]; methodology?: string; lastUpdated?: string }; materialInsight?: { headline: string; body: string }; confidence?: string; impactDelta?: ImpactDelta; capitalFlow?: CapitalFlowData; politicalActivity?: PoliticalActivity; certifications?: string[]; price?: number; }
+// petroloadIndex may be null: missing data must never read as a clean score.
 
 // ─── Helpers ───────────────────────────────────────────────────────────────────
 function safeStr(v: unknown): string {
@@ -85,6 +86,9 @@ function buildVerdict(product: ProductData): string {
   const score = product.petroloadIndex;
   const h = product.healthEffects;
   const cf = product.capitalFlow;
+  if (score === null) {
+    return "BioLens hasn't scored this product yet because its materials aren't documented well enough. A missing score is not a clean result.";
+  }
   const imported = !!(cf?.originCountry && !isUS(cf.originCountry));
   const parts: string[] = [];
 
@@ -269,7 +273,7 @@ function ResultsContent({ id }: { id: string }) {
       .then(data => {
         if (!data.success) { setError(data.error || "Analysis failed"); setStage("error"); return; }
         const p = data.product || {};
-        if (typeof p.petroloadIndex !== "number") p.petroloadIndex = 0;
+        if (typeof p.petroloadIndex !== "number" || !Number.isFinite(p.petroloadIndex)) p.petroloadIndex = null;
         setProduct(p);
         setOrigin(data.origin || null);
         const rawFlags = data.flags || [];
@@ -310,8 +314,9 @@ function ResultsContent({ id }: { id: string }) {
 
   // ── Derived data ────────────────────────────────────────────────────────
   const score = product.petroloadIndex;
-  const petroInfo = getPetroInfo(score);
-  const petroColor = petroInfo.color;
+  const scored = typeof score === "number";
+  const petroInfo = scored ? getPetroInfo(score) : null;
+  const petroColor = petroInfo ? petroInfo.color : "#64748b";
   const brand = safeStr(product.brand) || safeStr(product.corporate?.brand);
 
   const h = product.healthEffects;
@@ -347,7 +352,7 @@ function ResultsContent({ id }: { id: string }) {
   const saneHref = `https://sanegoods.com/search?type=product&q=${encodeURIComponent(term)}&utm_source=biolens&utm_medium=referral&utm_campaign=alternatives`;
   const saneHeadline = hasAlts
     ? "Shop verified alternatives at Sane Goods"
-    : score <= 30
+    : scored && score <= 30
       ? "Already a low-petroleum choice. Find more like it."
       : "Find a lower-petroleum version";
 
@@ -373,10 +378,15 @@ function ResultsContent({ id }: { id: string }) {
             </div>
 
             <div className="flex flex-col items-center mt-4">
-              <PetroGauge score={score}/>
+              {scored ? <PetroGauge score={score}/> : (
+                <div className="w-[180px] h-[144px] rounded-full border-[14px] border-[#1e293b] border-b-transparent flex flex-col items-center justify-center text-center">
+                  <span className="text-2xl font-extrabold text-slate-400" style={FONT}>Not scored</span>
+                  <span className="text-[11px] text-slate-500 mt-1 px-3">Materials not documented</span>
+                </div>
+              )}
               <p className="text-[11px] font-bold uppercase tracking-widest text-slate-500 -mt-1" style={FONT}>Petroload index</p>
             </div>
-            <div className="mt-3"><ScaleLegend score={score}/></div>
+            {scored && <div className="mt-3"><ScaleLegend score={score}/></div>}
 
             <p className="mt-4 text-[15px] leading-relaxed text-slate-200" style={FONT}>{buildVerdict(product)}</p>
 
