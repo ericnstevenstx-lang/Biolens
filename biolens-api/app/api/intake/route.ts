@@ -742,7 +742,28 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
       insertOriginFlags(productId, originFlags),
     ]);
 
-    let intelligence = await enrichByProductId(productId);
+    // A typed search is a question about a material or product name, not a
+    // product we hold a label for. Its stored row can carry placeholder
+    // materials from old imports (e.g. HDPE 20% with no source), so for
+    // searches resolve the text to materials directly, exact name first.
+    let intelligence =
+      inputType === "search"
+        ? normalizeIntelligence(null, [])
+        : await enrichByProductId(productId);
+
+    if (inputType === "search") {
+      const direct = await enrichByMaterialNames([value]);
+      if (direct.length) {
+        const exact = direct.filter((g: any) => String(g.material).trim().toLowerCase() === value.trim().toLowerCase());
+        const graph = exact.length ? exact : direct;
+        const materialNames = graph.map((g: any) => g.material);
+        const [concerns, capitalFlow] = await Promise.all([
+          fetchConcernAssessmentsForMaterials(materialNames),
+          resolveCapitalFlow(productId, null, materialNames),
+        ]);
+        intelligence = normalizeIntelligence(null, graph, capitalFlow, concerns);
+      }
+    }
 
     if (intelligence.materials.length === 0) {
       // Build search terms from extracted materials, title, or raw query
