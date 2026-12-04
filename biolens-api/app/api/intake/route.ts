@@ -837,6 +837,8 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
       politicalActivity: intelligence.politicalActivity,
       materialInsight: intelligence.materialInsight,
       confidence: intelligence.confidence,
+      parts: intelligence.parts ?? [],
+      disclosure: intelligence.disclosure ?? 'unsplit',
       certifications: (extracted.rawPayload as any)?.certifications || [],
       price: (extracted.rawPayload as any)?.price || null,
     };
