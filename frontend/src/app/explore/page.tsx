@@ -15,7 +15,7 @@ type MaterialCard = {
   petroload: number | null;
 };
 
-// Petroload is stored 0-1; these bands match petroLabel() below.
+// Petroload is stored 0-1; these bands match bandKey() below.
 const TYPES: Record<string, { label: string; min: number; max: number }> = {
   bio: { label: "Bio-based", min: 0, max: 0.2 },
   bridge: { label: "Bridge", min: 0.2001, max: 0.5 },
@@ -77,23 +77,28 @@ function hrefFor(params: { q?: string; type?: string; page?: number }) {
   return s ? `/explore?${s}` : "/explore";
 }
 
-// Same band names and palette as the results page.
-const BAND_STYLE: Record<string, { label: string; cls: string }> = {
-  bio: { label: "Bio-based", cls: "bg-[#E6F2EA] text-[#1E5B36]" },
-  bridge: { label: "Bridge", cls: "bg-[#E8F1F6] text-[#24506A]" },
-  synthetic: { label: "Synthetic", cls: "bg-[#EDEAF5] text-[#3F3470]" },
-  petro: { label: "Petrochemical", cls: "bg-[#EDEAF5] text-[#3F3470]" },
-  none: { label: "Not scored", cls: "bg-[#F1EFE9] text-[#5B6270]" },
+// Same dirtiness scale as the results page: green, orange, red, black.
+const BAND_STYLE: Record<string, { label: string; solid: string; text: string; dot: string }> = {
+  bio: { label: "Bio-based", solid: "bg-[#0F6E56]", text: "text-white", dot: "#1D9E75" },
+  bridge: { label: "Bridge", solid: "bg-[#B8441A]", text: "text-white", dot: "#D85A30" },
+  synthetic: { label: "Synthetic", solid: "bg-[#A32D2D]", text: "text-white", dot: "#C62828" },
+  petro: { label: "Petrochemical", solid: "bg-[#141414]", text: "text-white", dot: "#141414" },
+  none: { label: "Not scored", solid: "bg-[#D3D1C7]", text: "text-[#2C2C2A]", dot: "#B4B2A9" },
 };
+const SCALE = "linear-gradient(90deg, #1D9E75 0%, #1D9E75 15%, #D85A30 40%, #C62828 65%, #141414 90%)";
 function bandKey(score: number | null): string {
   if (score === null) return "none";
   return score <= 20 ? "bio" : score <= 50 ? "bridge" : score <= 80 ? "synthetic" : "petro";
 }
 
-const chip = (active: boolean) =>
-  `rounded-full border px-3 py-1.5 text-xs font-semibold ${
-    active ? "border-[#0E7490] bg-[#0E7490] text-white" : "border-[#CFC8B8] bg-white text-[#1F2328] hover:border-[#0E7490]"
-  }`;
+function MiniScore({ score }: { score: number }) {
+  const pct = Math.max(2, Math.min(100, score));
+  return (
+    <div className="h-2 rounded-full bg-[#E7E2D6]" aria-hidden>
+      <div className="h-full rounded-full" style={{ width: `${pct}%`, backgroundImage: SCALE, backgroundSize: `${10000 / pct}% 100%` }} />
+    </div>
+  );
+}
 
 export default async function ExplorePage({
   searchParams,
@@ -107,39 +112,56 @@ export default async function ExplorePage({
   const { items: materials, total } = await getMaterials(q, type, page);
   const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
 
+  const chip = (key: string) => {
+    const active = key ? type === key : !type;
+    const b = BAND_STYLE[key];
+    if (active) return `inline-flex items-center gap-2 rounded-full px-3.5 py-2 text-sm font-bold ring-2 ring-white ${b ? `${b.solid} ${b.text}` : "bg-[#06B6D4] text-[#062A33]"}`;
+    return "inline-flex items-center gap-2 rounded-full border border-white/25 px-3.5 py-2 text-sm font-semibold text-white hover:bg-white/10";
+  };
+
   return (
     <main className="min-h-screen bg-[#FAF8F3] text-[#1F2328]">
       <Nav />
-      <section className="mx-auto max-w-5xl px-4 py-8 sm:py-12">
-        <div className="mb-6">
-          <h1 className="font-manrope text-3xl font-bold tracking-tight text-[#0F1B2D]">Materials</h1>
-          <p className="mt-2 max-w-2xl text-[#4A5260]">
-            What products are made from, where each material comes from, and what it means for the people who use it.
-            To look up a product instead, use the <Link href="/" className="text-[#0E7490] underline-offset-2 hover:underline">search on the home page</Link>.
+      <section className="bg-[#0F1B2D] text-white">
+        <div className="mx-auto max-w-5xl px-4 pb-8 pt-8 sm:pt-12">
+          <h1 className="font-manrope text-3xl font-bold tracking-tight sm:text-4xl">Materials</h1>
+          <p className="mt-2 max-w-2xl text-[#CFD8E3]">
+            What products are made from, from plant-based to all oil and gas. Looking for a product? <Link href="/" className="font-semibold text-[#5EEAD4] hover:underline">Scan or search it</Link>.
           </p>
+          <form action="/explore" method="get" className="mt-5 flex max-w-2xl gap-2">
+            {type && <input type="hidden" name="type" value={type} />}
+            <label htmlFor="mq" className="sr-only">Search materials</label>
+            <input
+              id="mq" type="search" name="q" defaultValue={q}
+              placeholder="Nylon, hemp, PVC"
+              className="min-w-0 flex-1 rounded-xl border-2 border-transparent bg-white px-4 py-3 text-base text-[#0F1B2D] placeholder-[#6B7280] outline-none focus:border-[#06B6D4]"
+            />
+            <button type="submit" className="rounded-xl bg-[#06B6D4] px-5 py-3 font-bold text-[#062A33] hover:bg-[#22D3EE]">Search</button>
+          </form>
+          <div className="mt-4 flex flex-wrap items-center gap-2">
+            <Link href={hrefFor({ q })} className={chip("")}>All</Link>
+            {Object.entries(TYPES).map(([key, t]) => (
+              <Link key={key} href={hrefFor({ q, type: key })} className={chip(key)}>
+                <span className="h-2.5 w-2.5 rounded-full ring-2 ring-white/60" style={{ background: BAND_STYLE[key].dot }} />
+                {t.label}
+              </Link>
+            ))}
+          </div>
+          <div className="mt-5 max-w-md">
+            <div className="h-2 rounded-full" style={{ backgroundImage: SCALE }} />
+            <div className="mt-1 flex justify-between text-xs font-medium text-[#CFD8E3]"><span>Plant-based</span><span>Mixed</span><span>All oil and gas</span></div>
+          </div>
         </div>
+      </section>
 
-        <form action="/explore" method="get" className="mb-3 flex gap-2">
-          {type && <input type="hidden" name="type" value={type} />}
-          <label htmlFor="mq" className="sr-only">Search materials</label>
-          <input
-            id="mq" type="search" name="q" defaultValue={q}
-            placeholder="e.g. nylon, hemp, PVC"
-            className="min-w-0 flex-1 rounded-lg border border-[#CFC8B8] bg-white px-4 py-3 text-base outline-none focus:border-[#0E7490] focus:ring-2 focus:ring-[#0E7490]/20"
-          />
-          <button type="submit" className="rounded-lg bg-[#0E7490] px-5 py-3 font-semibold text-white hover:bg-[#0B5E75]">Search</button>
-        </form>
-        <div className="mb-6 flex flex-wrap items-center gap-2">
-          <Link href={hrefFor({ q })} className={chip(!type)}>All</Link>
-          {Object.entries(TYPES).map(([key, t]) => (
-            <Link key={key} href={hrefFor({ q, type: key })} className={chip(type === key)}>{t.label}</Link>
-          ))}
-          <span className="ml-auto text-xs text-[#5B6270]">{total.toLocaleString("en-US")} material{total === 1 ? "" : "s"}</span>
-        </div>
+      <section className="mx-auto max-w-5xl px-4 py-8">
+        <p className="mb-4 text-sm font-semibold text-[#4A5260]">
+          {total.toLocaleString("en-US")} material{total === 1 ? "" : "s"}{q ? ` matching "${q}"` : ""}{type ? `, ${TYPES[type].label.toLowerCase()}` : ""}
+        </p>
 
         {materials.length === 0 ? (
-          <div className="rounded-xl border border-[#E7E2D6] bg-white p-6 text-[#4A5260]">
-            {q || type ? "No materials match that search." : "No published materials available yet."}
+          <div className="rounded-2xl border border-[#E2DCCD] bg-white p-6 text-[#1F2328]">
+            {q || type ? "No materials match that search. Try a shorter word, or clear the filter." : "No published materials available yet."}
           </div>
         ) : (
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -148,16 +170,20 @@ export default async function ExplorePage({
               const href = `/results/${encodeURIComponent(material.name)}?type=search&q=${encodeURIComponent(material.name)}`;
               return (
                 <Link key={material.slug || material.name} href={href}
-                  className="group flex flex-col rounded-xl border border-[#E7E2D6] bg-white p-5 hover:border-[#0E7490]">
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="text-xs text-[#5B6270]">{material.category}</span>
-                    <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${band.cls}`}>
-                      {band.label}{material.petroload !== null && <span className="opacity-70"> {material.petroload}/100</span>}
-                    </span>
+                  className="group flex flex-col overflow-hidden rounded-2xl border border-[#E2DCCD] bg-white hover:border-[#0E7490] hover:shadow-md">
+                  <div className={`flex items-center justify-between gap-3 px-4 py-2.5 ${band.solid} ${band.text}`}>
+                    <span className="text-sm font-bold">{band.label}</span>
+                    {material.petroload !== null && <span className="text-sm font-bold">{material.petroload}<span className="text-xs font-medium opacity-80"> of 100</span></span>}
                   </div>
-                  <h2 className="mt-2 text-lg font-semibold text-[#0F1B2D] group-hover:text-[#0E7490]">{material.name}</h2>
-                  <p className="mt-1 line-clamp-3 text-sm leading-6 text-[#4A5260]">{material.summary}</p>
-                  <span className="mt-auto pt-3 text-sm font-medium text-[#0E7490]">See details</span>
+                  <div className="flex flex-1 flex-col p-4">
+                    <span className="text-xs font-semibold uppercase tracking-wide text-[#4A5260]">{material.category}</span>
+                    <h2 className="mt-1 text-lg font-bold text-[#0F1B2D] group-hover:text-[#0E7490]">{material.name}</h2>
+                    <p className="mt-1 line-clamp-3 text-sm leading-6 text-[#1F2328]">{material.summary}</p>
+                    <div className="mt-auto pt-4">
+                      {material.petroload !== null && <MiniScore score={material.petroload} />}
+                      <span className="mt-3 inline-block text-sm font-bold text-[#0E7490]">See details</span>
+                    </div>
+                  </div>
                 </Link>
               );
             })}
@@ -167,15 +193,15 @@ export default async function ExplorePage({
         {pages > 1 && (
           <nav className="mt-8 flex items-center justify-center gap-3 text-sm" aria-label="Pagination">
             {page > 1
-              ? <Link href={hrefFor({ q, type, page: page - 1 })} className="rounded-lg border border-[#CFC8B8] bg-white px-4 py-2 text-[#0E7490] hover:border-[#0E7490]">Previous</Link>
-              : <span className="px-4 py-2 text-[#B0AA9C]">Previous</span>}
-            <span className="text-[#5B6270]">Page {page} of {pages}</span>
+              ? <Link href={hrefFor({ q, type, page: page - 1 })} className="rounded-xl border-2 border-[#0E7490] px-4 py-2 font-bold text-[#0E7490] hover:bg-[#ECFEFF]">Previous</Link>
+              : <span className="px-4 py-2 text-[#888780]">Previous</span>}
+            <span className="font-medium text-[#4A5260]">Page {page} of {pages}</span>
             {page < pages
-              ? <Link href={hrefFor({ q, type, page: page + 1 })} className="rounded-lg border border-[#CFC8B8] bg-white px-4 py-2 text-[#0E7490] hover:border-[#0E7490]">Next</Link>
-              : <span className="px-4 py-2 text-[#B0AA9C]">Next</span>}
+              ? <Link href={hrefFor({ q, type, page: page + 1 })} className="rounded-xl border-2 border-[#0E7490] px-4 py-2 font-bold text-[#0E7490] hover:bg-[#ECFEFF]">Next</Link>
+              : <span className="px-4 py-2 text-[#888780]">Next</span>}
           </nav>
         )}
-        <p className="mt-8 text-xs text-[#5B6270]">The band summarizes where a material comes from. It is not a safety rating.</p>
+        <p className="mt-8 text-xs text-[#4A5260]">The score shows how much of a material comes from oil and gas. It is not a safety rating.</p>
       </section>
       <LightFooter />
     </main>
