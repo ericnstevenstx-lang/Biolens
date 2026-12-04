@@ -6,17 +6,17 @@
   --font-manrope: "Manrope", sans-serif;
   --font-inter: "Inter", sans-serif;
   --font-playfair: "Playfair Display", serif;
-  --bg-primary: #070b12;
-  --bg-secondary: #0c1220;
-  --bg-card: #111827;
-  --bg-border: #1e293b;
-  --accent-cyan: #06b6d4;
+  --bg-primary: #FAF8F3;
+  --bg-secondary: #F1EFE8;
+  --bg-card: #FFFFFF;
+  --bg-border: #E2DCCD;
+  --accent-cyan: #0E7490;
   --risk-red: #ef4444;
   --risk-amber: #f59e0b;
   --bio-green: #10b981;
-  --text-primary: #f1f5f9;
-  --text-secondary: #94a3b8;
-  --text-muted: #475569;
+  --text-primary: #1F2328;
+  --text-secondary: #4A5260;
+  --text-muted: #5B6270;
 }
 
 html { scroll-behavior: smooth; }
@@ -30,12 +30,12 @@ body {
 
 ::-webkit-scrollbar { width: 4px; }
 ::-webkit-scrollbar-track { background: var(--bg-secondary); }
-::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 2px; }
+::-webkit-scrollbar-thumb { background: #CFC8B8; border-radius: 2px; }
 
 :focus-visible { outline: 2px solid var(--accent-cyan); outline-offset: 2px; }
 
 .skeleton {
-  background: linear-gradient(90deg, #111827 25%, #1a2540 37%, #111827 63%);
+  background: linear-gradient(90deg, #EFEBE1 25%, #F7F4EC 37%, #EFEBE1 63%);
   background-size: 400px 100%;
   animation: shimmer 1.4s ease infinite;
 }
