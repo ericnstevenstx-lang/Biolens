@@ -130,7 +130,7 @@ export default function HomePage() {
                   {suggestions.map((s, i) => (
                     <button key={s.label}
                       onMouseDown={() => { setQuery(s.label); go(s.label, "search"); }}
-                      className={`flex w-full items-center justify-between gap-3 px-4 py-2.5 text-left ${i === activeIndex ? "bg-[#CFFAFE]" : "hover:bg-[#F1EFE8]"}`}>
+                      className={`flex w-full items-center justify-between gap-3 px-4 py-2.5 text-left ${i === activeIndex ? "bg-[#E7E2D6]" : "hover:bg-[#F1EFE8]"}`}>
                       <span className="text-sm font-medium">{s.label}</span>
                       {s.materialFamily && <span className="text-xs text-[#4A5260]">{s.materialFamily}</span>}
                     </button>
@@ -146,11 +146,11 @@ export default function HomePage() {
         <section>
           <h2 className="text-sm font-bold uppercase tracking-wider text-[#4A5260]">Real example</h2>
           <div className="mt-3 overflow-hidden rounded-2xl border border-[#E2DCCD] bg-white">
-            <div className="flex items-center gap-4 bg-[#3C3489] p-5 text-white">
-              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border-[6px] border-[#AFA9EC] text-center text-[11px] font-bold leading-tight">Fill is<br />plastic</div>
+            <div className="flex items-center gap-4 bg-[#A32D2D] p-5 text-white">
+              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border-[6px] border-[#F09595] text-center text-[11px] font-bold leading-tight">Fill is<br />plastic</div>
               <div>
                 <p className="text-xl font-bold">It looks like cotton. The inside is plastic.</p>
-                <p className="text-sm text-[#CECBF6]">Charter Club quilt set, sold at Macy&apos;s</p>
+                <p className="text-sm text-[#FCDADA]">Charter Club quilt set, sold at Macy&apos;s</p>
               </div>
             </div>
             <div className="grid gap-6 p-5 md:grid-cols-[1fr_1.2fr]">
@@ -161,12 +161,12 @@ export default function HomePage() {
                   <div className="mt-1 h-3 rounded-full bg-[#1D9E75]" />
                 </div>
                 <div>
-                  <div className="flex justify-between"><span className="text-[#1F2328]">Fill</span><span className="font-semibold text-[#534AB7]">100% polyester</span></div>
-                  <div className="mt-1 h-3 rounded-full bg-[#7F77DD]" />
+                  <div className="flex justify-between"><span className="text-[#1F2328]">Fill</span><span className="font-semibold text-[#141414]">100% polyester</span></div>
+                  <div className="mt-1 h-3 rounded-full bg-[#2B2B2B]" />
                 </div>
                 <p className="flex flex-wrap gap-3 pt-1 text-xs text-[#4A5260]">
                   <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-[#1D9E75]" />Plant or natural</span>
-                  <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-[#7F77DD]" />Fossil (oil and gas)</span>
+                  <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-[#2B2B2B]" />Fossil (oil and gas)</span>
                   <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full border-2 border-dashed border-[#BA7517] bg-[#FAEEDA]" />Not disclosed</span>
                 </p>
               </div>
@@ -185,13 +185,16 @@ export default function HomePage() {
 
         <section className="grid gap-3 sm:grid-cols-3">
           {[
-            ["What it's made of", "Every part, with what the label says and what it leaves out.", "bg-[#E1F5EE] text-[#04342C]", "text-[#0F6E56]"],
-            ["What to buy instead", "Products that do the same job, at any store, with the tradeoff in plain words.", "bg-[#CFFAFE] text-[#083344]", "text-[#0E7490]"],
-            ["What it costs over time", "Price per year of use, so a longer-lasting item isn't judged by sticker price alone.", "bg-[#EEEDFE] text-[#26215C]", "text-[#534AB7]"],
-          ].map(([t, b, cls, sub]) => (
-            <div key={t} className={`rounded-2xl p-5 ${cls}`}>
-              <p className="text-lg font-bold">{t}</p>
-              <p className={`mt-1 text-sm font-medium ${sub}`}>{b}</p>
+            ["What it's made of", "Every part, with what the label says and what it leaves out.", "bg-[#0F6E56]"],
+            ["What to buy instead", "Products that do the same job, at any store, with the tradeoff in plain words.", "bg-[#0E7490]"],
+            ["What it costs over time", "Price per year of use, so a longer-lasting item isn't judged by sticker price alone.", "bg-[#0F1B2D]"],
+          ].map(([t, b, bar]) => (
+            <div key={t} className="overflow-hidden rounded-2xl border border-[#E2DCCD] bg-white">
+              <div className={`h-2 ${bar}`} />
+              <div className="p-5">
+                <p className="text-lg font-bold text-[#0F1B2D]">{t}</p>
+                <p className="mt-1 text-sm text-[#1F2328]">{b}</p>
+              </div>
             </div>
           ))}
         </section>

@@ -63,13 +63,13 @@ const isPackaging = (m: Material) => safeStr(m.role).toLowerCase().startsWith("p
 
 // Source of a material, in plain words. Same palette as /beta.
 const SOURCE: Record<Klass, { label: string; cls: string }> = {
-  bio: { label: "Plant or natural", cls: "bg-[#E1F5EE] text-[#085041]" },
-  bridge: { label: "Natural, chemically processed", cls: "bg-[#E6F1FB] text-[#0C447C]" },
-  synthetic: { label: "Fossil (oil and gas)", cls: "bg-[#EEEDFE] text-[#3C3489]" },
-  unknown: { label: "Not classified", cls: "bg-[#F1EFE8] text-[#444441]" },
+  bio: { label: "Plant or natural", cls: "bg-[#0F6E56] text-white" },
+  bridge: { label: "Natural, chemically processed", cls: "bg-[#B8441A] text-white" },
+  synthetic: { label: "Fossil (oil and gas)", cls: "bg-[#2B2B2B] text-white" },
+  unknown: { label: "Not classified", cls: "bg-[#D3D1C7] text-[#2C2C2A]" },
 };
 // Bar colors: one meaning each. Amber is kept for "not disclosed".
-const BAR: Record<Klass, string> = { bio: "#1D9E75", bridge: "#378ADD", synthetic: "#7F77DD", unknown: "#B4B2A9" };
+const BAR: Record<Klass, string> = { bio: "#1D9E75", bridge: "#D85A30", synthetic: "#2B2B2B", unknown: "#B4B2A9" };
 // Dirtiness scale for the verdict: green (plant) to red (mostly fossil) to
 // black (nearly all oil and gas). Missing info is gray with an amber dashed
 // ring, so it never reads as a score.
