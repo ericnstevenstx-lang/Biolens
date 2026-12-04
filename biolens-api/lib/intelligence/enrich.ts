@@ -175,6 +175,11 @@ export async function fetchProductParts(
           percentage: l.declared_percentage ?? l.percentage ?? null,
         })),
     }))
+    // Outside first, then inside: the order a shopper sees and touches the parts.
+    const ORDER = ['shell', 'face', 'cover', 'upholstery', 'body', 'main', 'main_body', 'outer_layer',
+      'top', 'back', 'backing', 'lining', 'inner_layer', 'cushion', 'foam', 'fill', 'frame', 'legs', 'trim']
+    const rank = (c: string) => { const i = ORDER.indexOf(c); return i === -1 ? ORDER.length : i }
+    parts.sort((a, b) => rank(a.component) - rank(b.component) || a.component.localeCompare(b.component))
     const disclosure = parts.every((p) => p.disclosure === 'disclosed') ? 'full' : 'partial'
     return { parts, disclosure }
   } catch {
