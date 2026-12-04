@@ -17,7 +17,7 @@ export default function Nav({ breadcrumb }: { breadcrumb?: string }) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <header className="sticky top-0 z-50 bg-[#070b12]/95 backdrop-blur border-b border-[#1e3a5f]">
+    <header className="sticky top-0 z-50 bg-[#0F1B2D] border-b border-white/10">
       <div className="h-12 flex items-center px-4 sm:px-6 gap-3">
         {/* Logo + wordmark */}
         <Link href="/" className="flex items-center gap-2 flex-shrink-0">
@@ -29,7 +29,7 @@ export default function Nav({ breadcrumb }: { breadcrumb?: string }) {
             className="rounded"
           />
           <span
-            className="text-cyan-400 font-bold text-sm hidden sm:inline"
+            className="text-[#5EEAD4] font-bold text-sm hidden sm:inline"
             style={{ fontFamily: "var(--font-manrope)" }}
           >
             BioLens
@@ -96,7 +96,7 @@ export default function Nav({ breadcrumb }: { breadcrumb?: string }) {
 
       {/* Mobile nav dropdown */}
       {menuOpen && (
-        <nav className="md:hidden border-t border-[#1e3a5f] bg-[#070b12] px-4 py-3 space-y-1">
+        <nav className="md:hidden border-t border-white/10 bg-[#0F1B2D] px-4 py-3 space-y-1">
           {NAV_LINKS.map((link) => {
             const active = pathname === link.href;
             return (
