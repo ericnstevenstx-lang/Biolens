@@ -17,6 +17,7 @@ export interface NormalizedMaterial {
   healthScore?: number
   confidence?: string
   notes?: string
+  role?: string
 }
 
 export interface NormalizedHealth {
@@ -640,6 +641,35 @@ export async function enrichByMaterialNames(names: string[]): Promise<GraphMater
   return Array.from(merged.values())
 }
 
+const COUNTRY_NAMES: Record<string, string> = {
+  US: 'United States', CN: 'China', CA: 'Canada', MX: 'Mexico', VN: 'Vietnam',
+  IN: 'India', BD: 'Bangladesh', TW: 'Taiwan', KR: 'South Korea', JP: 'Japan',
+  DE: 'Germany', IT: 'Italy', PT: 'Portugal', FR: 'France', GB: 'United Kingdom',
+  TR: 'Turkey', ID: 'Indonesia', TH: 'Thailand', PK: 'Pakistan',
+}
+const COUNTRY_ALIASES: Record<string, string> = {
+  usa: 'US', us: 'US', 'u.s.': 'US', 'u.s.a.': 'US', america: 'US',
+  'united states': 'US', 'united states of america': 'US', 'the usa': 'US', 'the us': 'US',
+  prc: 'CN', 'peoples republic of china': 'CN', "people's republic of china": 'CN',
+  uk: 'GB', 'great britain': 'GB', england: 'GB', korea: 'KR', 'republic of korea': 'KR',
+  'viet nam': 'VN',
+}
+
+/** Map free-text origin ("Made in USA.", "China", "CN") to an ISO-2 code, or null. */
+export function normalizeCountryIso(raw: string | null | undefined): string | null {
+  if (!raw) return null
+  let s = String(raw).trim().toLowerCase()
+  s = s.replace(/^(proudly\s+)?(made|manufactured|assembled|produced)\s+in\s+/, '')
+  s = s.replace(/[.\s]+$/, '').trim()
+  if (!s) return null
+  if (/^[a-z]{2}$/.test(s) && COUNTRY_NAMES[s.toUpperCase()]) return s.toUpperCase()
+  if (COUNTRY_ALIASES[s]) return COUNTRY_ALIASES[s]
+  for (const [iso, name] of Object.entries(COUNTRY_NAMES)) {
+    if (name.toLowerCase() === s) return iso
+  }
+  return null
+}
+
 /**
  * Resolve capital flow / tariff data for a product.
  * Pulls from product_origin_profile, tariff_comparisons, and supply_chain_resilience_profile.
@@ -667,13 +697,30 @@ export async function resolveCapitalFlow(
       .single()
 
     const price = displayPrice ?? product?.display_price ?? null
-    const originCountry = product?.country_of_origin ?? null
+    const originRaw: string | null = product?.country_of_origin ?? null
+    const originIso = normalizeCountryIso(originRaw)
+    // Show a clean country name when we recognize it ("Made in USA." -> "United States")
+    const originCountry = originIso ? (COUNTRY_NAMES[originIso] ?? originRaw) : originRaw
 
-    // Get tariff comparisons for this product's materials
-    const { data: tariffComps } = await supabase
-      .from('tariff_comparisons')
-      .select('*')
-      .limit(5)
+    // Tariff comparisons only apply when the product's origin matches the
+    // comparison's foreign origin, and only for this product's own materials.
+    let tariffComps: any[] | null = null
+    if (originIso && originIso !== 'US' && materialNames.length) {
+      const { data: mats } = await supabase
+        .from('materials')
+        .select('id')
+        .in('material_name', materialNames)
+      const ids = (mats ?? []).map((m: any) => m.id)
+      if (ids.length) {
+        const { data } = await supabase
+          .from('tariff_comparisons')
+          .select('*')
+          .in('material_b_id', ids)
+          .eq('origin_country_b', originIso)
+          .limit(5)
+        tariffComps = data ?? null
+      }
+    }
 
     // Get supply chain resilience data
     const { data: resilience } = await supabase
@@ -740,7 +787,7 @@ export async function resolveCapitalFlow(
     // Capital flow calculation:
     // If domestic (US): 100% retention, 0% leakage
     // If imported: tariff goes to govt, remainder to foreign supply chain
-    const isDomestic = originCountry === 'US' || originCountry === 'United States'
+    const isDomestic = originIso === 'US'
     const domesticRetention = isDomestic ? 100 : Math.max(0, effectiveTariffPct)
     const foreignLeakage = isDomestic ? 0 : Math.max(0, 100 - effectiveTariffPct)
 
@@ -862,6 +909,7 @@ export function normalizeIntelligence(
         healthScore: toxicityToHealthScore(toxicity),
         confidence: material.confidence ?? (graphMaterial ? 'inferred' : 'estimated'),
         notes: material.notes ?? material.consumer_facing_summary ?? undefined,
+        role: material.material_role ?? material.role ?? undefined,
       })
     }
   } else if (graphMaterials.length) {
