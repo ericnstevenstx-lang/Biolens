@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Nav from "@/components/Nav";
-import Footer from "@/components/Footer";
+import LightFooter from "@/components/LightFooter";
 
 const steps = [
   {
@@ -83,7 +83,7 @@ const layers = [
 
 export default function HowItWorksPage() {
   return (
-    <div className="min-h-screen bg-[#070b12] text-slate-100">
+    <div className="min-h-screen bg-[#FAF8F3] text-[#0F1B2D]">
       <Nav />
 
       {/* Hero */}
@@ -91,7 +91,7 @@ export default function HowItWorksPage() {
         <h1 className="text-3xl sm:text-4xl font-bold tracking-tight mb-4">
           How BioLens Works
         </h1>
-        <p className="text-slate-400 text-base sm:text-lg leading-relaxed max-w-2xl mx-auto">
+        <p className="text-[#4A5260] text-base sm:text-lg leading-relaxed max-w-2xl mx-auto">
           Six steps from search to result, and the six layers every result covers.
         </p>
       </section>
@@ -102,21 +102,21 @@ export default function HowItWorksPage() {
           {steps.map((step) => (
             <div
               key={step.number}
-              className="relative bg-[#0c1829] border border-[#1e3a5f] rounded-xl p-6 flex gap-5 items-start"
+              className="relative bg-white border border-[#E2DCCD] rounded-xl p-6 flex gap-5 items-start"
             >
               {/* Step Number */}
-              <div className="flex-shrink-0 w-10 h-10 rounded-full bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-cyan-400 font-bold text-sm">
+              <div className="flex-shrink-0 w-10 h-10 rounded-full bg-cyan-500/10 border border-cyan-500/30 flex items-center justify-center text-[#0E7490] font-bold text-sm">
                 {step.number}
               </div>
 
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2 mb-1.5">
-                  <span className="text-cyan-400">{step.icon}</span>
-                  <h3 className="text-lg font-semibold text-slate-100">
+                  <span className="text-[#0E7490]">{step.icon}</span>
+                  <h3 className="text-lg font-semibold text-[#0F1B2D]">
                     {step.title}
                   </h3>
                 </div>
-                <p className="text-slate-400 text-sm leading-relaxed">
+                <p className="text-[#4A5260] text-sm leading-relaxed">
                   {step.description}
                 </p>
               </div>
@@ -126,24 +126,24 @@ export default function HowItWorksPage() {
 
         {/* Divider between core steps and intelligence layers */}
         <div className="flex items-center gap-4 my-10">
-          <div className="flex-1 h-px bg-[#1e3a5f]" />
-          <span className="text-xs text-slate-500 uppercase tracking-widest">Intelligence Layers</span>
-          <div className="flex-1 h-px bg-[#1e3a5f]" />
+          <div className="flex-1 h-px bg-[#E7E2D6]" />
+          <span className="text-xs text-[#5B6270] uppercase tracking-widest">Intelligence Layers</span>
+          <div className="flex-1 h-px bg-[#E7E2D6]" />
         </div>
 
         {/* Note about intelligence layers */}
-        <p className="text-center text-slate-400 text-sm mb-6">
+        <p className="text-center text-[#4A5260] text-sm mb-6">
           Every result is organized into the same six intelligence layers shown on the home page.
         </p>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
           {layers.map((l) => (
-            <div key={l.name} className="bg-[#0c1829] border border-[#1e3a5f] rounded-lg p-4">
-              <p className="text-sm font-semibold text-cyan-400 mb-1">{l.name}</p>
-              <p className="text-xs text-slate-400 leading-relaxed">{l.description}</p>
+            <div key={l.name} className="bg-white border border-[#E2DCCD] rounded-lg p-4">
+              <p className="text-sm font-semibold text-[#0E7490] mb-1">{l.name}</p>
+              <p className="text-xs text-[#4A5260] leading-relaxed">{l.description}</p>
             </div>
           ))}
         </div>
-        <p className="text-center text-slate-500 text-xs leading-relaxed max-w-2xl mx-auto">
+        <p className="text-center text-[#5B6270] text-xs leading-relaxed max-w-2xl mx-auto">
           Petroload bands: bio-based 20 or less, bridge 21 to 50, synthetic 51 to 80, petrochemical above 80.
           Scores are educational estimates based on publicly available data and material chemistry.
         </p>
@@ -152,18 +152,18 @@ export default function HowItWorksPage() {
       {/* CTA */}
       <section className="max-w-3xl mx-auto px-4 pb-20 text-center">
         <h2 className="text-2xl font-bold mb-3">Ready to try it?</h2>
-        <p className="text-slate-400 text-sm mb-6">
+        <p className="text-[#4A5260] text-sm mb-6">
           Search any product and see what it&apos;s really made of.
         </p>
         <Link
           href="/"
-          className="inline-block px-8 py-3 bg-cyan-500 hover:bg-cyan-400 text-[#070b12] font-semibold text-sm rounded-lg transition-colors"
+          className="inline-block px-8 py-3 bg-[#0E7490] hover:bg-[#0B5E75] text-white font-semibold text-sm rounded-lg transition-colors"
         >
           Try BioLens Now
         </Link>
       </section>
 
-      <Footer />
+      <LightFooter />
     </div>
   );
 }
