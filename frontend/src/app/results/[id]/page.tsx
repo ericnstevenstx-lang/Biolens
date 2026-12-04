@@ -63,11 +63,35 @@ const isPackaging = (m: Material) => safeStr(m.role).toLowerCase().startsWith("p
 
 // Source of a material, in plain words. Same palette as /beta.
 const SOURCE: Record<Klass, { label: string; cls: string }> = {
-  bio: { label: "Plant or natural", cls: "bg-[#E6F2EA] text-[#1E5B36]" },
-  bridge: { label: "Natural, chemically processed", cls: "bg-[#E8F1F6] text-[#24506A]" },
-  synthetic: { label: "Fossil (oil and gas)", cls: "bg-[#EDEAF5] text-[#3F3470]" },
-  unknown: { label: "Not classified", cls: "bg-[#F1EFE9] text-[#5B6270]" },
+  bio: { label: "Plant or natural", cls: "bg-[#E1F5EE] text-[#085041]" },
+  bridge: { label: "Natural, chemically processed", cls: "bg-[#E6F1FB] text-[#0C447C]" },
+  synthetic: { label: "Fossil (oil and gas)", cls: "bg-[#EEEDFE] text-[#3C3489]" },
+  unknown: { label: "Not classified", cls: "bg-[#F1EFE8] text-[#444441]" },
 };
+// Bar colors: one meaning each. Amber is kept for "not disclosed".
+const BAR: Record<Klass, string> = { bio: "#1D9E75", bridge: "#378ADD", synthetic: "#7F77DD", unknown: "#B4B2A9" };
+// Verdict banner color follows the band; amber when anything is undisclosed.
+const VERDICT: Record<string, { bg: string; ring: string; sub: string }> = {
+  "bio-based": { bg: "bg-[#085041]", ring: "border-[#5DCAA5]", sub: "text-[#9FE1CB]" },
+  bridge: { bg: "bg-[#0C447C]", ring: "border-[#85B7EB]", sub: "text-[#B5D4F4]" },
+  synthetic: { bg: "bg-[#3C3489]", ring: "border-[#AFA9EC]", sub: "text-[#CECBF6]" },
+  petrochemical: { bg: "bg-[#26215C]", ring: "border-[#7F77DD]", sub: "text-[#CECBF6]" },
+  incomplete: { bg: "bg-[#633806]", ring: "border-[#EF9F27]", sub: "text-[#FAC775]" },
+  none: { bg: "bg-[#2C2C2A]", ring: "border-[#888780]", sub: "text-[#D3D1C7]" },
+};
+
+// One bar per part: segments by share, colored by source. Equal widths when
+// shares aren't given (the row says so). Amber dashed when nothing is disclosed.
+function PartBar({ items }: { items: { klass: Klass; pct: number | null }[] }) {
+  if (!items.length) return <div className="h-3 rounded-full border-2 border-dashed border-[#BA7517] bg-[#FAEEDA]" aria-label="Not disclosed" />;
+  const known = items.every(i => typeof i.pct === "number" && i.pct! > 0);
+  const total = known ? items.reduce((a, i) => a + (i.pct || 0), 0) : items.length;
+  return (
+    <div className="flex h-3 gap-0.5 overflow-hidden rounded-full bg-[#F1EFE8]">
+      {items.map((i, k) => <div key={k} style={{ width: `${((known ? i.pct! : 1) / total) * 100}%`, background: BAR[i.klass] }} />)}
+    </div>
+  );
+}
 const BAND: Record<string, string> = {
   "bio-based": "Bio-based", bridge: "Bridge", synthetic: "Synthetic", petrochemical: "Petrochemical",
 };
@@ -238,22 +262,40 @@ function ResultsContent({ id }: { id: string }) {
         <div className="grid gap-6 md:grid-cols-[1.4fr_1fr]">
           {/* Identity, implication, status */}
           <section className="space-y-4">
-            <div>
-              {product.category && <p className="text-sm text-[#5B6270]">{safeStr(product.category)}</p>}
-              <h1 className="font-manrope text-2xl sm:text-3xl font-bold tracking-tight text-[#0F1B2D]">{title}</h1>
-              <p className="text-sm text-[#5B6270]">
-                {[brand && !title.startsWith(brand) ? brand : "", typeof product.price === "number" && product.price > 0 ? `$${product.price.toFixed(2)}` : "", code].filter(Boolean).join(" · ")}
-              </p>
+            <div className="flex items-center gap-4">
+              {product.imageUrl && /^https:\/\//.test(product.imageUrl) && (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={product.imageUrl} alt="" referrerPolicy="no-referrer" className="h-20 w-20 shrink-0 rounded-xl border border-[#E2DCCD] bg-white object-contain" onError={e => { (e.currentTarget as HTMLImageElement).style.display = "none"; }} />
+              )}
+              <div className="min-w-0">
+                {product.category && <p className="text-sm font-medium text-[#4A5260]">{safeStr(product.category)}</p>}
+                <h1 className="font-manrope text-2xl sm:text-3xl font-bold tracking-tight text-[#0F1B2D]">{title}</h1>
+                <p className="text-sm text-[#4A5260]">
+                  {[brand && !title.startsWith(brand) ? brand : "", typeof product.price === "number" && product.price > 0 ? `$${product.price.toFixed(2)}` : "", code].filter(Boolean).join(" · ")}
+                </p>
+              </div>
             </div>
-            <p className="text-lg leading-snug text-[#1F2328]">{implication(product, contents)}</p>
-            <div className="flex flex-wrap items-center gap-2">
-              {product.disclosure === "full" && <Pill cls="bg-[#E6F2EA] text-[#1E5B36]">Every part disclosed</Pill>}
-              {incomplete && <Pill cls="bg-[#FFF1CC] text-[#7A5200]">{contents.length ? "Partly disclosed" : "Materials not on record"}</Pill>}
-              {scored
-                ? <span className="text-sm text-[#5B6270]">Material band: <span className="font-medium text-[#1F2328]">{BAND[bandFor(score)]}</span> <span className="text-[#8A8F99]">({score}/100)</span></span>
-                : <span className="text-sm text-[#7A5200]">{contents.length ? "Not scored: materials not fully documented" : "Not scored"}</span>}
-              {conf && <Chip>{CONFIDENCE_LABEL[conf] || cap(conf)}</Chip>}
-            </div>
+            {(() => {
+              const v = VERDICT[incomplete ? "incomplete" : scored ? bandFor(score) : "none"];
+              return (
+                <div className={`flex items-center gap-4 rounded-2xl p-4 text-white sm:p-5 ${v.bg}`}>
+                  <div className={`flex h-[4.5rem] w-[4.5rem] shrink-0 flex-col items-center justify-center rounded-full border-[6px] ${v.ring} text-center leading-tight`}>
+                    {scored && !incomplete
+                      ? <><span className="text-xl font-bold">{score}</span><span className="text-[10px]">of 100</span></>
+                      : <span className="text-[11px] font-bold">{incomplete ? "Missing info" : "Not scored"}</span>}
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-lg font-bold leading-snug sm:text-xl">{implication(product, contents)}</p>
+                    <p className={`mt-0.5 text-sm font-medium ${v.sub}`}>
+                      {incomplete
+                        ? (contents.length ? "Partly disclosed, so no band is given" : "Materials not on record")
+                        : scored ? `Material band: ${BAND[bandFor(score)]}${product.disclosure === "full" ? " · every part disclosed" : ""}` : "Not scored"}
+                    </p>
+                  </div>
+                </div>
+              );
+            })()}
+            {conf && <div><Chip>{CONFIDENCE_LABEL[conf] || cap(conf)}</Chip></div>}
             {incomplete && (
               <div className="rounded-lg border border-[#E8B64C] bg-[#FFF8E6] px-4 py-3 text-sm text-[#5C4300]">
                 <p className="font-semibold">Incomplete disclosure</p>
@@ -308,8 +350,9 @@ function ResultsContent({ id }: { id: string }) {
               <div className="divide-y divide-[#EFEBE1]">
                 {parts.map(pt => (
                   <div key={pt.component} className={`grid gap-1 py-3 sm:grid-cols-[10rem_1fr] sm:gap-4 text-sm ${pt.disclosure !== "disclosed" ? "bg-[#FFF8E6] -mx-3 px-3 rounded" : ""}`}>
-                    <div className="text-[#5B6270]">{cap(safeStr(pt.label || pt.component.replace(/_/g, " ")))}</div>
+                    <div className="font-medium text-[#1F2328]">{cap(safeStr(pt.label || pt.component.replace(/_/g, " ")))}</div>
                     <div className="space-y-1.5">
+                      <PartBar items={pt.disclosure === "missing" ? [] : pt.materials.map(m => ({ klass: classOf(m.name), pct: m.percentage }))} />
                       {pt.materials.length ? pt.materials.map((m, i) => (
                         <div key={i} className="flex flex-wrap items-center gap-2">
                           <a href={`/materials/${encodeURIComponent(m.name)}`} className="font-medium text-[#0F1B2D] hover:text-[#0E7490]">{m.name}</a>
@@ -327,6 +370,7 @@ function ResultsContent({ id }: { id: string }) {
               </div>
             ) : contents.length > 0 ? (
               <div className="divide-y divide-[#EFEBE1]">
+                <div className="pb-3"><PartBar items={contents.map(m => ({ klass: m.classification || "unknown", pct: typeof m.percentage === "number" ? m.percentage : null }))} /></div>
                 {contents.map((m, i) => (
                   <div key={i} className="flex flex-wrap items-center justify-between gap-2 py-2.5 text-sm">
                     <a href={`/materials/${encodeURIComponent(safeStr(m.name))}`} className="font-medium text-[#0F1B2D] hover:text-[#0E7490]">{safeStr(m.name)}</a>

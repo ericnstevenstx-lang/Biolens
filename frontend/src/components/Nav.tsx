@@ -52,7 +52,7 @@ export default function Nav({ breadcrumb }: { breadcrumb?: string }) {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`text-xs font-medium px-2.5 py-1.5 rounded-lg transition-colors ${
+                className={`whitespace-nowrap text-xs font-medium px-2.5 py-1.5 rounded-lg transition-colors ${
                   active
                     ? "text-cyan-400 bg-cyan-400/10"
                     : "text-slate-400 hover:text-white hover:bg-white/5"
