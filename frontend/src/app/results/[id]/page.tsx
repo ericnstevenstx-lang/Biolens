@@ -3,6 +3,7 @@ import { use, useEffect, useState, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import Nav from "@/components/Nav";
+import LightFooter from "@/components/LightFooter";
 
 // Results page in the beta design (see /beta and frontend/BETA_PROTOTYPE.md):
 // warm light surface, ink identity, cyan actions, amber only for incomplete
@@ -467,18 +468,7 @@ function Shell({ children, breadcrumb }: { children: React.ReactNode; breadcrumb
     <main className="min-h-screen bg-[#FAF8F3] text-[#1F2328]">
       <Nav breadcrumb={breadcrumb} />
       <div className="mx-auto max-w-5xl px-4 py-6 sm:py-10">{children}</div>
-      <footer className="mt-10 border-t border-[#E7E2D6]">
-        <div className="mx-auto max-w-5xl space-y-2 px-4 py-8 text-sm text-[#5B6270]">
-          <p>BioLens is free. We do not track you.</p>
-          <p className="flex flex-wrap gap-x-4 gap-y-1">
-            <a href="https://www.nowweevolve.com" target="_blank" rel="noopener" className="hover:text-[#0E7490]">Now We Evolve</a>
-            <a href="https://www.thebioeconomyfoundation.org" target="_blank" rel="noopener" className="hover:text-[#0E7490]">Bioeconomy Foundation</a>
-            <a href="https://www.americanfibergroup.com" target="_blank" rel="noopener" className="hover:text-[#0E7490]">American Fiber Group</a>
-            <a href="https://sanegoods.com" target="_blank" rel="noopener" className="hover:text-[#0E7490]">Sane Goods</a>
-          </p>
-          <p>Why this exists: <a href="https://www.amazon.com/dp/B0G4RNJ5Y7" target="_blank" rel="noopener" className="italic text-[#0E7490]">Evolution Mine: Genesis</a> by Eric Stevens.</p>
-        </div>
-      </footer>
+      <LightFooter />
     </main>
   );
 }
