@@ -26,12 +26,12 @@ export const metadata: Metadata = {
   },
 };
 
-export const viewport: Viewport = { themeColor: "#070b12" };
+export const viewport: Viewport = { themeColor: "#0F1B2D" };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${manrope.variable} ${inter.variable} ${playfair.variable}`}>
-      <body className="font-inter antialiased bg-[#070b12] text-[#f1f5f9]">
+      <body className="font-inter antialiased bg-[#FAF8F3] text-[#1F2328]">
         {children}
       </body>
     </html>
