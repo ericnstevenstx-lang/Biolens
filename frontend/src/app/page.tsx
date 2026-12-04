@@ -1,9 +1,10 @@
 "use client";
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Nav from "@/components/Nav";
 import LightFooter from "@/components/LightFooter";
+import BarcodeScanner from "@/components/BarcodeScanner";
 
 // Home in the beta design: one field, a real worked example, then how
 // BioLens decides. See /beta and frontend/BETA_PROTOTYPE.md.
@@ -30,7 +31,7 @@ export default function HomePage() {
   const [suggestions, setSuggestions] = useState<Suggestion[]>([]);
   const [showDropdown, setShowDropdown] = useState(false);
   const [activeIndex, setActiveIndex] = useState(-1);
-  const [scanHint, setScanHint] = useState(false);
+  const [scanning, setScanning] = useState(false);
   const debounceRef = useRef<ReturnType<typeof setTimeout>>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const [stats, setStats] = useState<{ materials: number; concernAssessments: number; sourcedProducts: number; tariffComparisons: number } | null>(null);
@@ -61,6 +62,13 @@ export default function HomePage() {
     router.push(`/results/${encoded}?type=${type}&q=${encoded}`);
   }
 
+  const onDetect = useCallback((code: string) => {
+    setScanning(false);
+    setQuery(code);
+    go(code, "barcode");
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
     if (query.trim()) go(query);
@@ -81,112 +89,127 @@ export default function HomePage() {
   return (
     <main className="min-h-screen bg-[#FAF8F3] text-[#1F2328]">
       <Nav />
-      <div className="mx-auto max-w-5xl space-y-12 px-4 py-8 sm:py-14">
-        <section className="max-w-2xl">
-          <h1 className="font-manrope text-3xl font-bold tracking-tight text-[#0F1B2D] sm:text-4xl">
-            See what it&apos;s made of. Compare what you could buy instead.
+      {scanning && <BarcodeScanner onDetect={onDetect} onClose={() => { setScanning(false); inputRef.current?.focus(); }} />}
+
+      <section className="bg-[#0F1B2D] text-white">
+        <div className="mx-auto max-w-5xl px-4 pb-10 pt-8 sm:pb-14 sm:pt-14">
+          <h1 className="max-w-2xl font-manrope text-3xl font-bold tracking-tight sm:text-5xl">
+            See what it&apos;s made of. <span className="text-[#5EEAD4]">Compare what you could buy instead.</span>
           </h1>
-          <p className="mt-3 text-[#4A5260]">Search a product, paste a store link, or type the numbers under the barcode.</p>
+          <p className="mt-3 max-w-xl text-[#CFD8E3] sm:text-lg">Scan the barcode, search the product, or paste a store link.</p>
 
-          <div className="relative mt-6">
-            <form onSubmit={handleSubmit} className="flex flex-col gap-2 sm:flex-row">
-              <label htmlFor="q" className="sr-only">Product, barcode or link</label>
-              <input
-                id="q" ref={inputRef} value={query} autoComplete="off" autoFocus
-                inputMode={scanHint ? "numeric" : "text"}
-                onChange={e => setQuery(e.target.value)}
-                onKeyDown={handleKeyDown}
-                onFocus={() => suggestions.length > 0 && setShowDropdown(true)}
-                onBlur={() => setTimeout(() => setShowDropdown(false), 200)}
-                placeholder={scanHint ? "Numbers under the barcode, e.g. 194138201702" : "e.g. Arc'teryx hoody, polyester, or a store link"}
-                className="flex-1 rounded-lg border border-[#CFC8B8] bg-white px-4 py-3 text-base outline-none focus:border-[#0E7490] focus:ring-2 focus:ring-[#0E7490]/20"
-              />
-              <button type="submit" disabled={loading || !query.trim()}
-                className="rounded-lg bg-[#0E7490] px-5 py-3 font-semibold text-white hover:bg-[#0B5E75] disabled:opacity-50">
-                {loading ? "Opening…" : "Search"}
-              </button>
-            </form>
-            {kind !== "search" && query.trim() && <p className="mt-1.5 text-xs text-[#5B6270]">{kindLabel[kind]}</p>}
+          <div className="mt-6 grid max-w-2xl gap-3">
+            <button type="button" onClick={() => setScanning(true)}
+              className="flex items-center justify-center gap-3 rounded-2xl bg-[#06B6D4] px-5 py-4 text-lg font-bold text-[#062A33] hover:bg-[#22D3EE] sm:justify-start">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8v8M11 8v8M15 8v8M18 8v8" /></svg>
+              Scan a barcode
+            </button>
 
-            {showDropdown && suggestions.length > 0 && (
-              <div className="absolute left-0 right-0 top-[3.25rem] z-40 overflow-hidden rounded-lg border border-[#E7E2D6] bg-white shadow-lg sm:right-28">
-                <p className="px-4 pt-2 text-[11px] uppercase tracking-wider text-[#5B6270]">Materials</p>
-                {suggestions.map((s, i) => (
-                  <button key={s.label}
-                    onMouseDown={() => { setQuery(s.label); go(s.label, "search"); }}
-                    className={`flex w-full items-center justify-between gap-3 px-4 py-2.5 text-left ${i === activeIndex ? "bg-[#E6F3F6]" : "hover:bg-[#F6F4EE]"}`}>
-                    <span className="text-sm text-[#0F1B2D]">{s.label}</span>
-                    {s.materialFamily && <span className="text-xs text-[#5B6270]">{s.materialFamily}</span>}
-                  </button>
-                ))}
-              </div>
-            )}
-          </div>
+            <div className="relative">
+              <form onSubmit={handleSubmit} className="flex gap-2">
+                <label htmlFor="q" className="sr-only">Product, barcode or link</label>
+                <input
+                  id="q" ref={inputRef} value={query} autoComplete="off"
+                  onChange={e => setQuery(e.target.value)}
+                  onKeyDown={handleKeyDown}
+                  onFocus={() => suggestions.length > 0 && setShowDropdown(true)}
+                  onBlur={() => setTimeout(() => setShowDropdown(false), 200)}
+                  placeholder="Search a product, material or store link"
+                  className="min-w-0 flex-1 rounded-xl border-2 border-transparent bg-white px-4 py-3 text-base text-[#0F1B2D] placeholder-[#6B7280] outline-none focus:border-[#06B6D4]"
+                />
+                <button type="submit" disabled={loading}
+                  className="rounded-xl border-2 border-[#06B6D4] px-4 py-3 font-semibold text-[#5EEAD4] hover:bg-[#06B6D4]/15">
+                  {loading ? "Opening…" : "Go"}
+                </button>
+              </form>
+              {kind !== "search" && query.trim() && <p className="mt-1.5 text-xs text-[#CFD8E3]">{kindLabel[kind]}</p>}
 
-          <button type="button" onClick={() => { setScanHint(true); setQuery(""); inputRef.current?.focus(); }}
-            className="mt-3 inline-flex items-center gap-2 text-sm font-medium text-[#0E7490]">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2M7 8v8M11 8v8M15 8v8M18 8v8" /></svg>
-            Scan a barcode
-          </button>
-          {scanHint && <p className="mt-1 text-xs text-[#5B6270]">Camera scanning comes with the phone app. For now, type the numbers printed under the barcode.</p>}
-        </section>
-
-        <section>
-          <h2 className="text-sm font-semibold uppercase tracking-wider text-[#5B6270]">Example</h2>
-          <div className="mt-3 rounded-xl border border-[#E7E2D6] bg-white p-5 sm:p-6">
-            <div className="grid gap-6 md:grid-cols-[1fr_1.3fr]">
-              <div>
-                <p className="text-sm text-[#5B6270]">The store listing says</p>
-                <div className="mt-2 rounded-md border border-dashed border-[#B9B2A2] bg-[#FFFDF8] px-4 py-3 font-mono text-[13px] leading-6 text-[#2B2B2B]">
-                  <div>SHELL: 100% COTTON</div>
-                  <div>FILL: 100% POLYESTER</div>
-                  <div className="mt-1 font-inter text-[11px] text-[#7A7466]">Charter Club quilt set, sold at Macy&apos;s</div>
+              {showDropdown && suggestions.length > 0 && (
+                <div className="absolute left-0 right-0 top-[3.4rem] z-40 overflow-hidden rounded-xl border border-[#E7E2D6] bg-white text-[#0F1B2D] shadow-lg">
+                  <p className="px-4 pt-2 text-[11px] font-semibold uppercase tracking-wider text-[#4A5260]">Materials</p>
+                  {suggestions.map((s, i) => (
+                    <button key={s.label}
+                      onMouseDown={() => { setQuery(s.label); go(s.label, "search"); }}
+                      className={`flex w-full items-center justify-between gap-3 px-4 py-2.5 text-left ${i === activeIndex ? "bg-[#CFFAFE]" : "hover:bg-[#F1EFE8]"}`}>
+                      <span className="text-sm font-medium">{s.label}</span>
+                      {s.materialFamily && <span className="text-xs text-[#4A5260]">{s.materialFamily}</span>}
+                    </button>
+                  ))}
                 </div>
+              )}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div className="mx-auto max-w-5xl space-y-10 px-4 py-8 sm:py-12">
+        <section>
+          <h2 className="text-sm font-bold uppercase tracking-wider text-[#4A5260]">Real example</h2>
+          <div className="mt-3 overflow-hidden rounded-2xl border border-[#E2DCCD] bg-white">
+            <div className="flex items-center gap-4 bg-[#3C3489] p-5 text-white">
+              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border-[6px] border-[#AFA9EC] text-center text-[11px] font-bold leading-tight">Fill is<br />plastic</div>
+              <div>
+                <p className="text-xl font-bold">It looks like cotton. The inside is plastic.</p>
+                <p className="text-sm text-[#CECBF6]">Charter Club quilt set, sold at Macy&apos;s</p>
+              </div>
+            </div>
+            <div className="grid gap-6 p-5 md:grid-cols-[1fr_1.2fr]">
+              <div className="space-y-3 text-sm">
+                <p className="font-semibold text-[#0F1B2D]">What each part is made of</p>
+                <div>
+                  <div className="flex justify-between"><span className="text-[#1F2328]">Shell</span><span className="font-semibold text-[#0F6E56]">100% cotton</span></div>
+                  <div className="mt-1 h-3 rounded-full bg-[#1D9E75]" />
+                </div>
+                <div>
+                  <div className="flex justify-between"><span className="text-[#1F2328]">Fill</span><span className="font-semibold text-[#534AB7]">100% polyester</span></div>
+                  <div className="mt-1 h-3 rounded-full bg-[#7F77DD]" />
+                </div>
+                <p className="flex flex-wrap gap-3 pt-1 text-xs text-[#4A5260]">
+                  <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-[#1D9E75]" />Plant or natural</span>
+                  <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full bg-[#7F77DD]" />Fossil (oil and gas)</span>
+                  <span className="inline-flex items-center gap-1.5"><span className="h-2.5 w-2.5 rounded-full border-2 border-dashed border-[#BA7517] bg-[#FAEEDA]" />Not disclosed</span>
+                </p>
               </div>
               <div className="space-y-3">
-                <p className="text-lg font-semibold text-[#0F1B2D]">It looks like cotton. The inside is plastic.</p>
-                <p className="text-[#4A5260]">
+                <p className="text-[#1F2328]">
                   You touch the cotton shell, but the fill is polyester made from oil and gas. BioLens reads every part of the label, so a cotton cover can&apos;t stand in for the whole product.
                 </p>
-                <div className="flex flex-wrap items-center gap-2 text-sm">
-                  <span className="text-[#5B6270]">Shell</span><span className="rounded-full bg-[#E6F2EA] px-2 py-0.5 text-xs font-medium text-[#1E5B36]">Plant or natural</span>
-                  <span className="ml-2 text-[#5B6270]">Fill</span><span className="rounded-full bg-[#EDEAF5] px-2 py-0.5 text-xs font-medium text-[#3F3470]">Fossil (oil and gas)</span>
-                </div>
-                <div className="flex flex-wrap gap-2 pt-1">
-                  <Link href={`/results/${EXAMPLE_GTIN}?type=barcode&q=${EXAMPLE_GTIN}`} className="rounded-lg bg-[#0E7490] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[#0B5E75]">See the full result</Link>
-                  <Link href="/beta/compare/cloudline-pile-towel" className="rounded-lg border border-[#0E7490] px-4 py-2.5 text-sm font-semibold text-[#0E7490] hover:bg-[#E6F3F6]">See how comparisons work</Link>
+                <div className="flex flex-wrap gap-2">
+                  <Link href={`/results/${EXAMPLE_GTIN}?type=barcode&q=${EXAMPLE_GTIN}`} className="rounded-xl bg-[#0E7490] px-4 py-2.5 text-sm font-bold text-white hover:bg-[#0B5E75]">See the full result</Link>
+                  <Link href="/beta/compare/cloudline-pile-towel" className="rounded-xl border-2 border-[#0E7490] px-4 py-2 text-sm font-bold text-[#0E7490] hover:bg-[#ECFEFF]">See how comparisons work</Link>
                 </div>
               </div>
             </div>
           </div>
         </section>
 
-        <section className="grid gap-4 sm:grid-cols-3">
+        <section className="grid gap-3 sm:grid-cols-3">
           {[
-            ["What it's made of", "Every part, with what the label actually says and what it leaves out."],
-            ["What to buy instead", "Products that do the same job, at any store, with the tradeoff in plain words."],
-            ["What it costs over time", "Price per year of use, so a longer-lasting item isn't judged by sticker price alone."],
-          ].map(([t, b]) => (
-            <div key={t} className="rounded-xl border border-[#E7E2D6] bg-white/60 p-4">
-              <p className="font-semibold text-[#0F1B2D]">{t}</p>
-              <p className="mt-1 text-sm text-[#4A5260]">{b}</p>
+            ["What it's made of", "Every part, with what the label says and what it leaves out.", "bg-[#E1F5EE] text-[#04342C]", "text-[#0F6E56]"],
+            ["What to buy instead", "Products that do the same job, at any store, with the tradeoff in plain words.", "bg-[#CFFAFE] text-[#083344]", "text-[#0E7490]"],
+            ["What it costs over time", "Price per year of use, so a longer-lasting item isn't judged by sticker price alone.", "bg-[#EEEDFE] text-[#26215C]", "text-[#534AB7]"],
+          ].map(([t, b, cls, sub]) => (
+            <div key={t} className={`rounded-2xl p-5 ${cls}`}>
+              <p className="text-lg font-bold">{t}</p>
+              <p className={`mt-1 text-sm font-medium ${sub}`}>{b}</p>
             </div>
           ))}
         </section>
 
-        <section className="max-w-2xl space-y-2 text-sm text-[#4A5260]">
-          <h2 className="font-semibold text-[#0F1B2D]">How BioLens decides</h2>
+        <section className="max-w-2xl space-y-2 text-[#1F2328]">
+          <h2 className="text-lg font-bold text-[#0F1B2D]">How BioLens decides</h2>
           <p>We read the label, the store listing and the maker&apos;s own statements, and say which is which. Where something isn&apos;t disclosed, we say so instead of guessing.</p>
           <p>Replacements must do the same job. They are ranked by how fully they disclose, then by how much fossil fiber they contain, then by price per year of use. A store connected to BioLens is ranked by the same rules and can lose.</p>
           <p>Every reason to switch counts the same here: family health, buying closer to home, things that last, knowing what you bought, less plastic, steadier prices.</p>
           {stats && (
-            <p className="pt-2 text-xs text-[#5B6270]">
-              {[
-                `${stats.sourcedProducts.toLocaleString("en-US")} products`,
-                `${stats.materials.toLocaleString("en-US")} materials`,
-                `${stats.concernAssessments.toLocaleString("en-US")} health assessments`,
-              ].join(" · ")}
-            </p>
+            <div className="grid grid-cols-3 gap-3 pt-4">
+              {[[stats.sourcedProducts, "products"], [stats.materials, "materials"], [stats.concernAssessments, "health assessments"]].map(([n, l]) => (
+                <div key={l as string} className="rounded-xl bg-[#F1EFE8] p-3">
+                  <p className="text-xl font-bold text-[#0F1B2D]">{(n as number).toLocaleString("en-US")}</p>
+                  <p className="text-xs font-medium text-[#4A5260]">{l}</p>
+                </div>
+              ))}
+            </div>
           )}
         </section>
       </div>
