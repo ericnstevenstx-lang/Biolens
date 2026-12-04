@@ -70,15 +70,35 @@ const SOURCE: Record<Klass, { label: string; cls: string }> = {
 };
 // Bar colors: one meaning each. Amber is kept for "not disclosed".
 const BAR: Record<Klass, string> = { bio: "#1D9E75", bridge: "#378ADD", synthetic: "#7F77DD", unknown: "#B4B2A9" };
-// Verdict banner color follows the band; amber when anything is undisclosed.
+// Dirtiness scale for the verdict: green (plant) to red (mostly fossil) to
+// black (nearly all oil and gas). Missing info is gray with an amber dashed
+// ring, so it never reads as a score.
 const VERDICT: Record<string, { bg: string; ring: string; sub: string }> = {
-  "bio-based": { bg: "bg-[#085041]", ring: "border-[#5DCAA5]", sub: "text-[#9FE1CB]" },
-  bridge: { bg: "bg-[#0C447C]", ring: "border-[#85B7EB]", sub: "text-[#B5D4F4]" },
-  synthetic: { bg: "bg-[#3C3489]", ring: "border-[#AFA9EC]", sub: "text-[#CECBF6]" },
-  petrochemical: { bg: "bg-[#26215C]", ring: "border-[#7F77DD]", sub: "text-[#CECBF6]" },
-  incomplete: { bg: "bg-[#633806]", ring: "border-[#EF9F27]", sub: "text-[#FAC775]" },
-  none: { bg: "bg-[#2C2C2A]", ring: "border-[#888780]", sub: "text-[#D3D1C7]" },
+  "bio-based": { bg: "bg-[#0F6E56]", ring: "border-[#5DCAA5]", sub: "text-[#C6F0E0]" },
+  bridge: { bg: "bg-[#B8441A]", ring: "border-[#F5A27F]", sub: "text-[#FDE2D6]" },
+  synthetic: { bg: "bg-[#A32D2D]", ring: "border-[#F09595]", sub: "text-[#FCDADA]" },
+  petrochemical: { bg: "bg-[#141414]", ring: "border-[#E24B4A]", sub: "text-[#D3D1C7]" },
+  incomplete: { bg: "bg-[#3D3A35]", ring: "border-dashed border-[#EF9F27]", sub: "text-[#FAC775]" },
+  none: { bg: "bg-[#3D3A35]", ring: "border-[#888780]", sub: "text-[#D3D1C7]" },
 };
+const SCALE = "linear-gradient(90deg, #1D9E75 0%, #1D9E75 15%, #D85A30 40%, #C62828 65%, #141414 90%)";
+
+// Score bar: fills to the score; the fill shows the part of the
+// green-red-black scale the product has reached.
+function ScoreBar({ score }: { score: number }) {
+  const pct = Math.max(2, Math.min(100, score));
+  return (
+    <div>
+      <div className="relative h-4 rounded-full bg-[#E7E2D6]" role="img" aria-label={`Score ${score} of 100 on a scale from plant-based to all oil and gas`}>
+        <div className="h-full rounded-full" style={{ width: `${pct}%`, backgroundImage: SCALE, backgroundSize: `${10000 / pct}% 100%` }} />
+        <div className="absolute top-1/2 h-6 w-6 -translate-x-1/2 -translate-y-1/2 rounded-full border-4 border-white bg-[#0F1B2D] shadow" style={{ left: `${pct}%` }} />
+      </div>
+      <div className="mt-1.5 flex justify-between text-xs font-medium text-[#4A5260]">
+        <span>Plant-based</span><span>Mixed</span><span>All oil and gas</span>
+      </div>
+    </div>
+  );
+}
 
 // One bar per part: segments by share, colored by source. Equal widths when
 // shares aren't given (the row says so). Amber dashed when nothing is disclosed.
@@ -295,6 +315,7 @@ function ResultsContent({ id }: { id: string }) {
                 </div>
               );
             })()}
+            {scored && !incomplete && <ScoreBar score={score} />}
             {conf && <div><Chip>{CONFIDENCE_LABEL[conf] || cap(conf)}</Chip></div>}
             {incomplete && (
               <div className="rounded-lg border border-[#E8B64C] bg-[#FFF8E6] px-4 py-3 text-sm text-[#5C4300]">
