@@ -72,7 +72,19 @@ export default async function FAQPage() {
               <span className="text-[#0E7490] text-lg transition-transform group-open:rotate-45">+</span>
             </summary>
             <div className="px-6 pb-5 text-sm text-[#1F2328] leading-relaxed border-t border-[#E2DCCD] pt-4">
-              Our material intelligence is built on published research, regulatory databases (EPA, ECHA, IARC), Open Food Facts, Open Beauty Facts, and proprietary material analysis. We index {fmt(stats.materials)} materials, {fmt(stats.concernAssessments)} health concern assessments, and {fmt(stats.sourcedProducts)} real products. Our data is continuously updated as new research is published and new products are indexed.
+              From the product itself: the materials listed on its label or retailer page, plus published research, regulatory databases (EPA, ECHA, IARC) and manufacturer disclosures about each material. We index {fmt(stats.materials)} materials, {fmt(stats.concernAssessments)} health concern assessments, and {fmt(stats.sourcedProducts)} real products. Every rating notes its source and the date we recorded it. If a product doesn&apos;t disclose its materials, we say so instead of guessing.
+            </div>
+          </details>
+
+          {/* Q5b */}
+          <details className="group bg-white border border-[#E2DCCD] rounded-lg">
+            <summary className="cursor-pointer px-6 py-4 text-sm font-semibold text-[#0F1B2D] flex items-center justify-between list-none">
+              <span>Can a rating change?</span>
+              <span className="text-[#0E7490] text-lg transition-transform group-open:rotate-45">+</span>
+            </summary>
+            <div className="px-6 pb-5 text-sm text-[#1F2328] leading-relaxed border-t border-[#E2DCCD] pt-4">
+              Yes, when the facts change. A brand might switch fabrics, or new research might come out on a material. When that happens we add a new version with the date and the reason, and we keep the earlier one. You&apos;re never looking at a number that was edited without a trace. See{" "}
+              <a href="/methodology" className="text-[#0E7490] hover:underline">how we score</a>.
             </div>
           </details>
 

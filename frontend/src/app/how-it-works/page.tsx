@@ -70,6 +70,17 @@ const steps = [
       </svg>
     ),
   },
+  {
+    number: 7,
+    title: "Every answer stays on the record",
+    description:
+      "We read what a product's own label and listing say, match each material to what's documented about it, and score it using a published method. Each rating keeps its source and the date it was made. When something changes, such as a brand updating its fabric or new research on a material, we add a new version and keep the old one. Nothing gets quietly rewritten.",
+    icon: (
+      <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
+        <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 0 0-3.375-3.375h-1.5A1.125 1.125 0 0 1 13.5 7.125v-1.5a3.375 3.375 0 0 0-3.375-3.375H8.25m0 12.75h7.5m-7.5 3H12M10.5 2.25H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 0 0-9-9Z" />
+      </svg>
+    ),
+  },
 ];
 
 const layers = [
@@ -92,7 +103,7 @@ export default function HowItWorksPage() {
           How BioLens Works
         </h1>
         <p className="text-[#4A5260] text-base sm:text-lg leading-relaxed max-w-2xl mx-auto">
-          Six steps from search to result, and the six layers every result covers.
+          Seven steps from search to a result you can check, and the six layers every result covers.
         </p>
       </section>
 
@@ -145,7 +156,8 @@ export default function HowItWorksPage() {
         </div>
         <p className="text-center text-[#5B6270] text-xs leading-relaxed max-w-2xl mx-auto">
           Petroload bands: bio-based 20 or less, bridge 21 to 50, synthetic 51 to 80, petrochemical above 80.
-          Scores are educational estimates based on publicly available data and material chemistry.
+          Scores are educational estimates based on publicly available data and material chemistry.{" "}
+          <Link href="/methodology" className="text-[#0E7490] underline underline-offset-2">How we score</Link>
         </p>
       </section>
 

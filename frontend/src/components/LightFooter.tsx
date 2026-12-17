@@ -10,6 +10,7 @@ export default function LightFooter() {
         <p className="flex flex-wrap gap-x-4 gap-y-1">
           <Link href="/explore" className="hover:text-[#0E7490]">Materials</Link>
           <Link href="/how-it-works" className="hover:text-[#0E7490]">How it works</Link>
+          <Link href="/methodology" className="hover:text-[#0E7490]">How we score</Link>
           <Link href="/about" className="hover:text-[#0E7490]">About</Link>
           <Link href="/faq" className="hover:text-[#0E7490]">FAQ</Link>
           <Link href="/privacy" className="hover:text-[#0E7490]">Privacy</Link>
