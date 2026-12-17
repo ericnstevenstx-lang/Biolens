@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createSupabaseServerClient } from '@/lib/supabase/server'
-import { withNeo4jSession } from '@/lib/neo4j/client'
+import { fetchMaterialSummaries } from '@/lib/intelligence/enrich'
 
 const CORS = {
   'Access-Control-Allow-Origin': '*',
@@ -52,32 +52,10 @@ export async function GET(
       return NextResponse.json({ error: rpcError.message }, { status: 500, headers: CORS })
     }
 
-    let graphData = null
+    let graphData: Awaited<ReturnType<typeof fetchMaterialSummaries>> | null = null
     const materialNames: string[] = intelligence?.materials?.map((m: { name: string }) => m.name) ?? []
     if (materialNames.length > 0) {
-      graphData = await withNeo4jSession(async (session) => {
-        const result = await session.run(
-          `UNWIND $names AS name
-           MATCH (m:Material {name: name})
-           OPTIONAL MATCH (m)-[:HAS_CURRENT_LEDGER]->(l:MaterialRiskLedger)
-           OPTIONAL MATCH (m)-[:HAS_ALTERNATIVE]->(alt:Alternative)
-           RETURN m.name AS material,
-                  l.overall_risk AS risk,
-                  l.toxicity_score AS toxicity,
-                  l.lifecycle_score AS lifecycle,
-                  l.bio_pure_verified AS bio_pure,
-                  collect(alt.name)[0..3] AS alternatives`,
-          { names: materialNames }
-        )
-        return result.records.map(r => ({
-          material: r.get('material'),
-          risk: r.get('risk'),
-          toxicity: r.get('toxicity'),
-          lifecycle: r.get('lifecycle'),
-          bio_pure: r.get('bio_pure'),
-          alternatives: r.get('alternatives'),
-        }))
-      })
+      graphData = await fetchMaterialSummaries(materialNames)
     }
 
     const payload = { barcode, product: intelligence, graph: graphData, cached: false, timestamp: new Date().toISOString() }

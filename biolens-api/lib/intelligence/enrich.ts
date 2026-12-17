@@ -1,5 +1,4 @@
  import { createSupabaseServerClient } from '@/lib/supabase/server'
-import { withNeo4jSession } from '@/lib/neo4j/client'
 
 export interface GraphMaterial {
   material: string
@@ -557,42 +556,65 @@ async function resolveMaterialsFromSupabase(names: string[]): Promise<GraphMater
   }
 }
 
-async function enrichMaterialsFromNeo4j(names: string[]): Promise<GraphMaterial[]> {
-  if (!names.length) return []
+/**
+ * Per-material summary (risk, toxicity, lifecycle, bio-based, top alternatives).
+ * Formerly read from a Neo4j graph; now read from Supabase so there is one data store.
+ */
+export async function fetchMaterialSummaries(names: string[]): Promise<GraphMaterial[]> {
+  const wanted = Array.from(new Set(names.map((n) => String(n ?? '').trim()).filter(Boolean))).slice(0, 30)
+  if (!wanted.length) return []
 
   try {
-    return await withNeo4jSession(async (session) => {
-      const result = await session.run(
-        `
-        UNWIND $names AS name
-        MATCH (m:Material)
-        WHERE toLower(m.name) = name
-           OR toLower(m.name) CONTAINS name
-           OR name CONTAINS toLower(m.name)
-        OPTIONAL MATCH (m)-[:HAS_CURRENT_LEDGER]->(l:MaterialRiskLedger)
-        OPTIONAL MATCH (m)-[:HAS_ALTERNATIVE]->(alt:Alternative)
-        RETURN DISTINCT
-          m.name AS material,
-          l.overall_risk AS risk,
-          l.toxicity_score AS toxicity,
-          l.lifecycle_score AS lifecycle,
-          l.bio_pure_verified AS bio_pure,
-          collect(alt.name)[0..3] AS alternatives
-        `,
-        { names }
-      )
+    const supabase = await createSupabaseServerClient()
+    const orFilter = wanted
+      .map((n) => n.replace(/[,()*%"\\]/g, ' ').trim())
+      .filter(Boolean)
+      .map((n) => `material_name.ilike.${n},normalized_name.ilike.${n}`)
+      .join(',')
+    if (!orFilter) return []
 
-      return result.records.map((record) => ({
-        material: record.get('material') as string,
-        risk: record.get('risk') as string | null,
-        toxicity: record.get('toxicity') != null ? Number(record.get('toxicity')) : null,
-        lifecycle: record.get('lifecycle') != null ? Number(record.get('lifecycle')) : null,
-        bio_pure: record.get('bio_pure') as boolean | null,
-        alternatives: (record.get('alternatives') as string[]) ?? [],
-      }))
+    const { data: mats, error } = await supabase
+      .from('materials')
+      .select('id, material_name, petroload_score, risk_level, toxicity_score, bio_based_flag')
+      .or(orFilter)
+      .limit(60)
+    if (error) throw error
+    if (!mats?.length) return []
+
+    const ids = mats.map((m: any) => m.id)
+    const [{ data: lifecycle }, { data: alts }] = await Promise.all([
+      supabase.from('lifecycle_scores').select('material_id, composite_score').in('material_id', ids),
+      supabase
+        .from('material_alternatives')
+        .select('material_id, priority_rank, alternative_material:materials!material_alternatives_alternative_material_id_fkey ( material_name )')
+        .in('material_id', ids)
+        .order('priority_rank', { ascending: true }),
+    ])
+
+    const lifecycleById = new Map((lifecycle ?? []).map((r: any) => [r.material_id, r.composite_score]))
+    const altsById = new Map<string, string[]>()
+    for (const a of (alts ?? []) as any[]) {
+      const name = a.alternative_material?.material_name
+      if (!name) continue
+      const list = altsById.get(a.material_id) ?? []
+      if (list.length < 3) list.push(name)
+      altsById.set(a.material_id, list)
+    }
+
+    return mats.map((m: any) => {
+      const petro = safePetroScore(m.petroload_score)
+      const lc = lifecycleById.get(m.id)
+      return {
+        material: m.material_name,
+        risk: petro != null ? String(petro) : m.risk_level ?? null,
+        toxicity: m.toxicity_score != null ? Number(m.toxicity_score) : null,
+        lifecycle: lc != null ? Number(lc) : null,
+        bio_pure: m.bio_based_flag ?? null,
+        alternatives: altsById.get(m.id) ?? [],
+      }
     })
   } catch (err) {
-    console.error('Neo4j material enrichment failed:', err)
+    console.error('Material summary lookup failed:', err)
     return []
   }
 }
@@ -674,7 +696,7 @@ export async function enrichByMaterialNames(names: string[]): Promise<GraphMater
   if (!expandedNames.length) return []
 
   const supabaseMatches = await resolveMaterialsFromSupabase(expandedNames)
-  const neo4jMatches = await enrichMaterialsFromNeo4j(expandedNames)
+  const summaryMatches = await fetchMaterialSummaries(expandedNames)
 
   const merged = new Map<string, GraphMaterial>()
 
@@ -682,7 +704,7 @@ export async function enrichByMaterialNames(names: string[]): Promise<GraphMater
     merged.set(row.material, row)
   }
 
-  for (const row of neo4jMatches) {
+  for (const row of summaryMatches) {
     const existing = merged.get(row.material)
 
     if (!existing) {
