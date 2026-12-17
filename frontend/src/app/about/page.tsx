@@ -96,6 +96,9 @@ export default async function AboutPage() {
             <p>
               We built BioLens to answer one simple question: <span className="text-[#0F1B2D] font-medium">What is this really made of?</span>
             </p>
+            <p>
+              We don&apos;t guess and we don&apos;t erase. Every answer BioLens gives is sourced, dated and kept, so you can trust it today and check it later.
+            </p>
           </div>
         </section>
 

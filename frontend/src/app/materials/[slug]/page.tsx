@@ -357,6 +357,9 @@ export default function MaterialDetailPage() {
                   Petroload Index
                 </h2>
                 <PetroloadGauge score={to100(mat.petroload_score)} />
+                <p className="mt-4 text-xs text-[#5B6270]">
+                  Every BioLens rating is dated, sourced and kept on the record. <Link href="/methodology" className="text-[#0E7490] underline underline-offset-2">How we score</Link>
+                </p>
               </section>
             )}
 

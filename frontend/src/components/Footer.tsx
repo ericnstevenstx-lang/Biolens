@@ -16,6 +16,7 @@ export default function Footer() {
             <Link href="/" className="block text-xs text-slate-500 hover:text-slate-300">Home</Link>
             <Link href="/explore" className="block text-xs text-slate-500 hover:text-slate-300">Explore Materials</Link>
             <Link href="/how-it-works" className="block text-xs text-slate-500 hover:text-slate-300">How It Works</Link>
+            <Link href="/methodology" className="block text-xs text-slate-500 hover:text-slate-300">How We Score</Link>
             <Link href="/glossary" className="block text-xs text-slate-500 hover:text-slate-300">Glossary</Link>
             <Link href="/about" className="block text-xs text-slate-500 hover:text-slate-300">About</Link>
             <Link href="/faq" className="block text-xs text-slate-500 hover:text-slate-300">FAQ</Link>

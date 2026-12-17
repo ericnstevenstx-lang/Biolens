@@ -316,6 +316,7 @@ function ResultsContent({ id }: { id: string }) {
               );
             })()}
             {scored && !incomplete && <ScoreBar score={score} />}
+            {scored && <p className="text-xs text-[#5B6270]">Every BioLens rating is dated, sourced and kept on the record. <Link href="/methodology" className="text-[#0E7490] underline underline-offset-2">How we score</Link></p>}
             {conf && <div><Chip>{CONFIDENCE_LABEL[conf] || cap(conf)}</Chip></div>}
             {incomplete && (
               <div className="rounded-lg border border-[#E8B64C] bg-[#FFF8E6] px-4 py-3 text-sm text-[#5C4300]">
@@ -520,7 +521,7 @@ function ResultsContent({ id }: { id: string }) {
             </ul>
             {product.evidence?.methodology && <p className="mt-3 text-sm text-[#4A5260]">{product.evidence.methodology}</p>}
             {otherFlags.length > 0 && <p className="mt-3 text-xs text-[#5B6270]">Flags: {otherFlags.map(f => f.replace(/[-_]/g, " ").toLowerCase()).join(", ")}</p>}
-            <p className="mt-3 text-xs text-[#5B6270]">Scores are educational estimates. <Link href="/how-it-works" className="text-[#0E7490] underline underline-offset-2">How BioLens decides</Link></p>
+            <p className="mt-3 text-xs text-[#5B6270]">Scores are educational estimates, made with a published method. Each one keeps its source and date, and past versions are never overwritten. <Link href="/methodology" className="text-[#0E7490] underline underline-offset-2">How we score</Link></p>
           </Layer>
         </section>
       </div>
