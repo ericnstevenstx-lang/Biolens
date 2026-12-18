@@ -241,6 +241,8 @@ function ResultsContent({ id }: { id: string }) {
   // ── Derived data ────────────────────────────────────────────────────────
   const score = product.petroloadIndex;
   const scored = typeof score === "number";
+  // Only claim a rating is sourced when the page can list the source.
+  const sourceCount = product.evidence?.sources?.length ?? 0;
   const brand = safeStr(product.brand) || safeStr(product.corporate?.brand);
   const rawName = safeStr(product.name);
   const nameIsCode = !rawName || /^\d{8,14}$/.test(rawName);
@@ -316,7 +318,7 @@ function ResultsContent({ id }: { id: string }) {
               );
             })()}
             {scored && !incomplete && <ScoreBar score={score} />}
-            {scored && <p className="text-xs text-[#5B6270]">Every BioLens rating is dated, sourced and kept on the record. <Link href="/methodology" className="text-[#0E7490] underline underline-offset-2">How we score</Link></p>}
+            {scored && <p className="text-xs text-[#5B6270]">{sourceCount > 0 ? "Every BioLens rating is dated, sourced and kept on the record." : "Not yet sourced. This score is a BioLens estimate until its sources are reviewed."} <Link href="/methodology" className="text-[#0E7490] underline underline-offset-2">How we score</Link></p>}
             {conf && <div><Chip>{CONFIDENCE_LABEL[conf] || cap(conf)}</Chip></div>}
             {incomplete && (
               <div className="rounded-lg border border-[#E8B64C] bg-[#FFF8E6] px-4 py-3 text-sm text-[#5C4300]">
@@ -507,7 +509,8 @@ function ResultsContent({ id }: { id: string }) {
           })()}
 
           <Layer id="sources" title="Sources"
-            summary={`${product.evidence?.sources?.length || 0} source${product.evidence?.sources?.length === 1 ? "" : "s"}${product.evidence?.lastUpdated ? `, updated ${product.evidence.lastUpdated}` : ""}`}>
+            summary={sourceCount > 0 ? `${sourceCount} source${sourceCount === 1 ? "" : "s"}${product.evidence?.lastUpdated ? `, updated ${product.evidence.lastUpdated}` : ""}` : "Not yet sourced"}>
+            {sourceCount === 0 && <p className="text-sm text-[#4A5260]">No reviewed source is attached to this result yet. We will list each source here once it has been checked.</p>}
             <ul className="space-y-2 text-sm">
               {product.evidence?.sources?.map((s, i) => (
                 <li key={i} className="flex flex-wrap items-start justify-between gap-2">
@@ -521,7 +524,7 @@ function ResultsContent({ id }: { id: string }) {
             </ul>
             {product.evidence?.methodology && <p className="mt-3 text-sm text-[#4A5260]">{product.evidence.methodology}</p>}
             {otherFlags.length > 0 && <p className="mt-3 text-xs text-[#5B6270]">Flags: {otherFlags.map(f => f.replace(/[-_]/g, " ").toLowerCase()).join(", ")}</p>}
-            <p className="mt-3 text-xs text-[#5B6270]">Scores are educational estimates, made with a published method. Each one keeps its source and date, and past versions are never overwritten. <Link href="/methodology" className="text-[#0E7490] underline underline-offset-2">How we score</Link></p>
+            <p className="mt-3 text-xs text-[#5B6270]">Scores are educational estimates, made with a published method. {sourceCount > 0 ? "Each one keeps its source and date, and past versions are never overwritten." : "Past versions are never overwritten."} <Link href="/methodology" className="text-[#0E7490] underline underline-offset-2">How we score</Link></p>
           </Layer>
         </section>
       </div>
