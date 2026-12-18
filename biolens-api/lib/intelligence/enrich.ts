@@ -465,9 +465,9 @@ async function resolveMaterialsFromSupabase(names: string[]): Promise<GraphMater
     const supabase = await createSupabaseServerClient()
     const ranked = new Map<string, RankedMaterialMatch>()
 
-    for (const candidate of names) {
+    const lookup = async (candidate: string) => {
       const normalizedCandidate = normalizeSearchText(candidate)
-      if (!normalizedCandidate) continue
+      if (!normalizedCandidate) return
 
       const { data: materialRows } = await supabase
         .from('materials')
@@ -539,6 +539,12 @@ async function resolveMaterialsFromSupabase(names: string[]): Promise<GraphMater
       }
     }
 
+    // Was one candidate at a time; 8 at once keeps the order of results irrelevant
+    // (best rank wins) and cuts the wait on multi-word searches.
+    for (let i = 0; i < names.length; i += 8) {
+      await Promise.all(names.slice(i, i + 8).map(lookup))
+    }
+
     const sorted = Array.from(ranked.values()).sort((a, b) => b.rank - a.rank)
     const topRank = sorted[0]?.rank ?? 0
 
@@ -560,24 +566,29 @@ async function resolveMaterialsFromSupabase(names: string[]): Promise<GraphMater
  * Per-material summary (risk, toxicity, lifecycle, bio-based, top alternatives).
  * Formerly read from a Neo4j graph; now read from Supabase so there is one data store.
  */
-export async function fetchMaterialSummaries(names: string[]): Promise<GraphMaterial[]> {
-  const wanted = Array.from(new Set(names.map((n) => String(n ?? '').trim()).filter(Boolean))).slice(0, 30)
-  if (!wanted.length) return []
+export async function fetchMaterialSummaries(names: string[], materialIds: string[] = []): Promise<GraphMaterial[]> {
+  const wanted = Array.from(new Set(names.map((n) => String(n ?? '').trim()).filter(Boolean))).slice(0, 80)
+  const ids0 = Array.from(new Set(materialIds.filter(Boolean)))
+  if (!wanted.length && !ids0.length) return []
 
   try {
     const supabase = await createSupabaseServerClient()
-    const orFilter = wanted
-      .map((n) => n.replace(/[,()*%"\\]/g, ' ').trim())
-      .filter(Boolean)
-      .map((n) => `material_name.ilike.${n},normalized_name.ilike.${n}`)
-      .join(',')
-    if (!orFilter) return []
-
-    const { data: mats, error } = await supabase
+    let query = supabase
       .from('materials')
       .select('id, material_name, petroload_score, risk_level, toxicity_score, bio_based_flag')
-      .or(orFilter)
-      .limit(60)
+    if (ids0.length) {
+      // Exact ids (product page): primary-key lookup instead of a text scan.
+      query = query.in('id', ids0)
+    } else {
+      const orFilter = wanted
+        .map((n) => n.replace(/[,()*%"\\]/g, ' ').trim())
+        .filter(Boolean)
+        .map((n) => `material_name.ilike.${n},normalized_name.ilike.${n}`)
+        .join(',')
+      if (!orFilter) return []
+      query = query.or(orFilter)
+    }
+    const { data: mats, error } = await query.limit(200)
     if (error) throw error
     if (!mats?.length) return []
 
@@ -909,6 +920,7 @@ export async function resolveCapitalFlow(
 export async function enrichByProductId(productId: string): Promise<EnrichedIntelligence> {
   let pi: Record<string, any> | null = null
   let materialNames: string[] = []
+  let materialIds: string[] = []
 
   try {
     const supabase = await createSupabaseServerClient()
@@ -923,32 +935,39 @@ export async function enrichByProductId(productId: string): Promise<EnrichedInte
         materialNames = mats
           .map((m: any) => m?.name ?? m?.material_name)
           .filter(Boolean)
+        materialIds = mats.map((m: any) => m?.material_id).filter(Boolean)
       }
     }
   } catch {
     // RPC unavailable
   }
 
-  // Run material enrichment first, then capital flow (needs material names)
-  const graphMaterials = await enrichByMaterialNames(materialNames)
-
-  // Resolve capital flow with material names as fallback for tariff lookup
-  const allMaterialNames = graphMaterials.map((g) => g.material)
-  const capitalFlow = await resolveCapitalFlow(productId, pi?.display_price, allMaterialNames)
+  // The RPC already returns the product's exact materials, so read their
+  // summaries by name instead of fuzzy-searching every ingredient (that made
+  // one round trip per spelling variant and took 20-50 s on long labels).
+  // These lookups do not depend on each other, so run them together.
+  const [graphMaterials, capitalFlow, partInfo] = await Promise.all([
+    fetchMaterialSummaries(materialNames, materialIds),
+    resolveCapitalFlow(productId, pi?.display_price, materialNames),
+    fetchProductParts(productId),
+  ])
 
   // If RPC didn't return health_concerns (no product_materials entries),
   // fetch concern assessments directly for the matched materials
   const rpcConcerns = Array.isArray(pi?.health_concerns) ? pi.health_concerns : []
   let directConcerns: any[] = []
 
-  if (!rpcConcerns.length && graphMaterials.length) {
+  // When the RPC returned the product's materials it has already checked their
+  // concern assessments; an empty list there means none are assessed, and the
+  // by-name lookup (5+ s on long labels) would only repeat that answer.
+  if (!rpcConcerns.length && !materialIds.length && graphMaterials.length) {
     directConcerns = await fetchConcernAssessmentsForMaterials(
       graphMaterials.map((g) => g.material)
     )
   }
 
   const result = normalizeIntelligence(pi, graphMaterials, capitalFlow, directConcerns)
-  return applyPartDisclosure(result, await fetchProductParts(productId))
+  return applyPartDisclosure(result, partInfo)
 }
 
 /**
@@ -1196,10 +1215,6 @@ export function normalizeIntelligence(
   let evidence: NormalizedEvidence | null = null
   const sources: NonNullable<NormalizedEvidence['sources']> = []
 
-  if (graphMaterials.length) {
-    sources.push({ title: 'BioLens Material Intelligence Graph', type: 'database' })
-  }
-
   if (Array.isArray(pi?.evidence_sources)) {
     sources.push(...(pi.evidence_sources as any[]))
   }
@@ -1207,12 +1222,9 @@ export function normalizeIntelligence(
   if (sources.length || pi?.methodology) {
     evidence = {
       sources,
-      methodology:
-        pi?.methodology ??
-        (graphMaterials.length
-          ? 'Graph-enriched material intelligence via Neo4j MaterialRiskLedger nodes'
-          : undefined),
-      lastUpdated: pi?.last_updated ?? new Date().toISOString().split('T')[0],
+      methodology: pi?.methodology ?? undefined,
+      // Only a date the database recorded; never today's date as a stand-in.
+      lastUpdated: pi?.last_updated ?? undefined,
     }
   }
 
