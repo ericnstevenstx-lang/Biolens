@@ -433,7 +433,7 @@ export default function MaterialDetailPage() {
                           <span className="text-[10px] font-semibold uppercase tracking-wider text-[#0E7490] border border-[#0E7490]/30 px-2 py-0.5 rounded">
                             {categoryLabel(f.category)}
                           </span>
-                          {f.applies_to && (
+                          {f.applies_to && f.applies_to.toLowerCase() !== categoryLabel(f.category).toLowerCase() && (
                             <span className="text-[10px] text-[#5B6270] border border-[#E2DCCD] px-2 py-0.5 rounded">
                               {f.applies_to}
                             </span>
