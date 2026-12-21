@@ -91,6 +91,23 @@ type Lifecycle = {
   lifecycle_composite_score: number | null;
 };
 
+type Finding = {
+  id: string;
+  claim: string;
+  category: string | null;
+  applies_to?: string;
+  corrected?: boolean;
+  reviewed_on?: string;
+  reviewed_by?: string;
+  license?: string;
+  quote?: string;
+  source_title?: string;
+  publisher?: string;
+  url?: string;
+  year?: string;
+  retrieved_at?: string;
+};
+
 type APIResponse = {
   success: boolean;
   material: Material;
@@ -98,6 +115,7 @@ type APIResponse = {
   alternatives: Alternative[];
   lifecycle: Lifecycle | null;
   materialHealthScore: number | null;
+  findings?: Finding[];
   error?: string;
 };
 
@@ -162,6 +180,28 @@ function gaugeColor(score: number): string {
   return "#141414";
 }
 const SCALE = "linear-gradient(90deg, #1D9E75 0%, #1D9E75 15%, #D85A30 40%, #C62828 65%, #141414 90%)";
+
+const CATEGORY_LABEL: Record<string, string> = {
+  carcinogenicity: "Cancer",
+  dermal_contact: "Skin contact",
+  inhalation: "Breathing it in",
+  ingestion_adjacency: "Food and mouth contact",
+  reproductive_toxicity: "Fertility",
+  developmental_toxicity: "Development",
+  endocrine_disruption: "Hormones",
+  off_gassing: "Off-gassing",
+  persistent_chemical: "Persistent chemicals",
+  flame_retardant_chemicals: "Flame retardants",
+  formaldehyde_resin: "Formaldehyde",
+  heavy_metal_finish: "Metal finishes",
+  plasticizer: "Plasticizers",
+  microplastic_shedding: "Shedding",
+  end_of_life: "End of life",
+};
+function categoryLabel(c: string | null): string {
+  if (!c) return "Other";
+  return CATEGORY_LABEL[c] || c.replace(/_/g, " ");
+}
 
 /* ------------------------------------------------------------------ */
 /*  Subcomponents                                                      */
@@ -374,6 +414,62 @@ export default function MaterialDetailPage() {
                 </p>
               </section>
             )}
+
+            {/* Reviewed findings: each one sourced and dated */}
+            <section className="bg-white border border-[#E2DCCD] rounded-xl p-6">
+              <h2 className="text-sm font-bold text-[#1F2328] uppercase tracking-wider mb-1">
+                What the research says
+              </h2>
+              {data.findings && data.findings.length > 0 ? (
+                <>
+                  <p className="text-xs text-[#5B6270] mb-4">
+                    {data.findings.length} reviewed finding{data.findings.length === 1 ? "" : "s"}, each checked against its saved source. Findings describe the conditions studied, which may differ from everyday use.{" "}
+                    <Link href="/methodology" className="text-[#0E7490] underline underline-offset-2">How we review</Link>
+                  </p>
+                  <ul className="space-y-3">
+                    {data.findings.map((f) => (
+                      <li key={f.id} className="bg-[#FAF8F3] border border-[#E2DCCD] rounded-lg p-4">
+                        <div className="flex flex-wrap gap-1.5 mb-2">
+                          <span className="text-[10px] font-semibold uppercase tracking-wider text-[#0E7490] border border-[#0E7490]/30 px-2 py-0.5 rounded">
+                            {categoryLabel(f.category)}
+                          </span>
+                          {f.applies_to && (
+                            <span className="text-[10px] text-[#5B6270] border border-[#E2DCCD] px-2 py-0.5 rounded">
+                              {f.applies_to}
+                            </span>
+                          )}
+                        </div>
+                        <p className="text-sm text-[#1F2328] leading-relaxed">{f.claim}</p>
+                        {f.quote && (
+                          <blockquote className="mt-2 border-l-2 border-[#D3D1C7] pl-3 text-xs italic text-[#4A5260]">
+                            &ldquo;{f.quote}&rdquo;
+                          </blockquote>
+                        )}
+                        <p className="mt-2 text-[11px] text-[#5B6270]">
+                          Source:{" "}
+                          {f.url ? (
+                            <a href={f.url} target="_blank" rel="noopener noreferrer" className="text-[#0E7490] underline underline-offset-2">
+                              {f.source_title || f.url}
+                            </a>
+                          ) : (
+                            f.source_title || "unnamed source"
+                          )}
+                          {f.publisher && <span>, {f.publisher}</span>}
+                          {f.year && <span>, {f.year}</span>}
+                          {f.reviewed_on && (
+                            <span>. Reviewed {f.reviewed_on}{f.reviewed_by ? ` by ${f.reviewed_by}` : ""}{f.corrected ? ", wording corrected to match the source" : ""}.</span>
+                          )}
+                        </p>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              ) : (
+                <p className="text-xs text-[#5B6270]">
+                  Not yet sourced. No findings for this material have been reviewed against their sources yet.
+                </p>
+              )}
+            </section>
 
             {/* Description & Uses */}
             {(mat.description || mat.common_uses) && (
