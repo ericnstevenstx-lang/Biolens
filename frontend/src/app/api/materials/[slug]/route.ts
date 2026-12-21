@@ -147,6 +147,16 @@ export async function GET(
     if (lcErr) throw lcErr;
 
     /* ---- 5. Material health score (inverse of avg concern) ---- */
+    /* ---- 6. Reviewed evidence findings (approved only, each with its source) ---- */
+    // A failure here must not take the page down: the page shows "Not yet sourced".
+    let findings: unknown[] = [];
+    const { data: fData, error: fErr } = await supabase.rpc(
+      "get_material_findings",
+      { p_material_id: material.id }
+    );
+    if (fErr) console.error("materials/[slug] findings:", fErr.message);
+    else if (Array.isArray(fData)) findings = fData;
+
     let materialHealthScore: number | null = null;
     if (concerns && concerns.length > 0) {
       const scored = concerns.filter(
@@ -167,6 +177,7 @@ export async function GET(
       alternatives: alternatives || [],
       lifecycle: lifecycle || null,
       materialHealthScore,
+      findings,
     });
   } catch (e: any) {
     console.error("materials/[slug] error:", e);
