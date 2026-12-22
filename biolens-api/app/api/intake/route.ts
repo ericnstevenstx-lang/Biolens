@@ -790,7 +790,9 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
       }
     }
 
-    if (intelligence.materials.length === 0) {
+    // A linked store product with no materials on record stays blank. Never guess
+    // its materials from words in its name ("Pillow" is not evidence of polyester).
+    if (intelligence.materials.length === 0 && !linkedProductId) {
       // Build search terms from extracted materials, title, or raw query
       const searchTerms: string[] = [];
       const allMats = (extracted.rawPayload as any)?.allExtractedMaterials as string[] | undefined;
