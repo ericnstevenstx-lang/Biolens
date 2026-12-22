@@ -782,7 +782,7 @@ export async function resolveCapitalFlow(
       .from('product_origin_profile')
       .select('*')
       .eq('product_id', productId)
-      .single()
+      .maybeSingle()
 
     // Get product country_of_origin from products table
     const { data: product } = await supabase
@@ -822,7 +822,7 @@ export async function resolveCapitalFlow(
       .from('supply_chain_resilience_profile')
       .select('*')
       .eq('product_id', productId)
-      .single()
+      .maybeSingle()
 
     // Calculate capital flow from available data
     const tariffPct = originProfile?.tariff_exposure_typical_pct

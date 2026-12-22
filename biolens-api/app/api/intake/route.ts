@@ -519,6 +519,24 @@ function generateFlags(signal: OriginSignal): OriginFlag[] {
   return flags;
 }
 
+// A Sane Goods store link, a linked store product's exact name, or a barcode
+// already on a linked store product resolves to that product (fix 31), so the
+// lookup reads its recorded materials instead of making a new blank row.
+async function resolveStoreProduct(inputType: InputType, value: string): Promise<string | null> {
+  if (inputType === "amazon") return null;
+  try {
+    const supabase = await createSupabaseServerClient();
+    const { data, error } = await supabase.rpc("resolve_store_product", {
+      p_input_type: inputType,
+      p_value: value,
+    });
+    if (error || !data) return null;
+    return String(data);
+  } catch {
+    return null;
+  }
+}
+
 async function upsertProduct(
   inputType: InputType,
   value: string,
@@ -687,6 +705,8 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
     let extracted: ExtractedProduct = {};
     let asin: string | undefined;
 
+    const linkedProductId = await resolveStoreProduct(inputType, value);
+
     if (inputType === "amazon") {
       asin = extractAsin(value);
       if (!asin) {
@@ -696,8 +716,10 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
         );
       }
       extracted = await fetchAmazonProduct(asin, value);
-    } else if (inputType === "url") {
+    } else if (inputType === "url" && !linkedProductId) {
       extracted = await fetchGenericUrl(value);
+    } else if (inputType === "url") {
+      extracted = { rawPayload: { url: value, linkedStoreProduct: true } };
     } else if (inputType === "barcode") {
       extracted = { rawPayload: { barcode: value } };
     } else {
@@ -708,7 +730,8 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
     }
 
     const canonicalKey = buildCanonicalKey(inputType, value, asin);
-    const productId = await upsertProduct(inputType, value, extracted, canonicalKey);
+    const productId =
+      linkedProductId ?? (await upsertProduct(inputType, value, extracted, canonicalKey));
 
     // For search products, read manufacturer + country from DB as fallback
     if (!extracted.brand || !extracted.countryOfOrigin || !extracted.title) {
@@ -746,12 +769,13 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
     // product we hold a label for. Its stored row can carry placeholder
     // materials from old imports (e.g. HDPE 20% with no source), so for
     // searches resolve the text to materials directly, exact name first.
-    let intelligence =
-      inputType === "search"
-        ? normalizeIntelligence(null, [])
-        : await enrichByProductId(productId);
+    // A search that named a linked store product reads that product's label.
+    const readsAsSearch = inputType === "search" && !linkedProductId;
+    let intelligence = readsAsSearch
+      ? normalizeIntelligence(null, [])
+      : await enrichByProductId(productId);
 
-    if (inputType === "search") {
+    if (readsAsSearch) {
       const direct = await enrichByMaterialNames([value]);
       if (direct.length) {
         const exact = direct.filter((g: any) => String(g.material).trim().toLowerCase() === value.trim().toLowerCase());
