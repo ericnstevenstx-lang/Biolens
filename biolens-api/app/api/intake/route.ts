@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { createHash } from "crypto";
+import { fetchOilShift } from "@/lib/intelligence/oil-shift";
 import {
   enrichByProductId,
   enrichByMaterialNames,
@@ -868,6 +869,10 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
       flags: dedupeStrings(originFlags.map((flag) => flag.flag_label)),
     };
 
+    // Linked store products only: the estimated dollars moved out of oil-based
+    // goods (fix 30). Absent when there is no figure, never zero.
+    const oilShift = linkedProductId ? await fetchOilShift(linkedProductId) : null;
+
     const product = {
       id: productId,
       name: safeProductName(extracted, value),
@@ -891,6 +896,7 @@ export async function POST(req: NextRequest): Promise<NextResponse> {
       disclosure: intelligence.disclosure ?? 'unsplit',
       certifications: (extracted.rawPayload as any)?.certifications || [],
       price: (extracted.rawPayload as any)?.price || null,
+      ...(oilShift ? { oilShift } : {}),
     };
 
     return NextResponse.json({

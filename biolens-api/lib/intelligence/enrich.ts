@@ -7,6 +7,10 @@ export interface GraphMaterial {
   lifecycle: number | null
   bio_pure: boolean | null
   alternatives: string[]
+  /** materials.is_petro_based as recorded; null when not read or not set. */
+  petro_flag?: boolean | null
+  /** materials.is_biobased as recorded; null when not read or not set. */
+  bio_flag?: boolean | null
 }
 
 export interface NormalizedMaterial {
@@ -17,6 +21,13 @@ export interface NormalizedMaterial {
   confidence?: string
   notes?: string
   role?: string
+  /**
+   * What the material record says about its source, independent of any score:
+   * true = marked oil-based, false = marked plant or animal based, null = not recorded.
+   */
+  oilBased?: boolean | null
+  /** True when the material has no score of its own, so its class comes only from the record above. */
+  unscored?: boolean
 }
 
 export interface NormalizedHealth {
@@ -258,6 +269,27 @@ function scoreToClassification(
   if (score <= 20) return 'bio'
   if (score <= 50) return 'bridge'
   return 'synthetic'
+}
+
+/** Source as recorded on the material: oil-based wins over plant-based if both are set. */
+function recordedOilSource(g: GraphMaterial | undefined | null): boolean | null {
+  if (g?.petro_flag === true) return true
+  if (g?.bio_flag === true) return false
+  return null
+}
+
+/**
+ * Class from the material's own score. With no score, a material the record
+ * marks oil-based is classed 'synthetic' (the record, not an invented score);
+ * anything else unscored stays 'unknown'.
+ */
+function classifyMaterial(
+  score: number | null,
+  bioPure: boolean | null | undefined,
+  oilBased: boolean | null
+): NormalizedMaterial['classification'] {
+  if (score === null && !bioPure && oilBased === true) return 'synthetic'
+  return scoreToClassification(score, bioPure)
 }
 
 function toLabelScale(value: number | null | undefined): number | null {
@@ -575,7 +607,7 @@ export async function fetchMaterialSummaries(names: string[], materialIds: strin
     const supabase = await createSupabaseServerClient()
     let query = supabase
       .from('materials')
-      .select('id, material_name, petroload_score, risk_level, toxicity_score, bio_based_flag')
+      .select('id, material_name, petroload_score, risk_level, toxicity_score, bio_based_flag, is_petro_based, is_biobased')
     if (ids0.length) {
       // Exact ids (product page): primary-key lookup instead of a text scan.
       query = query.in('id', ids0)
@@ -622,6 +654,8 @@ export async function fetchMaterialSummaries(names: string[], materialIds: strin
         lifecycle: lc != null ? Number(lc) : null,
         bio_pure: m.bio_based_flag ?? null,
         alternatives: altsById.get(m.id) ?? [],
+        petro_flag: m.is_petro_based ?? null,
+        bio_flag: m.is_biobased ?? null,
       }
     })
   } catch (err) {
@@ -1016,11 +1050,15 @@ export function normalizeIntelligence(
 
       const graphMaterial = graphByName.get(materialName)
 
+      // Only the material's own score. A material with no score must not
+      // inherit the product's score: an unscored spandex in a cotton blend
+      // would otherwise read as plant-based.
       const petro =
         riskToScore(graphMaterial?.risk) ??
         safePetroScore(material?.petroload_score) ??
-        safePetroScore(material?.petroload_index) ??
-        petroloadIndex
+        safePetroScore(material?.petroload_index)
+
+      const oilBased = recordedOilSource(graphMaterial)
 
       const toxicity =
         graphMaterial?.toxicity ??
@@ -1028,22 +1066,27 @@ export function normalizeIntelligence(
 
       materials.push({
         name: materialName,
-        classification: scoreToClassification(petro, graphMaterial?.bio_pure),
+        classification: classifyMaterial(petro, graphMaterial?.bio_pure, oilBased),
         percentage: material.percentage != null ? Number(material.percentage) : undefined,
         healthScore: toxicityToHealthScore(toxicity),
         confidence: material.confidence ?? (graphMaterial ? 'inferred' : 'estimated'),
         notes: material.notes ?? material.consumer_facing_summary ?? undefined,
         role: material.material_role ?? material.role ?? undefined,
+        oilBased,
+        unscored: petro === null,
       })
     }
   } else if (graphMaterials.length) {
     for (const graphMaterial of graphMaterials) {
       const petro = riskToScore(graphMaterial.risk)
+      const oilBased = recordedOilSource(graphMaterial)
       materials.push({
         name: graphMaterial.material,
-        classification: scoreToClassification(petro, graphMaterial.bio_pure),
+        classification: classifyMaterial(petro, graphMaterial.bio_pure, oilBased),
         healthScore: toxicityToHealthScore(graphMaterial.toxicity),
         confidence: 'inferred',
+        oilBased,
+        unscored: petro === null,
       })
     }
   }

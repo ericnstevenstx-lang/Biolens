@@ -11,7 +11,9 @@ import LightFooter from "@/components/LightFooter";
 
 // ─── Types ─────────────────────────────────────────────────────────────────────
 type Klass = "bio" | "bridge" | "synthetic" | "unknown";
-interface Material { name: string; classification: Klass; percentage?: number; healthScore?: number; confidence?: string | number; notes?: string; role?: string; }
+interface Material { name: string; classification: Klass; percentage?: number; healthScore?: number; confidence?: string | number; notes?: string; role?: string; oilBased?: boolean | null; unscored?: boolean; }
+// Estimated dollars moved out of oil-based goods (linked store products only). Worked out by the API.
+interface OilShift { isEstimate: true; label: string; usdMin: number; usdMax: number; currency: string; priceMin: number; priceMax: number; priceObservedAt: string | null; priceSource: string | null; ownOilPct: number; comparatorBasis: string; method: string; howWorkedOut: string; basis: string; }
 interface PartMaterial { name: string; percentage: number | null; }
 interface Part { component: string; label: string | null; disclosure: "disclosed" | "partial" | "missing"; evidenceType: string; shareNote: string | null; materials: PartMaterial[]; }
 interface ExposurePathway { type: string; risk: "low" | "moderate" | "high"; notes?: string; }
@@ -22,7 +24,7 @@ interface CorporateData { brand?: string; brandOwner?: string; manufacturer?: st
 interface OriginData { madeIn?: string; shipsFrom?: string; soldBy?: string; manufacturer?: string; importer?: string; disclosureLevel?: string; confidence?: string; flags?: string[]; }
 interface CapitalFlowData { tariffDrainPct: number; domesticRetentionPct: number; foreignLeakagePct: number; section301Applies: boolean; feocDisqualified: boolean; uflpaRisk: boolean; babaEligible: boolean; tariffRatePct: number; originCountry: string | null; domesticAlternativeTariffPct: number | null; atPrice?: { price: number; tariffDrain: number; domesticRetention: number; foreignLeakage: number }; confidence: string; }
 interface PoliticalActivity { companyName: string; totalContributions: number; republicanPct: number; democratPct: number; otherPct: number; cycle: number; pacName: string; topRecipients: { name: string; party: string; amount: number }[]; confidence: string; }
-interface ProductData { id: string; name: string; brand?: string; imageUrl?: string; barcode?: string; category?: string; petroloadIndex: number | null; petroloadLabel?: string; materials?: Material[]; parts?: Part[]; disclosure?: "full" | "partial" | "unsplit"; healthEffects?: HealthEffects; lifecycle?: LifecycleData; alternatives?: Alternative[]; corporate?: CorporateData; evidence?: { sources?: { title: string; type: string; year?: number; url?: string }[]; methodology?: string; lastUpdated?: string }; materialInsight?: { headline: string; body: string }; confidence?: string; capitalFlow?: CapitalFlowData; politicalActivity?: PoliticalActivity; certifications?: string[]; price?: number; }
+interface ProductData { id: string; name: string; brand?: string; imageUrl?: string; barcode?: string; category?: string; petroloadIndex: number | null; petroloadLabel?: string; materials?: Material[]; parts?: Part[]; disclosure?: "full" | "partial" | "unsplit"; healthEffects?: HealthEffects; lifecycle?: LifecycleData; alternatives?: Alternative[]; corporate?: CorporateData; evidence?: { sources?: { title: string; type: string; year?: number; url?: string }[]; methodology?: string; lastUpdated?: string }; materialInsight?: { headline: string; body: string }; confidence?: string; capitalFlow?: CapitalFlowData; politicalActivity?: PoliticalActivity; certifications?: string[]; price?: number; oilShift?: OilShift; }
 
 // ─── Helpers ───────────────────────────────────────────────────────────────────
 function safeStr(v: unknown): string {
@@ -127,7 +129,19 @@ const CONFIDENCE_LABEL: Record<string, string> = {
   inferred: "Worked out from materials", estimated: "BioLens estimate", mixed: "Mixed evidence", limited: "Very little data", unknown: "Source not recorded",
 };
 
-// One sentence a shopper can repeat. Built only from what we have.
+// Oil-based: scored as fossil, or marked oil-based on the material record.
+const isOil = (m?: Material) => !!m && (m.classification === "synthetic" || m.oilBased === true);
+// Source not known: not oil, no score that places it, and not marked as grown.
+const isUnknownSource = (m?: Material) => !m || (!isOil(m) && m.classification === "unknown" && m.oilBased !== false);
+// "Plastic" only when every oil-based material is scored as fossil; a material
+// known only from its record (silicone, mineral oil) may not be a plastic.
+const oilWords = (ms: Material[]) =>
+  ms.length && ms.every(m => m.classification === "synthetic" && !m.unscored) ? "plastic made from oil and gas" : "made from oil and gas";
+const share = (n: number) => (n > 0 && n < 1 ? "Less than 1%" : `About ${Math.min(100, Math.round(n))}%`);
+const notYet = (ms: Material[]) => (ms.length === 1 ? `${ms[0].name} isn't classified yet` : `${ms.length} of the materials aren't classified yet`);
+
+// One sentence a shopper can repeat. Built only from what we have. It never
+// says "no oil" while a listed material is oil-based or its source is unknown.
 function implication(p: ProductData, materials: Material[]): string {
   const missing = (p.parts || []).filter(x => x.disclosure !== "disclosed");
   if (p.disclosure === "partial" && missing.length) {
@@ -135,24 +149,76 @@ function implication(p: ProductData, materials: Material[]): string {
     return `The listing leaves out what the ${what} is made of, so we can't say what this is fully made of.`;
   }
   if (!materials.length) return "We don't have this product's materials yet. A missing answer is not a clean result.";
-  const withPct = materials.filter(m => typeof m.percentage === "number" && m.percentage! > 0);
+  const oil = materials.filter(isOil);
+  const unknown = materials.filter(isUnknownSource);
+  const words = oilWords(oil);
+
   if (p.parts?.length) {
-    const fossilParts = p.parts.filter(x => x.materials.some(m => materials.find(mm => mm.name === m.name)?.classification === "synthetic"));
-    if (!fossilParts.length) return "No part is documented as plastic fiber.";
-    if (fossilParts.length === p.parts.length) return "Every part contains plastic made from oil and gas.";
-    return `The ${fossilParts.map(x => (x.label || x.component).toLowerCase()).join(" and ")} contain${fossilParts.length === 1 ? "s" : ""} plastic made from oil and gas; the rest does not.`;
-  }
-  if (withPct.length) {
-    const fossil = Math.round(withPct.filter(m => m.classification === "synthetic").reduce((a, m) => a + (m.percentage || 0), 0));
-    const total = withPct.reduce((a, m) => a + (m.percentage || 0), 0);
-    if (total >= 95 && total <= 105) {
-      if (fossil === 0) return "None of the listed materials is plastic made from oil and gas.";
-      return `About ${Math.min(100, fossil)}% of it is plastic made from oil and gas.`;
+    const partWords = words === "made from oil and gas" ? "material made from oil and gas" : words;
+    const find = (name: string) => materials.find(mm => mm.name === name);
+    const partName = (x: Part) => (x.label || x.component).toLowerCase();
+    const names = (xs: Part[]) => xs.map(partName).join(" and ");
+    const oilParts = p.parts.filter(x => x.materials.some(m => isOil(find(m.name))));
+    const unknownParts = p.parts.filter(x => !oilParts.includes(x) && x.materials.some(m => isUnknownSource(find(m.name))));
+    const unknownLine = unknownParts.length
+      ? `the material in the ${names(unknownParts)} isn't classified yet`
+      : "";
+    if (!oilParts.length) {
+      if (unknownParts.length) return `No part is documented as made from oil and gas, but ${unknownLine}, so we can't say it's free of oil and gas.`;
+      return "No part is documented as made from oil and gas.";
     }
+    if (oilParts.length === p.parts.length) return `Every part contains ${partWords}.`;
+    const verb = `contain${oilParts.length === 1 ? "s" : ""}`;
+    if (unknownParts.length) return `The ${names(oilParts)} ${verb} ${partWords}, and ${unknownLine}.`;
+    return `The ${names(oilParts)} ${verb} ${partWords}; the rest does not.`;
   }
-  const n = materials.filter(m => m.classification === "synthetic").length;
-  if (!n) return "None of the listed materials is made from oil and gas. Amounts are not disclosed.";
-  return `${n} of ${materials.length} listed materials ${n === 1 ? "is" : "are"} made from oil and gas. Amounts are not disclosed.`;
+
+  const withPct = materials.filter(m => typeof m.percentage === "number" && m.percentage! > 0);
+  const total = withPct.reduce((a, m) => a + (m.percentage || 0), 0);
+  // Amounts can be used only when they add up and every oil-based or
+  // unclassified material has one.
+  const amountsCover = total >= 95 && total <= 105 && [...oil, ...unknown].every(m => withPct.includes(m));
+  if (amountsCover) {
+    const oilPct = oil.reduce((a, m) => a + (m.percentage || 0), 0);
+    const unkPct = unknown.reduce((a, m) => a + (m.percentage || 0), 0);
+    if (!oil.length && !unknown.length) return "None of the listed materials is plastic made from oil and gas.";
+    if (!oil.length) {
+      const what = unknown.length === 1 ? `is ${unknown[0].name}, which isn't classified yet` : "is in materials that aren't classified yet";
+      return `${share(unkPct)} of it ${what}, so we can't say it's free of oil and gas.`;
+    }
+    const rest = unknown.length ? ` ${share(unkPct)} more isn't classified yet.` : "";
+    return `${share(oilPct)} of it is ${words}.${rest}`;
+  }
+
+  const amounts = !withPct.length
+    ? " Amounts are not disclosed."
+    : withPct.length < materials.length ? " Not every amount is disclosed." : " The listed amounts don't add up to 100%.";
+  if (!oil.length && !unknown.length) return `None of the listed materials is made from oil and gas.${amounts}`;
+  if (!oil.length) return `None of the listed materials is marked as made from oil and gas, but ${notYet(unknown)}, so we can't say it's free of oil and gas.${amounts}`;
+  const n = oil.length;
+  const rest = unknown.length ? ` ${notYet(unknown).replace(/^./, c => c.toUpperCase())}.` : "";
+  return `${n} of ${materials.length} listed materials ${n === 1 ? "is" : "are"} made from oil and gas.${rest}${amounts}`;
+}
+
+// Estimated dollars moved out of oil-based goods. Shown only when the API
+// sends a figure; never shown as zero.
+function OilShiftCard({ o }: { o: OilShift }) {
+  const when = o.priceObservedAt ? new Date(o.priceObservedAt) : null;
+  const date = when && !isNaN(when.getTime()) ? when.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : null;
+  const amount = o.usdMin === o.usdMax ? `$${o.usdMin.toFixed(2)}` : `$${o.usdMin.toFixed(2)} to $${o.usdMax.toFixed(2)}`;
+  return (
+    <div className="rounded-2xl border-2 border-[#0F6E56] bg-[#E9F6F0] p-4 sm:p-5">
+      <div className="flex items-center gap-2">
+        <span className="rounded-full bg-[#0F6E56] px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-white">Estimate</span>
+        <p className="text-sm font-semibold text-[#0F4F3F]">Dollars moved out of oil-based goods</p>
+      </div>
+      <p className="mt-2 font-manrope text-4xl font-bold tracking-tight text-[#0F1B2D] sm:text-5xl">est. {amount}</p>
+      <p className="mt-1 text-sm text-[#1F2328]">{o.howWorkedOut}</p>
+      <p className="mt-2 text-xs text-[#4A5260]">
+        {o.basis}{date ? ` Store price as of ${date}.` : ""} Method {o.method}.
+      </p>
+    </div>
+  );
 }
 
 // ─── Small components ─────────────────────────────────────────────────────────
@@ -317,6 +383,7 @@ function ResultsContent({ id }: { id: string }) {
                 </div>
               );
             })()}
+            {product.oilShift && <OilShiftCard o={product.oilShift} />}
             {scored && !incomplete && <ScoreBar score={score} />}
             {scored && <p className="text-xs text-[#5B6270]">{sourceCount > 0 ? "Every BioLens rating is dated, sourced and kept on the record." : "Not yet sourced. This score is a BioLens estimate until its sources are reviewed."} <Link href="/methodology" className="text-[#0E7490] underline underline-offset-2">How we score</Link></p>}
             {conf && <div><Chip>{CONFIDENCE_LABEL[conf] || cap(conf)}</Chip></div>}
@@ -354,7 +421,7 @@ function ResultsContent({ id }: { id: string }) {
                 </ul>
               ) : (
                 <p className="text-sm text-[#4A5260]">
-                  Side-by-side comparisons are live for towels and bedding first. We&apos;ll add this category as we document products that do the same job.
+                  No side-by-side comparison for this product yet. We add them as we document products that do the same job.
                 </p>
               )}
               <a href={saneHref} target="_blank" rel="noopener" className="flex w-full items-center justify-center rounded-lg border border-[#0E7490] px-4 py-2.5 text-sm font-semibold text-[#0E7490] hover:bg-[#E6F3F6]">
@@ -400,7 +467,7 @@ function ResultsContent({ id }: { id: string }) {
                     <a href={`/materials/${encodeURIComponent(safeStr(m.name))}`} className="font-medium text-[#0F1B2D] hover:text-[#0E7490]">{safeStr(m.name)}</a>
                     <span className="flex items-center gap-2">
                       {typeof m.percentage === "number" && m.percentage > 0 && <span className="text-[#5B6270]">{m.percentage}%</span>}
-                      <Pill cls={SOURCE[m.classification || "unknown"].cls}>{SOURCE[m.classification || "unknown"].label}</Pill>
+                      <Pill cls={SOURCE[m.classification || "unknown"].cls}>{(m.classification || "unknown") === "unknown" && m.oilBased === false ? "Grown, not yet scored" : SOURCE[m.classification || "unknown"].label}</Pill>
                     </span>
                   </div>
                 ))}
